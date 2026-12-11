@@ -4,8 +4,11 @@
 //            前に「分からなかった」単語や、検索回数が増えた単語を次の日に優先して出す。
 // 2026-12-11 追加：結果画面の「次の10問」で、今日まだ出していない単語からもう10問（セット）を出す。
 //            追加のセットも朝の10問と同じように記録する。今日の単語を出し切ったらボタンは出さない。
+// 2026-12-11 追加：正解が続くほど、次に出すまでの間隔を延ばす（3日→7日→14日→30日→60日）。
+//            分からなかった単語は翌日に出し、間隔は最初から。また調べた単語（検索回数が増えた）もすぐ出し、最初から。
 
 const QUESTIONS_PER_DAY = 10; // 1セットの問題数
+const INTERVALS = [3, 7, 14, 30, 60]; // 「分かった」が1回・2回…続いたときに、次に出すまであける日数（最後の値が上限）
 const STORAGE_KEY = 'english-quiz-v1'; // スマホの中に記録をしまうときの名前
 
 // 問題の種類と、画面に出す名前
@@ -67,18 +70,23 @@ async function start() {
 }
 
 // ---- 1セット（10語）を選ぶ。今日もう出した単語は除く ----
-// 優先順：①苦手な単語 → ②まだ出していない単語（検索回数が多いものから） → ③最後に出してから日が経った単語
+// 優先順：①苦手で、出す日が来た単語（また調べた単語はすぐ） → ②出す日が来た単語（遅れているものから）
+//        → ③まだ出していない単語（検索回数が多いものから） → ④出す日がまだ先の単語（日が近いものから。10問に足りないときだけ）
 function pickSet(setNumber) {
   const stats = state.stats;
-  const byLastDate = (a, b) => stats[a.word].lastDate.localeCompare(stats[b.word].lastDate);
+  const today = state.today.date;
+  const byDue = (a, b) => dueDate(stats[a.word]).localeCompare(dueDate(stats[b.word]));
   const byLookups = (a, b) => (b.lookups || 0) - (a.lookups || 0);
   const pool = wordsLeftToday();
+  const seen = pool.filter((w) => stats[w.word]);
+  const isDue = (w) => lookedUpAgain(w) || dueDate(stats[w.word]) <= today;
 
   // 同じ条件の中では順番がばらばらになるよう、先に混ぜてから並べ替える
-  const weak = shuffle(pool.filter((w) => isWeak(w))).sort(byLastDate);
+  const weak = shuffle(seen.filter((w) => isWeak(w) && isDue(w))).sort(byDue);
+  const due = shuffle(seen.filter((w) => !isWeak(w) && isDue(w))).sort(byDue);
   const fresh = shuffle(pool.filter((w) => !stats[w.word])).sort(byLookups);
-  const rest = shuffle(pool.filter((w) => stats[w.word] && !isWeak(w))).sort(byLastDate);
-  const chosen = [...weak, ...fresh, ...rest].slice(0, QUESTIONS_PER_DAY);
+  const early = shuffle(seen.filter((w) => !isDue(w))).sort(byDue);
+  const chosen = [...weak, ...due, ...fresh, ...early].slice(0, QUESTIONS_PER_DAY);
 
   // 形式はどれもだいたい同じ数に（10問を4形式で分けると2つの形式が1問多くなる。どれが多くなるかも毎回くじ引き）
   const order = shuffle(TYPES);
@@ -104,8 +112,31 @@ function wordsLeftToday() {
 function isWeak(word) {
   const s = state.stats[word.word];
   if (!s) return false;
-  if (s.lastKnown === false) return true;
-  return s.lookupsAtLast !== undefined && (word.lookups || 0) > s.lookupsAtLast;
+  return s.lastKnown === false || lookedUpAgain(word);
+}
+
+// 最後に出したあとで、プロジェクトでまた調べた（検索回数が増えた）単語
+function lookedUpAgain(word) {
+  const s = state.stats[word.word];
+  return !!s && s.lookupsAtLast !== undefined && (word.lookups || 0) > s.lookupsAtLast;
+}
+
+// ---- 間隔（次に出す日） ----
+// 「分かった」が何回続いているか。この仕組みを入れる前の記録には streak がないので、最後の結果から決める
+function streakOf(s) {
+  if (s.streak !== undefined) return s.streak;
+  return s.lastKnown ? 1 : 0;
+}
+
+// 次に出す日（"2026-12-14" の形）。前の記録には due がないので、最後に出した日と結果から決める
+function dueDate(s) {
+  if (s.due) return s.due;
+  return addDays(s.lastDate, s.lastKnown ? INTERVALS[0] : 1);
+}
+
+// 「分かった」が streak 回続いたときにあける日数
+function intervalFor(streak) {
+  return INTERVALS[Math.min(streak, INTERVALS.length) - 1];
 }
 
 // 保存してある「今日の10問」から、表示用の問題を作る
@@ -212,10 +243,27 @@ function record(q, known) {
     reviewResults.push({ q, known }); // 復習は記録しない
   } else {
     q.item.known = known;
+    const today = state.today.date;
+    const isNew = !state.stats[q.word.word];
     const s = state.stats[q.word.word] || (state.stats[q.word.word] = { seen: 0, known: 0 });
+
+    // 次に出す日を決める
+    let streak = isNew ? 0 : streakOf(s);
+    if (!isNew && lookedUpAgain(q.word)) streak = 0; // また調べた＝覚えていなかったので、最初から
+    if (known) {
+      // 予定の日より早く出たときは、分かっても間隔は延ばさない（早く出たぶん、本当に覚えたかは分からないため）
+      const early = !isNew && streak > 0 && dueDate(s) > today;
+      if (!early) streak += 1;
+      s.due = addDays(today, intervalFor(streak));
+    } else {
+      streak = 0;
+      s.due = addDays(today, 1); // 分からなかった単語は翌日
+    }
+    s.streak = streak;
+
     s.seen += 1;
     if (known) s.known += 1;
-    s.lastDate = state.today.date;
+    s.lastDate = today;
     s.lastKnown = known;
     s.lookupsAtLast = q.word.lookups || 0; // このときの検索回数を覚えておき、あとで増えたかを見る
     saveState(); // 1問ごとに保存（途中でアプリを閉じても消えない）
@@ -271,8 +319,10 @@ function showSummary() {
   if (round > 1) {
     html += `<p>今日の合計：${answered.length}問中 ${answered.filter((it) => it.known).length}問 分かった</p>`;
   }
+  const longCount = words.filter((w) => state.stats[w.word] && streakOf(state.stats[w.word]) >= 3).length;
   html += `<p>これまでに出した単語：${seenCount} / ${words.length}語</p>
       <p>苦手として残っている単語：${weakCount}語</p>
+      <p>2週間以上あけて出す単語（ほぼ覚えた）：${longCount}語</p>
     </div>`;
 
   // 次のセット：今日まだ出していない単語があれば出せる（追加のセットも記録する）
@@ -284,7 +334,7 @@ function showSummary() {
     html += `<p class="tip">今日はすべての単語（${words.length}語）を出しました。</p>`;
   }
   html += `<button id="again" class="wide">この${questions.length}問をもう一度（記録しない）</button>
-    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は優先して出します。</p>`;
+    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は翌日、分かった単語は 3日→7日→14日→30日→60日 と間をあけて出します。</p>`;
   app.innerHTML = html;
 
   if (left > 0) {
@@ -308,7 +358,8 @@ function showSummary() {
 }
 
 // ---- 記録の読み書き ----
-// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast } }, today: { date, items: [{ word, type, ex, round, known }] } }
+// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known }] } }
+// streak は「分かった」が続いた回数、due は次に出す日（2026-12-11 追加。それより前の記録にはないので streakOf・dueDate で補う）
 // items には、その日に出したセットが順に並ぶ（round が何セット目か）
 function loadState() {
   try {
@@ -333,7 +384,16 @@ function saveState() {
 function todayString() {
   const forced = new URLSearchParams(location.search).get('date');
   if (forced && /^\d{4}-\d{2}-\d{2}$/.test(forced)) return forced;
-  const d = new Date();
+  return formatDate(new Date());
+}
+
+// "2026-12-11" に n 日足した日付（月末・年末もまたげる）
+function addDays(dateString, n) {
+  const [y, m, d] = dateString.split('-').map(Number);
+  return formatDate(new Date(y, m - 1, d + n));
+}
+
+function formatDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
