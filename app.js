@@ -30,8 +30,17 @@ let round = 1;           // 今日の何セット目か（朝の10問が1）
 let current = 0;         // セットの中で今何問目か（0から数える）
 let reviewing = false;   // 「もう一度解く」の最中は記録しない
 let reviewResults = [];  // 「もう一度解く」の結果（保存しない）
+let currentView = null;  // 今出している画面を出し直す関数（「記録」の画面から戻るときに使う）
+let inRecords = false;   // 「記録」の画面を出しているか
+
+const EXPORT_REMIND_DAYS = 14; // 最後に書き出してからこの日数たったら、結果の画面で書き出しを勧める
 
 start();
+
+// 画面の上の「記録」ボタン：記録の書き出し・読み込みの画面を出す（問題の途中でも開ける）
+document.getElementById('records-btn').onclick = () => {
+  if (!inRecords) showRecords();
+};
 
 // アプリを開いたまま日付が変わったとき（朝にスマホで開き直したときなど）は、新しい10問にする
 document.addEventListener('visibilitychange', () => {
@@ -207,6 +216,8 @@ function countWords(s) {
 
 // ---- 問題を表示する ----
 function showQuestion() {
+  currentView = showQuestion;
+  inRecords = false;
   const q = questions[current];
   progress.textContent = `${reviewing ? '復習 ' : ''}${round > 1 ? `${round}セット目 ` : ''}${current + 1} / ${questions.length}`;
 
@@ -226,6 +237,8 @@ function showQuestion() {
 
 // ---- 答えを見せて、分かったかどうかを自分で押してもらう ----
 function showAnswer(q) {
+  currentView = () => showAnswer(q);
+  inRecords = false;
   app.innerHTML = `
     <p class="type">【${TYPE_LABELS[q.type]}】</p>
     ${answerCard(q)}
@@ -296,6 +309,8 @@ function highlight(sentence, target) {
 
 // ---- 結果 ----
 function showSummary() {
+  currentView = showSummary;
+  inRecords = false;
   const results = reviewing ? reviewResults : questions.map((q) => ({ q, known: q.item.known }));
   const known = results.filter((r) => r.known).length;
   const unknown = results.filter((r) => !r.known);
@@ -335,7 +350,20 @@ function showSummary() {
   }
   html += `<button id="again" class="wide">この${questions.length}問をもう一度（記録しない）</button>
     <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は翌日、分かった単語は 3日→7日→14日→30日→60日 と間をあけて出します。</p>`;
+
+  // 書き出しを勧める：一度も書き出していないか、最後に書き出してから EXPORT_REMIND_DAYS 日以上たったとき
+  const sinceExport = state.lastExport ? daysBetween(state.lastExport, state.today.date) : null;
+  if (seenCount > 0 && (sinceExport === null || sinceExport >= EXPORT_REMIND_DAYS)) {
+    html += `<div class="card remind">
+        <p>${sinceExport === null ? '記録をまだ書き出していません。' : `最後に記録を書き出してから${sinceExport}日たちました。`}
+        スマホのデータが消えたときや機種を変えたときに戻せるよう、書き出しておくと安心です。</p>
+        <button id="to-records" class="wide">記録を書き出す</button>
+      </div>`;
+  }
   app.innerHTML = html;
+
+  const toRecords = document.getElementById('to-records');
+  if (toRecords) toRecords.onclick = () => showRecords();
 
   if (left > 0) {
     document.getElementById('next').onclick = () => {
@@ -357,8 +385,125 @@ function showSummary() {
   };
 }
 
+// ---- 記録の画面：書き出し・読み込み（2026-12-11 追加） ----
+// 記録はスマホの Chrome の中（localStorage）にしかないので、データを消したときや機種を変えたときに戻せるよう、
+// ファイルに書き出して、あとで読み込めるようにする。
+function showRecords() {
+  if (!state) return; // words.json を読めていないときなど
+  inRecords = true;
+  const back = currentView;
+  const prevProgress = progress.textContent;
+  progress.textContent = '記録';
+
+  // 共有（ドライブ・Gmail などに渡す）が使えるか。Chrome は JSON を共有で渡せないので、テキストファイルにして渡す
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [exportFile('txt')] }));
+  let html = `<p class="type">記録の書き出し・読み込み</p>
+    <div class="card stats">
+      <p>記録のある単語：${Object.keys(state.stats).length}語（単語は全部で${words.length}語）</p>
+      <p>最後に書き出した日：<span id="last-export">${lastExportText()}</span></p>
+    </div>
+    <p>記録はこのスマホの Chrome の中にだけあります。Chrome のデータを消したり機種を変えたりすると消えるので、ときどき書き出してください。Google ドライブに保存しておくと、機種を変えても読み込めます。</p>`;
+  if (canShare) html += '<button id="share" class="primary">書き出して共有（ドライブ・Gmail など）</button>';
+  html += `<button id="download" class="${canShare ? 'wide' : 'primary'}">書き出してこのスマホに保存（ダウンロード）</button>
+    <button id="import" class="wide">書き出した記録を読み込む</button>
+    <input id="import-file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+    <p class="tip">読み込むと、今の記録はファイルの内容に置き換わります。</p>
+    <p id="records-msg" class="msg"></p>
+    <button id="back" class="wide">戻る</button>`;
+  app.innerHTML = html;
+
+  const msg = (text, isError) => {
+    const el = document.getElementById('records-msg');
+    el.textContent = text;
+    el.classList.toggle('error', !!isError);
+  };
+  const done = (text) => {
+    state.lastExport = todayString();
+    saveState();
+    document.getElementById('last-export').textContent = lastExportText();
+    msg(text);
+  };
+
+  if (canShare) {
+    document.getElementById('share').onclick = async () => {
+      try {
+        await navigator.share({ files: [exportFile('txt')], title: 'Ortho Words の記録' });
+        done('書き出しました。');
+      } catch (e) {
+        if (e.name !== 'AbortError') msg('共有できませんでした。「このスマホに保存」を試してください。', true); // AbortError は自分でやめたとき
+      }
+    };
+  }
+
+  document.getElementById('download').onclick = () => {
+    const file = exportFile('json');
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    done(`「${file.name}」を保存しました（スマホの「ダウンロード」フォルダ）。`);
+  };
+
+  const fileInput = document.getElementById('import-file');
+  document.getElementById('import').onclick = () => fileInput.click();
+  fileInput.onchange = async () => {
+    const f = fileInput.files[0];
+    fileInput.value = ''; // 同じファイルをもう一度選んでも動くように
+    if (!f) return;
+    let data = null;
+    try {
+      data = JSON.parse(await f.text());
+    } catch (e) {
+      // 下でまとめて知らせる
+    }
+    if (!data || data.app !== 'ortho-words' || !data.state || data.state.version !== 1
+        || !data.state.stats || typeof data.state.stats !== 'object') {
+      msg('このファイルは読み込めません（Ortho Words で書き出した記録ではないようです）。', true);
+      return;
+    }
+    const when = data.exportedAt ? formatJa(formatDate(new Date(data.exportedAt))) : '日付の分からない日';
+    const ok = confirm(`${when}に書き出した記録（${Object.keys(data.state.stats).length}語分）を読み込みます。\n`
+      + `今の記録（${Object.keys(state.stats).length}語分）は置き換わります。よろしいですか？`);
+    if (!ok) return;
+    state = data.state;
+    saveState();
+    inRecords = false;
+    start(); // 読み込んだ記録で、今日の問題を出し直す
+  };
+
+  document.getElementById('back').onclick = () => {
+    inRecords = false;
+    progress.textContent = prevProgress;
+    if (back) back();
+    else start();
+  };
+}
+
+// 書き出すファイル。中身は記録そのもの（state）に、どのアプリのものか・いつ書き出したかを添えたもの
+function exportFile(ext) {
+  const data = {
+    app: 'ortho-words',
+    format: 1,
+    exportedAt: new Date().toISOString(),
+    state: { ...state, lastExport: todayString() },
+  };
+  const name = `ortho-words-record-${todayString()}.${ext}`;
+  return new File([JSON.stringify(data)], name, { type: ext === 'txt' ? 'text/plain' : 'application/json' });
+}
+
+function lastExportText() {
+  if (!state.lastExport) return 'まだ書き出していません';
+  const n = daysBetween(state.lastExport, todayString());
+  return `${formatJa(state.lastExport)}（${n === 0 ? '今日' : `${n}日前`}）`;
+}
+
 // ---- 記録の読み書き ----
-// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known }] } }
+// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known }] }, lastExport }
+// lastExport は最後に記録を書き出した日（2026-12-11 追加）
 // streak は「分かった」が続いた回数、due は次に出す日（2026-12-11 追加。それより前の記録にはないので streakOf・dueDate で補う）
 // items には、その日に出したセットが順に並ぶ（round が何セット目か）
 function loadState() {
@@ -391,6 +536,18 @@ function todayString() {
 function addDays(dateString, n) {
   const [y, m, d] = dateString.split('-').map(Number);
   return formatDate(new Date(y, m - 1, d + n));
+}
+
+// 2つの日付（"2026-12-11" の形）の間の日数
+function daysBetween(from, to) {
+  const toDate = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  return Math.round((toDate(to) - toDate(from)) / 86400000);
+}
+
+// "2026-12-11" → "2026年12月11日"
+function formatJa(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return `${y}年${m}月${d}日`;
 }
 
 function formatDate(d) {
