@@ -75,7 +75,7 @@
     {"en": "The ethics committee waived the requirement for informed consent.", "ja": "倫理委員会はインフォームド・コンセント取得の要件を免除した。", "blank": "waived"},
     {"en": "The journal agreed to waive the publication fee for our trial.", "ja": "その雑誌は我々の試験の掲載料を免除することに同意した。", "blank": "waive"},
     {"en": "Patients who waive physiotherapy tend to have poorer functional outcomes.", "ja": "理学療法を辞退した患者は機能的成績が劣る傾向がある。", "blank": "waive"}]},
-  {"word": "frank", "meaning": "率直な、明らかな","frequency": "高", "lookups": 1, "examples": [
+  {"word": "frank", "meaning": "率直な、明らかな", "frequency": "高", "lookups": 1, "examples": [
     {"en": "We had a frank discussion with the patient about the risks of revision surgery.", "ja": "再手術のリスクについて患者と率直に話し合った。", "blank": "frank"},
     {"en": "Radiographs showed frank dislocation of the shoulder.", "ja": "X線では肩関節の明らかな脱臼を認めた。", "blank": "frank"},
     {"en": "The reviewers gave frank feedback on the weaknesses of our study design.", "ja": "査読者は我々の研究デザインの弱点について率直な意見をくれた。", "blank": "frank"}]},
@@ -98,5 +98,9 @@
   {"word": "resolution", "meaning": "消退・解像度・決意", "frequency": "高", "lookups": 1, "examples": [
     {"en": "MRI showed complete resolution of the bone marrow edema at six months.", "ja": "6か月時のMRIで骨髄浮腫は完全に消退していた。", "blank": "resolution"},
     {"en": "High-resolution CT is useful for assessing intra-articular fractures.", "ja": "高解像度CTは関節内骨折の評価に有用だ。", "blank": "resolution"},
-    {"en": "Symptoms improved, but radiographic resolution of the lesion took longer.", "ja": "症状は改善したが、病変の画像上の消退にはさらに時間がかかった。", "blank": "resolution"}]}
+    {"en": "Symptoms improved, but radiographic resolution of the lesion took longer.", "ja": "症状は改善したが、病変の画像上の消退にはさらに時間がかかった。", "blank": "resolution"}]},
+  {"word": "grief", "meaning": "深い悲しみ、悲嘆", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "Prolonged grief after the loss of a spouse was associated with slower recovery after hip fracture surgery.", "ja": "配偶者を亡くした後の遷延する悲嘆は、大腿骨近位部骨折術後の回復の遅れと関連していた。", "blank": "grief"},
+    {"en": "The surgeon took time to support the family in their grief after the patient died of a pulmonary embolism.", "ja": "患者が肺塞栓症で亡くなった後、外科医は時間を取って悲しみに暮れる家族を支えた。", "blank": "grief"},
+    {"en": "Amputation can trigger grief comparable to the loss of a loved one.", "ja": "四肢切断は、愛する人を失ったときに匹敵する悲嘆を引き起こしうる。", "blank": "grief"}]}
 ]
