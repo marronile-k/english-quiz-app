@@ -1,0 +1,102 @@
+[
+  {"word": "for ages", "meaning": "長い間、ずっと", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "I have been waiting for ages for the reviewers' comments on our fracture study.", "ja": "骨折研究への査読者のコメントをずっと待っている。", "blank": "for ages"},
+    {"en": "The patient had put up with knee pain for ages before seeking surgical advice.", "ja": "患者は手術の相談をする前に長い間膝の痛みを我慢していた。", "blank": "for ages"},
+    {"en": "This classification system has been used for ages in hand surgery.", "ja": "この分類法は手外科で長い間使われてきた。", "blank": "for ages"}]},
+  {"word": "stupefy", "meaning": "呆然とさせる", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "The sheer number of rejections stupefied him.", "ja": "度重なる不採択に彼は呆然とした。", "blank": "stupefied"},
+    {"en": "The unexpected complication rate stupefied the surgical team.", "ja": "予想外の合併症率に手術チームは呆然とした。", "blank": "stupefied"},
+    {"en": "High doses of opioids can stupefy elderly patients after hip surgery.", "ja": "高用量のオピオイドは股関節手術後の高齢患者を朦朧とさせることがある。", "blank": "stupefy"}]},
+  {"word": "crouch", "meaning": "かがむ、しゃがむ", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "The patient could not crouch because of hip pain after the operation.", "ja": "患者は術後の股関節痛のためしゃがむことができなかった。", "blank": "crouch"},
+    {"en": "Pain when crouching is a common symptom of a meniscal tear.", "ja": "しゃがむときの痛みは半月板損傷によくある症状だ。", "blank": "crouching"},
+    {"en": "He crouched to pick up the box and felt a sudden pain in his lower back.", "ja": "彼は箱を拾おうとかがんだとき、腰に急な痛みを感じた。", "blank": "crouched"}]},
+  {"word": "trolley", "meaning": "カート、ワゴン", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "The nurse brought the dressing trolley to the bedside.", "ja": "看護師が包帯交換用のワゴンをベッドサイドに運んできた。", "blank": "trolley"},
+    {"en": "The patient was transferred from the trolley to the operating table.", "ja": "患者はストレッチャーから手術台に移された。", "blank": "trolley"},
+    {"en": "All implants were laid out on a sterile trolley before the incision.", "ja": "切開前にすべてのインプラントが清潔なワゴンの上に並べられた。", "blank": "trolley"}]},
+  {"word": "faint-hearted", "meaning": "臆病な、気の弱い", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "Revision hip surgery is not for the faint-hearted.", "ja": "股関節の再置換術は気の弱い人には向かない。", "blank": "faint-hearted"},
+    {"en": "Writing a systematic review is not a task for the faint-hearted.", "ja": "システマティックレビューの執筆は気の弱い人向けの仕事ではない。", "blank": "faint-hearted"},
+    {"en": "A faint-hearted approach to spinal deformity correction may leave residual imbalance.", "ja": "脊柱変形の矯正に及び腰で臨むと、バランス不良が残ることがある。", "blank": "faint-hearted"}]},
+  {"word": "impose", "meaning": "課す、押しつける", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "The new guidelines impose strict limits on opioid prescriptions after surgery.", "ja": "新しいガイドラインは術後のオピオイド処方に厳しい制限を課している。", "blank": "impose"},
+    {"en": "Hip arthroplasty imposes considerable demands on elderly patients.", "ja": "人工股関節置換術は高齢患者にかなりの負担を課す。", "blank": "imposes"},
+    {"en": "Weight-bearing restrictions were imposed for six weeks after the osteotomy.", "ja": "骨切り術後6週間は荷重制限が課された。", "blank": "imposed"}]},
+  {"word": "as mad as a hatter", "meaning": "完全にいかれている", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "He seemed as mad as a hatter, talking to himself all night.", "ja": "一晩中独り言を言っていて、彼は完全にいかれているようだった。", "blank": "as mad as a hatter"},
+    {"en": "The reviewer called the proposed protocol as mad as a hatter.", "ja": "査読者は提案されたプロトコルを正気の沙汰ではないと評した。", "blank": "as mad as a hatter"},
+    {"en": "Operating on that fracture without imaging would be as mad as a hatter.", "ja": "画像検査なしにその骨折を手術するなど正気の沙汰ではない。", "blank": "as mad as a hatter"}]},
+  {"word": "deplete", "meaning": "枯渇させる、減らす", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "Long-term steroid use can deplete bone mineral density.", "ja": "ステロイドの長期使用は骨密度を減少させることがある。", "blank": "deplete"},
+    {"en": "Major spinal surgery may rapidly deplete the patient's blood volume.", "ja": "大きな脊椎手術は患者の循環血液量を急速に減らすことがある。", "blank": "deplete"},
+    {"en": "Glycogen stores were depleted after prolonged immobilization.", "ja": "長期の固定後、グリコーゲン貯蔵は枯渇していた。", "blank": "depleted"}]},
+  {"word": "imperative", "meaning": "不可欠な、命令法", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "It is imperative to rule out compartment syndrome after a tibial fracture.", "ja": "脛骨骨折後はコンパートメント症候群を除外することが不可欠だ。", "blank": "imperative"},
+    {"en": "Early mobilization is imperative to prevent venous thromboembolism.", "ja": "静脈血栓塞栓症を防ぐには早期離床が不可欠だ。", "blank": "imperative"},
+    {"en": "Accurate reporting of complications is an ethical imperative in clinical research.", "ja": "合併症を正確に報告することは臨床研究における倫理的責務だ。", "blank": "imperative"}]},
+  {"word": "intriguing", "meaning": "興味をそそる", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "These intriguing findings suggest a role for vitamin D in fracture healing.", "ja": "この興味深い結果は骨折治癒にビタミンDが関与することを示唆している。", "blank": "intriguing"},
+    {"en": "It is intriguing that younger patients reported worse outcomes.", "ja": "若い患者の方が成績が悪かったのは興味深い。", "blank": "intriguing"},
+    {"en": "The case presents an intriguing pattern of bilateral stress fractures.", "ja": "この症例は両側疲労骨折という興味深い所見を示している。", "blank": "intriguing"}]},
+  {"word": "narrative", "meaning": "物語、語り", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "We performed a narrative review of treatments for frozen shoulder.", "ja": "我々は凍結肩の治療に関するナラティブレビューを行った。", "blank": "narrative"},
+    {"en": "The patient's narrative of the injury did not match the fracture pattern.", "ja": "患者の受傷経緯の説明は骨折型と一致しなかった。", "blank": "narrative"},
+    {"en": "A clear narrative helps reviewers follow the logic of your discussion.", "ja": "明確な筋書きがあると査読者は考察の論理を追いやすくなる。", "blank": "narrative"}]},
+  {"word": "soggy", "meaning": "びしょ濡れの", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "The dressing had become soggy with wound exudate.", "ja": "包帯は創部の滲出液でびしょ濡れになっていた。", "blank": "soggy"},
+    {"en": "A soggy plaster cast should be replaced to avoid skin maceration.", "ja": "皮膚の浸軟を避けるため、濡れたギプスは交換すべきだ。", "blank": "soggy"},
+    {"en": "The surgeon noted soggy, degenerated tissue around the rotator cuff tear.", "ja": "術者は腱板断裂周囲にぐずぐずの変性組織を認めた。", "blank": "soggy"}]},
+  {"word": "wobbly", "meaning": "ぐらぐらする", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "The patient complained that her knee felt wobbly when going downstairs.", "ja": "患者は階段を下りるとき膝がぐらぐらすると訴えた。", "blank": "wobbly"},
+    {"en": "A wobbly implant on radiographs may indicate aseptic loosening.", "ja": "X線上でぐらつくインプラントは無菌性ゆるみを示唆しうる。", "blank": "wobbly"},
+    {"en": "He felt wobbly on his feet for several days after spinal anesthesia.", "ja": "彼は脊椎麻酔後数日間、足元がふらついた。", "blank": "wobbly"}]},
+  {"word": "parchment", "meaning": "羊皮紙", "frequency": "低", "lookups": 1, "examples": [
+    {"en": "The skin of elderly patients on long-term steroids can be as thin as parchment.", "ja": "ステロイドを長期使用している高齢患者の皮膚は羊皮紙のように薄いことがある。", "blank": "parchment"},
+    {"en": "Early anatomical drawings of the spine were preserved on parchment.", "ja": "脊椎の初期の解剖図は羊皮紙に残されていた。", "blank": "parchment"},
+    {"en": "Parchment-like skin over the shin makes wound closure difficult.", "ja": "すねの羊皮紙のような皮膚は創閉鎖を難しくする。", "blank": "Parchment"}]},
+  {"word": "old codger", "meaning": "変わり者の爺さん", "frequency": "低", "lookups": 1, "examples": [
+    {"en": "The old codger refused a walker but agreed to physiotherapy.", "ja": "その頑固な爺さんは歩行器を拒んだが、理学療法には同意した。", "blank": "old codger"},
+    {"en": "He called himself an old codger who still wanted to play golf after his hip replacement.", "ja": "彼は股関節置換術後もゴルフをしたい変わり者の爺さんだと自称した。", "blank": "old codger"},
+    {"en": "Every ward seems to have one old codger who knows all the nurses by name.", "ja": "どの病棟にも看護師全員の名前を知っている名物爺さんが一人はいるものだ。", "blank": "old codger"}]},
+  {"word": "imperious", "meaning": "横柄な、傲慢な", "frequency": "低", "lookups": 1, "examples": [
+    {"en": "The senior surgeon's imperious manner discouraged residents from asking questions.", "ja": "上級医の横柄な態度のせいで研修医は質問しにくかった。", "blank": "imperious"},
+    {"en": "The reviewer's imperious tone made the comments hard to accept.", "ja": "査読者の高圧的な口調のせいでコメントを受け入れにくかった。", "blank": "imperious"},
+    {"en": "An imperious attitude in the operating room can compromise team communication.", "ja": "手術室での傲慢な態度はチームの意思疎通を損ないうる。", "blank": "imperious"}]},
+  {"word": "qualitative", "meaning": "質的な、性質上の", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "We conducted a qualitative study of patients' experiences after ACL reconstruction.", "ja": "我々はACL再建術後の患者の体験について質的研究を行った。", "blank": "qualitative"},
+    {"en": "Qualitative assessment of bone union was based on CT findings.", "ja": "骨癒合の質的評価はCT所見に基づいて行った。", "blank": "Qualitative"},
+    {"en": "Both quantitative and qualitative data were collected from the surgeons.", "ja": "術者から量的データと質的データの両方を収集した。", "blank": "qualitative"}]},
+  {"word": "binary", "meaning": "2要素の、2進法の", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "Union was treated as a binary outcome: healed or not healed.", "ja": "骨癒合は癒合・非癒合の二値アウトカムとして扱った。", "blank": "binary"},
+    {"en": "A binary logistic regression was used to identify risk factors for infection.", "ja": "感染のリスク因子の同定には二項ロジスティック回帰を用いた。", "blank": "binary"},
+    {"en": "Return to sport is not a simple binary decision.", "ja": "スポーツ復帰は単純な二者択一の判断ではない。", "blank": "binary"}]},
+  {"word": "waive", "meaning": "放棄する、免除する", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "The ethics committee waived the requirement for informed consent.", "ja": "倫理委員会はインフォームド・コンセント取得の要件を免除した。", "blank": "waived"},
+    {"en": "The journal agreed to waive the publication fee for our trial.", "ja": "その雑誌は我々の試験の掲載料を免除することに同意した。", "blank": "waive"},
+    {"en": "Patients who waive physiotherapy tend to have poorer functional outcomes.", "ja": "理学療法を辞退した患者は機能的成績が劣る傾向がある。", "blank": "waive"}]},
+  {"word": "frank", "meaning": "率直な", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "We had a frank discussion with the patient about the risks of revision surgery.", "ja": "再手術のリスクについて患者と率直に話し合った。", "blank": "frank"},
+    {"en": "Radiographs showed frank dislocation of the shoulder.", "ja": "X線では肩関節の明らかな脱臼を認めた。", "blank": "frank"},
+    {"en": "The reviewers gave frank feedback on the weaknesses of our study design.", "ja": "査読者は我々の研究デザインの弱点について率直な意見をくれた。", "blank": "frank"}]},
+  {"word": "stick out", "meaning": "突き出る・目立つ", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "A screw tip was sticking out beyond the cortex on the postoperative CT.", "ja": "術後CTでスクリューの先端が皮質骨から突き出ていた。", "blank": "sticking out"},
+    {"en": "The bone fragment sticks out through the skin in an open fracture.", "ja": "開放骨折では骨片が皮膚を突き破って突き出る。", "blank": "sticks out"},
+    {"en": "One finding sticks out in this cohort: the high rate of nonunion in smokers.", "ja": "このコホートで目立つ所見は、喫煙者の偽関節率の高さだ。", "blank": "sticks out"}]},
+  {"word": "privilege", "meaning": "特権・光栄", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "It is a privilege to present our results at this congress.", "ja": "この学会で我々の結果を発表できることを光栄に思う。", "blank": "privilege"},
+    {"en": "Operating privileges were granted to the new spine surgeon.", "ja": "新任の脊椎外科医に手術の執刀権限が与えられた。", "blank": "privileges"},
+    {"en": "Access to robotic surgery remains a privilege of large centers.", "ja": "ロボット手術を利用できるのは依然として大規模施設の特権だ。", "blank": "privilege"}]},
+  {"word": "come out of it", "meaning": "意識が戻る・立ち直る", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "The patient was drowsy after anesthesia but came out of it within an hour.", "ja": "患者は麻酔後うとうとしていたが、1時間以内に意識がはっきりした。", "blank": "came out of it"},
+    {"en": "Delirium after hip fracture surgery is common, but most elderly patients come out of it.", "ja": "大腿骨近位部骨折術後のせん妄はよくあるが、高齢患者の多くは回復する。", "blank": "come out of it"},
+    {"en": "After the long rejection streak, she finally came out of it and resubmitted the paper.", "ja": "不採択続きのあと、彼女はようやく立ち直って論文を再投稿した。", "blank": "came out of it"}]},
+  {"word": "off limits", "meaning": "立入禁止・禁止の", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "The operating room is off limits to visitors.", "ja": "手術室は面会者の立入禁止だ。", "blank": "off limits"},
+    {"en": "Contact sports are off limits for three months after ACL reconstruction.", "ja": "ACL再建術後3か月間はコンタクトスポーツが禁止だ。", "blank": "off limits"},
+    {"en": "The raw patient data were off limits to anyone outside the research team.", "ja": "生の患者データは研究チーム以外には閲覧禁止だった。", "blank": "off limits"}]},
+  {"word": "resolution", "meaning": "消退・解像度・決意", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "MRI showed complete resolution of the bone marrow edema at six months.", "ja": "6か月時のMRIで骨髄浮腫は完全に消退していた。", "blank": "resolution"},
+    {"en": "High-resolution CT is useful for assessing intra-articular fractures.", "ja": "高解像度CTは関節内骨折の評価に有用だ。", "blank": "resolution"},
+    {"en": "Symptoms improved, but radiographic resolution of the lesion took longer.", "ja": "症状は改善したが、病変の画像上の消退にはさらに時間がかかった。", "blank": "resolution"}]}
+]

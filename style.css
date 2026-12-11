@@ -1,0 +1,95 @@
+/* 色はここでまとめて決める。スマホがダークモードのときは下の @media の色に切り替わる */
+:root {
+  --bg: #f7f7f5;
+  --fg: #222;
+  --sub: #666;
+  --card: #fff;
+  --line: #ddd;
+  --accent: #2f6fde;
+  --on-accent: #fff;
+  --ok: #1e8e3e;
+  --ng: #d93025;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1b1d;
+    --fg: #eee;
+    --sub: #aaa;
+    --card: #26262a;
+    --line: #3a3a3f;
+    --accent: #7aa7ff;
+    --on-accent: #111;
+    --ok: #5bd07a;
+    --ng: #ff7b72;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+h1 { font-size: 1.1rem; margin: 0; }
+#progress { margin: 0; color: var(--sub); }
+
+main { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+
+/* 問題 */
+.type { color: var(--sub); margin: 0 0 4px; }
+.prompt { font-size: 1.25rem; margin: 0 0 12px; }
+.prompt strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.hint { color: var(--sub); margin: 0 0 20px; }
+
+/* ボタン（指で押しやすいよう大きめ） */
+button {
+  font-size: 1.05rem;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+button.primary {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.tip { color: var(--sub); font-size: 0.85rem; text-align: center; margin: 8px 0 0; }
+.choices { display: flex; gap: 12px; margin-top: 12px; }
+.choices button { flex: 1; padding: 12px 8px; white-space: nowrap; }
+button.ok { border-color: var(--ok); color: var(--ok); }
+button.ng { border-color: var(--ng); color: var(--ng); }
+
+/* 答えのカード */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.card p { margin: 4px 0; }
+.word { font-size: 1.3rem; font-weight: bold; }
+.ex strong { color: var(--accent); }
+.ja { color: var(--sub); }
+
+/* 最後の結果画面 */
+.score { font-size: 1.4rem; font-weight: bold; margin: 0 0 8px; }
+.stats p { color: var(--sub); }
+.wrong-list { padding-left: 1.2em; }
+.error { color: var(--ng); }

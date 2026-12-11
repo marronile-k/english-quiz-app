@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英単語クイズ</title>
+  <!-- ホーム画面に置くための設定（名前・アイコン・色） -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1b1d" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>英単語クイズ</h1>
+    <p id="progress"></p>
+  </header>
+  <!-- 問題・答え・結果は、app.js がこの中を書き換えて表示する -->
+  <main id="app">
+    <p>読み込み中…</p>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    // 電波がなくても開けるように、Service Worker（sw.js）を登録する
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>

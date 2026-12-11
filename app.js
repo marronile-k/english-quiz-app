@@ -1,0 +1,319 @@
+// 英単語クイズ アプリ本体
+// ステップ2：その日の10問を決めて、同じ日は開き直しても同じ10問（途中からの続き）にする。
+//            分かった／分からなかったをスマホの中（localStorage）に保存し、
+//            前に「分からなかった」単語や、検索回数が増えた単語を次の日に優先して出す。
+
+const QUESTIONS_PER_DAY = 10;
+const STORAGE_KEY = 'english-quiz-v1'; // スマホの中に記録をしまうときの名前
+
+// 問題の種類と、画面に出す名前
+const TYPE_LABELS = {
+  fill: '穴埋め',
+  ja2en: '日→英',
+  en2ja: '英→日',
+  ctx: '例文で英→日',
+};
+const TYPES = Object.keys(TYPE_LABELS);
+
+const app = document.getElementById('app');
+const progress = document.getElementById('progress');
+
+let words = [];          // words.json の中身
+let state = null;        // 保存している記録（loadState を参照）
+let questions = [];      // 今日の問題
+let current = 0;         // 今何問目か（0から数える）
+let reviewing = false;   // 「もう一度解く」の最中は記録しない
+let reviewResults = [];  // 「もう一度解く」の結果（保存しない）
+
+start();
+
+// アプリを開いたまま日付が変わったとき（朝にスマホで開き直したときなど）は、新しい10問にする
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state && state.today && state.today.date !== todayString()) {
+    start();
+  }
+});
+
+// ---- 起動：単語と記録を読み込み、今日の10問を用意する ----
+async function start() {
+  try {
+    const res = await fetch('words.json', { cache: 'no-store' });
+    words = await res.json();
+  } catch (e) {
+    app.innerHTML = '<p class="error">words.json を読み込めませんでした。serve.ps1 で開いているか確認してください。</p>';
+    return;
+  }
+
+  state = loadState();
+  const today = todayString();
+  if (!state.today || state.today.date !== today) {
+    state.today = { date: today, items: pickToday() }; // 日付が変わっていたら、新しく10問を選ぶ
+    saveState();
+  }
+
+  questions = buildQuestions(state.today.items);
+  reviewing = false;
+
+  // 途中まで解いていたら続きから。全部終わっていたら結果を出す
+  current = questions.findIndex((q) => q.item.known === undefined);
+  if (current === -1) showSummary();
+  else showQuestion();
+}
+
+// ---- 今日の10語を選ぶ ----
+// 優先順：①苦手な単語 → ②まだ出していない単語（検索回数が多いものから） → ③最後に出してから日が経った単語
+function pickToday() {
+  const stats = state.stats;
+  const byLastDate = (a, b) => stats[a.word].lastDate.localeCompare(stats[b.word].lastDate);
+  const byLookups = (a, b) => (b.lookups || 0) - (a.lookups || 0);
+
+  // 同じ条件の中では順番がばらばらになるよう、先に混ぜてから並べ替える
+  const weak = shuffle(words.filter((w) => isWeak(w))).sort(byLastDate);
+  const fresh = shuffle(words.filter((w) => !stats[w.word])).sort(byLookups);
+  const rest = shuffle(words.filter((w) => stats[w.word] && !isWeak(w))).sort(byLastDate);
+  const chosen = [...weak, ...fresh, ...rest].slice(0, QUESTIONS_PER_DAY);
+
+  // 形式はどれもだいたい同じ数に（10問を4形式で分けると2つの形式が1問多くなる。どれが多くなるかも毎回くじ引き）
+  const order = shuffle(TYPES);
+  const types = shuffle(chosen.map((_, i) => order[i % order.length]));
+
+  // 苦手な単語ばかりが最初に続かないよう、出す順番も混ぜる
+  return shuffle(chosen.map((w, i) => ({
+    word: w.word,
+    type: types[i],
+    ex: Math.floor(Math.random() * (w.examples ? w.examples.length : 1)), // どの例文を使うか
+  })));
+}
+
+// 苦手な単語：前に「分からなかった」単語か、最後に出したあとで検索回数が増えた単語
+// （また調べたということは、まだ覚えていないということなので）
+function isWeak(word) {
+  const s = state.stats[word.word];
+  if (!s) return false;
+  if (s.lastKnown === false) return true;
+  return s.lookupsAtLast !== undefined && (word.lookups || 0) > s.lookupsAtLast;
+}
+
+// 保存してある「今日の10問」から、表示用の問題を作る
+function buildQuestions(items) {
+  return items
+    .map((item) => {
+      const w = words.find((x) => x.word === item.word);
+      return w ? { item, ...makeQuestion(w, item.type, item.ex) } : null; // words.json から消えた単語は飛ばす
+    })
+    .filter(Boolean);
+}
+
+// ---- 1語から1問を作る ----
+function makeQuestion(word, type, exIndex) {
+  const list = word.examples || [];
+  const ex = list[exIndex] || list[0] || null;
+
+  if (type === 'fill') {
+    const blanked = ex ? blankOut(ex.en, ex.blank) : null;
+    if (blanked) {
+      const n = countWords(ex.blank);
+      return { type, word, ex, prompt: blanked, hint: ex.ja + (n > 1 ? `（※${n}語）` : '') };
+    }
+    type = 'ja2en'; // 例文に空欄にする語が見つからなければ、日→英で出す
+  }
+
+  if (type === 'ja2en') {
+    return { type, word, ex, prompt: `「${word.meaning}」`, hint: lengthHint(word.word) };
+  }
+
+  if (type === 'ctx') {
+    // 例文の中で単語を太字にして見せ、その意味を考えてもらう（同じ単語でも例文ごとに意味が違うことがある）
+    if (ex && findWord(ex.en, ex.blank)) {
+      return { type, word, ex, promptHtml: highlight(ex.en, ex.blank), ask: '太字の語の意味は？' };
+    }
+    type = 'en2ja'; // 例文に語が見つからなければ、ふつうの英→日で出す
+  }
+
+  return { type: 'en2ja', word, ex, prompt: word.word, hint: '' };
+}
+
+// 例文の中の blank の部分を ____ に置き換える。見つからなければ null
+function blankOut(sentence, blank) {
+  const m = findWord(sentence, blank);
+  if (!m) return null;
+  const line = blank.trim().split(/\s+/).map(() => '____').join(' ');
+  return sentence.slice(0, m.index) + line + sentence.slice(m.index + m.length);
+}
+
+// 文の中から語を探す（大文字・小文字は区別しない、単語の途中では当てない）
+function findWord(sentence, target) {
+  if (!target) return null;
+  const re = new RegExp(`\\b${escapeRegExp(target.trim())}\\b`, 'i');
+  const m = re.exec(sentence);
+  return m ? { index: m.index, length: m[0].length } : null;
+}
+
+// 日→英のヒント：「c で始まる6文字」「o で始まる2語」
+function lengthHint(answer) {
+  const n = countWords(answer);
+  if (n > 1) return `${answer[0]} で始まる${n}語`;
+  return `${answer[0]} で始まる${answer.length}文字`;
+}
+
+function countWords(s) {
+  return s.trim().split(/\s+/).length;
+}
+
+// ---- 問題を表示する ----
+function showQuestion() {
+  const q = questions[current];
+  progress.textContent = `${reviewing ? '復習 ' : ''}${current + 1} / ${questions.length}`;
+
+  // promptHtml は太字などを含む表示用（highlight() で安全に作ったもの）。ふつうは prompt を文字のまま出す
+  let html = `<p class="type">【${TYPE_LABELS[q.type]}】</p>
+    <p class="prompt">${q.promptHtml || esc(q.prompt)}</p>`;
+  if (q.ask) html += `<p class="hint">${esc(q.ask)}</p>`;
+  if (q.hint) html += `<p class="hint">ヒント：${esc(q.hint)}</p>`;
+  html += `<button id="reveal" class="primary">答えを見る</button>
+    <p class="tip">頭の中で答えを決めてから押す。迷ったら「分からなかった」</p>`;
+  app.innerHTML = html;
+
+  const reveal = document.getElementById('reveal');
+  reveal.onclick = () => showAnswer(q);
+  reveal.focus(); // PC では Enter キーでも押せるように
+}
+
+// ---- 答えを見せて、分かったかどうかを自分で押してもらう ----
+function showAnswer(q) {
+  app.innerHTML = `
+    <p class="type">【${TYPE_LABELS[q.type]}】</p>
+    ${answerCard(q)}
+    <div class="choices">
+      <button id="known" class="ok">○ 分かった</button>
+      <button id="unknown" class="ng">× 分からなかった</button>
+    </div>`;
+  document.getElementById('known').onclick = () => record(q, true);
+  document.getElementById('unknown').onclick = () => record(q, false);
+}
+
+// 押した結果を記録して、次の問題へ
+function record(q, known) {
+  if (reviewing) {
+    reviewResults.push({ q, known }); // 復習は記録しない
+  } else {
+    q.item.known = known;
+    const s = state.stats[q.word.word] || (state.stats[q.word.word] = { seen: 0, known: 0 });
+    s.seen += 1;
+    if (known) s.known += 1;
+    s.lastDate = state.today.date;
+    s.lastKnown = known;
+    s.lookupsAtLast = q.word.lookups || 0; // このときの検索回数を覚えておき、あとで増えたかを見る
+    saveState(); // 1問ごとに保存（途中でアプリを閉じても消えない）
+  }
+  current += 1;
+  if (current < questions.length) showQuestion();
+  else showSummary();
+}
+
+// 答えのカード：単語・意味・例文（答えの部分を太字）・訳
+function answerCard(q) {
+  const w = q.word;
+  let html = `<div class="card">
+    <p class="word">${esc(w.word)}</p>
+    <p>意味：${esc(w.meaning)}</p>`;
+  if (q.ex) {
+    html += `<p class="ex">${highlight(q.ex.en, q.ex.blank || w.word)}</p>
+      <p class="ja">${esc(q.ex.ja)}</p>`;
+  }
+  return html + '</div>';
+}
+
+function highlight(sentence, target) {
+  const m = findWord(sentence, target);
+  if (!m) return esc(sentence);
+  return esc(sentence.slice(0, m.index))
+    + '<strong>' + esc(sentence.slice(m.index, m.index + m.length)) + '</strong>'
+    + esc(sentence.slice(m.index + m.length));
+}
+
+// ---- 結果 ----
+function showSummary() {
+  const results = reviewing ? reviewResults : questions.map((q) => ({ q, known: q.item.known }));
+  const known = results.filter((r) => r.known).length;
+  const unknown = results.filter((r) => !r.known);
+  const [, m, d] = state.today.date.split('-').map(Number);
+
+  progress.textContent = reviewing ? '復習の結果' : '今日の結果';
+  let html = `<p class="type">${m}月${d}日${reviewing ? '（復習・記録なし）' : ''}</p>
+    <p class="score">${results.length}問中 ${known}問 分かった</p>`;
+  if (unknown.length > 0) {
+    html += '<p>分からなかった単語：</p><ul class="wrong-list">'
+      + unknown.map((r) => `<li><strong>${esc(r.q.word.word)}</strong>：${esc(r.q.word.meaning)}</li>`).join('')
+      + '</ul>';
+  }
+
+  // これまでの記録
+  const seenCount = words.filter((w) => state.stats[w.word]).length;
+  const weakCount = words.filter((w) => isWeak(w)).length;
+  html += `<div class="card stats">
+      <p>これまでに出した単語：${seenCount} / ${words.length}語</p>
+      <p>苦手として残っている単語：${weakCount}語</p>
+    </div>
+    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は優先して出します。</p>
+    <button id="again" class="primary">今日の10問をもう一度（記録しない）</button>`;
+  app.innerHTML = html;
+
+  document.getElementById('again').onclick = () => {
+    reviewing = true;
+    reviewResults = [];
+    current = 0;
+    showQuestion();
+  };
+}
+
+// ---- 記録の読み書き ----
+// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast } }, today: { date, items: [{ word, type, ex, known }] } }
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && s.version === 1) return s;
+  } catch (e) {
+    // 読めなければ新しく始める
+  }
+  return { version: 1, stats: {}, today: null };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // 保存できない環境（プライベートモードなど）でも、解くことはできるようにしておく
+  }
+}
+
+// 今日の日付（スマホの時刻で "2026-12-11" の形）
+// 動作確認用：アドレスの最後に ?date=2026-12-12 と付けると、その日として動く
+function todayString() {
+  const forced = new URLSearchParams(location.search).get('date');
+  if (forced && /^\d{4}-\d{2}-\d{2}$/.test(forced)) return forced;
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// ---- 小さな道具 ----
+// 配列の順番をばらばらにした新しい配列を返す（元の配列は変えない）
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// 文字をそのまま画面に出すときは、< や & を記号に置き換える（HTML として解釈されないように）
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
