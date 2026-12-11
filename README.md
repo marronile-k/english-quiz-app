@@ -1,6 +1,7 @@
-# 英単語クイズ（Pixel 用アプリ）
+# Ortho Words（英単語クイズ、Pixel 用アプリ）
 
 Claude プロジェクト「English words quiz」の単語で、毎朝10問を解くためのアプリ。アプリ開発の練習を兼ねる。
+例文が整形外科・論文の文脈なので、名前を「Ortho Words」にした（2026-12-11。最初は「英単語クイズ」。単語そのものは整形外科以外も入る）。リポジトリ名とアドレスは、入れ直さずに済むよう english-quiz-app のまま。
 
 **アプリ**：https://marronile-k.github.io/english-quiz-app/
 （Pixel の Chrome で開き、メニュー（︙）→「ホーム画面に追加」→「インストール」でホーム画面に置く）
@@ -99,6 +100,10 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
 - `serve.ps1`：PC で試すための簡易サーバー
 - `manifest.webmanifest`：ホーム画面に置いたときの名前・アイコン・色
 - `sw.js`：Service Worker。ファイルをスマホにしまい、電波がなくても開けるようにする
-- `icons/`：アイコン（192・512 ピクセル）
+- `icons/`：アイコン（2026-12-11 に骨盤と本の絵に変更）
+  - `icon-source.jpg`：元の絵（1024 ピクセル）。アイコンを作り直すときはここから
+  - `icon-192.png`・`icon-512.png`：元の絵の角を透明にしたもの（ブラウザのタブなど用）
+  - `icon-maskable-192.png`・`icon-maskable-512.png`：ホーム画面用。スマホは丸や角丸に切り抜くので、縁の枠と白い角を除いた絵を92%の大きさで、縁と同じ紺のグラデーションの上に置いた（絵の中身が、切り抜かれても残る範囲＝中心から40%の円に収まる）
+  - 作り方：Chrome をヘッドレスで動かし、HTML の上で切り抜き・配置した画面をそのまま PNG に保存した（Python の画像ライブラリは使っていない）
 - `tools/check_words.py`：words.json の点検、前の版との違いの表示、1語ずつ届いた JSON の取り込み
 - `.nojekyll`：GitHub Pages に、ファイルをそのまま配るよう伝える空のファイル
