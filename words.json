@@ -25,8 +25,8 @@
     {"en": "Weight-bearing restrictions were imposed for six weeks after the osteotomy.", "ja": "骨切り術後6週間は荷重制限が課された。", "blank": "imposed"}]},
   {"word": "as mad as a hatter", "meaning": "完全にいかれている", "frequency": "中", "lookups": 1, "examples": [
     {"en": "He seemed as mad as a hatter, talking to himself all night.", "ja": "一晩中独り言を言っていて、彼は完全にいかれているようだった。", "blank": "as mad as a hatter"},
-    {"en": "The reviewer called the proposed protocol as mad as a hatter.", "ja": "査読者は提案されたプロトコルを正気の沙汰ではないと評した。", "blank": "as mad as a hatter"},
-    {"en": "Operating on that fracture without imaging would be as mad as a hatter.", "ja": "画像検査なしにその骨折を手術するなど正気の沙汰ではない。", "blank": "as mad as a hatter"}]},
+    {"en": "Our old anatomy professor was as mad as a hatter, but his lectures were brilliant.", "ja": "昔の解剖学の教授は完全にいかれていたが、講義は見事だった。", "blank": "as mad as a hatter"},
+    {"en": "He's as mad as a hatter, but he's the best spine surgeon I know.", "ja": "彼は完全にいかれているが、私の知る限り最高の脊椎外科医だ。", "blank": "as mad as a hatter"}]},
   {"word": "deplete", "meaning": "枯渇させる、減らす", "frequency": "高", "lookups": 1, "examples": [
     {"en": "Long-term steroid use can deplete bone mineral density.", "ja": "ステロイドの長期使用は骨密度を減少させることがある。", "blank": "deplete"},
     {"en": "Major spinal surgery may rapidly deplete the patient's blood volume.", "ja": "大きな脊椎手術は患者の循環血液量を急速に減らすことがある。", "blank": "deplete"},
@@ -75,7 +75,7 @@
     {"en": "The ethics committee waived the requirement for informed consent.", "ja": "倫理委員会はインフォームド・コンセント取得の要件を免除した。", "blank": "waived"},
     {"en": "The journal agreed to waive the publication fee for our trial.", "ja": "その雑誌は我々の試験の掲載料を免除することに同意した。", "blank": "waive"},
     {"en": "Patients who waive physiotherapy tend to have poorer functional outcomes.", "ja": "理学療法を辞退した患者は機能的成績が劣る傾向がある。", "blank": "waive"}]},
-  {"word": "frank", "meaning": "率直な", "frequency": "高", "lookups": 1, "examples": [
+  {"word": "frank", "meaning": "率直な、明らかな","frequency": "高", "lookups": 1, "examples": [
     {"en": "We had a frank discussion with the patient about the risks of revision surgery.", "ja": "再手術のリスクについて患者と率直に話し合った。", "blank": "frank"},
     {"en": "Radiographs showed frank dislocation of the shoulder.", "ja": "X線では肩関節の明らかな脱臼を認めた。", "blank": "frank"},
     {"en": "The reviewers gave frank feedback on the weaknesses of our study design.", "ja": "査読者は我々の研究デザインの弱点について率直な意見をくれた。", "blank": "frank"}]},
