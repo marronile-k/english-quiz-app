@@ -37,7 +37,7 @@ const EXPORT_REMIND_DAYS = 14; // 最後に書き出してからこの日数た�
 
 start();
 
-// 画面の上の「記録」ボタン：記録の書き出し・読み込みの画面を出す（問題の途中でも開ける）
+// 画面の上の「設定」ボタン：記録の書き出し・読み込みと、毎朝の通知の画面を出す（問題の途中でも開ける）
 document.getElementById('records-btn').onclick = () => {
   if (!inRecords) showRecords();
 };
@@ -385,7 +385,7 @@ function showSummary() {
   };
 }
 
-// ---- 記録の画面：書き出し・読み込み（2026-12-11 追加） ----
+// ---- 設定の画面：記録の書き出し・読み込み、毎朝の通知（2026-12-11 追加） ----
 // 記録はスマホの Chrome の中（localStorage）にしかないので、データを消したときや機種を変えたときに戻せるよう、
 // ファイルに書き出して、あとで読み込めるようにする。
 function showRecords() {
@@ -393,7 +393,7 @@ function showRecords() {
   inRecords = true;
   const back = currentView;
   const prevProgress = progress.textContent;
-  progress.textContent = '記録';
+  progress.textContent = '設定';
 
   // 共有（ドライブ・Gmail などに渡す）が使えるか。Chrome は JSON を共有で渡せないので、テキストファイルにして渡す
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [exportFile('txt')] }));
@@ -409,8 +409,21 @@ function showRecords() {
     <input id="import-file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
     <p class="tip">読み込むと、今の記録はファイルの内容に置き換わります。</p>
     <p id="records-msg" class="msg"></p>
+
+    <p class="type section">毎朝の通知</p>
+    <div class="card stats"><p>状態：<span id="push-status">確認中…</span></p></div>
+    <button id="push-on" class="wide" hidden>毎朝の通知を受け取る</button>
+    <div id="push-sub" hidden>
+      <p>下の文字列をコピーして、Claude のチャットに貼ってください。職場の PC に登録すると、毎朝5時に通知が届きます。</p>
+      <textarea id="push-json" readonly rows="5"></textarea>
+      <button id="push-copy" class="wide">文字列をコピーする</button>
+      <button id="push-off" class="wide">通知をやめる</button>
+    </div>
+    <p id="push-msg" class="msg"></p>
+
     <button id="back" class="wide">戻る</button>`;
   app.innerHTML = html;
+  setupPush();
 
   const msg = (text, isError) => {
     const el = document.getElementById('records-msg');
@@ -481,6 +494,88 @@ function showRecords() {
     if (back) back();
     else start();
   };
+}
+
+// ---- 毎朝の通知（Web プッシュ） ----
+// スマホで「受け取る」を押すと、通知の宛先（購読の文字列）ができる。それを Claude 経由で職場の PC に登録すると、
+// PC が毎朝5時に合図を送り、sw.js が通知を出す。PC 側の秘密の鍵と対になる公開の鍵が、下の VAPID_PUBLIC_KEY。
+const VAPID_PUBLIC_KEY = 'BNBYv_mGcJtwfif-Qe8PsAwA_cK2ooI3eY0BZl7enl_eSkbqfcjjnSzUeZlMQKzwGy5Wih3AcQ5hB8atVN3mSFc';
+
+async function setupPush() {
+  const status = document.getElementById('push-status');
+  const onBtn = document.getElementById('push-on');
+  const subBox = document.getElementById('push-sub');
+  const msg = (text, isError) => {
+    const el = document.getElementById('push-msg');
+    el.textContent = text;
+    el.classList.toggle('error', !!isError);
+  };
+
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    status.textContent = 'このブラウザでは使えません';
+    return;
+  }
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) {
+    status.textContent = 'まだ準備中です（電波のあるところでアプリを開き直してください）';
+    return;
+  }
+
+  const refresh = async () => {
+    const sub = await reg.pushManager.getSubscription();
+    onBtn.hidden = !!sub;
+    subBox.hidden = !sub;
+    if (Notification.permission === 'denied') {
+      status.textContent = '通知が止められています。スマホの「設定」→「アプリ」→ Ortho Words →「通知」で許可してください';
+      onBtn.hidden = true;
+    } else if (sub) {
+      status.textContent = '受け取る（毎朝5時）';
+      document.getElementById('push-json').value = JSON.stringify(sub);
+    } else {
+      status.textContent = '受け取らない';
+    }
+  };
+  await refresh();
+
+  onBtn.onclick = async () => {
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') {
+        msg('通知が許可されませんでした。', true);
+        await refresh();
+        return;
+      }
+      await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64UrlToBytes(VAPID_PUBLIC_KEY) });
+      await refresh();
+      msg('受け取る設定にしました。下の文字列をコピーして、Claude に渡してください。');
+    } catch (e) {
+      msg(`設定できませんでした（${e.message}）`, true);
+    }
+  };
+
+  document.getElementById('push-copy').onclick = async () => {
+    const box = document.getElementById('push-json');
+    try {
+      await navigator.clipboard.writeText(box.value);
+    } catch (e) {
+      box.select();
+      document.execCommand('copy'); // 古いやり方でもう一度
+    }
+    msg('コピーしました。Claude のチャットに貼ってください。');
+  };
+
+  document.getElementById('push-off').onclick = async () => {
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) await sub.unsubscribe();
+    await refresh();
+    msg('通知をやめました。もう一度受け取るときは、また文字列を Claude に渡してください。');
+  };
+}
+
+// "BNBY…"（URL で使える Base64）→ バイトの並び
+function b64UrlToBytes(s) {
+  const b64 = (s + '='.repeat((4 - (s.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/');
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 }
 
 // 書き出すファイル。中身は記録そのもの（state）に、どのアプリのものか・いつ書き出したかを添えたもの
