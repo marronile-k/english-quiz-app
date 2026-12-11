@@ -55,7 +55,7 @@ self.addEventListener('fetch', (event) => {
 // 合図に中身はないので、出す文はここで決める。
 self.addEventListener('push', (event) => {
   event.waitUntil(self.registration.showNotification('Ortho Words', {
-    body: 'おはようございます。今日の10問をどうぞ。',
+    body: '今朝も整形英単語に取り組もう！',
     icon: 'icons/icon-192.png',
     badge: 'icons/badge-96.png', // 通知バーに出る白い小さなアイコン
     tag: 'daily',                 // 前の日の通知が残っていたら、置き換える
