@@ -69,6 +69,7 @@ button.primary {
   border-color: var(--accent);
   color: var(--on-accent);
 }
+button.wide { width: 100%; margin-top: 12px; }
 .tip { color: var(--sub); font-size: 0.85rem; text-align: center; margin: 8px 0 0; }
 .choices { display: flex; gap: 12px; margin-top: 12px; }
 .choices button { flex: 1; padding: 12px 8px; white-space: nowrap; }

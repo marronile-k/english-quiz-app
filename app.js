@@ -2,8 +2,10 @@
 // ステップ2：その日の10問を決めて、同じ日は開き直しても同じ10問（途中からの続き）にする。
 //            分かった／分からなかったをスマホの中（localStorage）に保存し、
 //            前に「分からなかった」単語や、検索回数が増えた単語を次の日に優先して出す。
+// 2026-12-11 追加：結果画面の「次の10問」で、今日まだ出していない単語からもう10問（セット）を出す。
+//            追加のセットも朝の10問と同じように記録する。今日の単語を出し切ったらボタンは出さない。
 
-const QUESTIONS_PER_DAY = 10;
+const QUESTIONS_PER_DAY = 10; // 1セットの問題数
 const STORAGE_KEY = 'english-quiz-v1'; // スマホの中に記録をしまうときの名前
 
 // 問題の種類と、画面に出す名前
@@ -20,8 +22,9 @@ const progress = document.getElementById('progress');
 
 let words = [];          // words.json の中身
 let state = null;        // 保存している記録（loadState を参照）
-let questions = [];      // 今日の問題
-let current = 0;         // 今何問目か（0から数える）
+let questions = [];      // 今解いているセットの問題
+let round = 1;           // 今日の何セット目か（朝の10問が1）
+let current = 0;         // セットの中で今何問目か（0から数える）
 let reviewing = false;   // 「もう一度解く」の最中は記録しない
 let reviewResults = [];  // 「もう一度解く」の結果（保存しない）
 
@@ -47,11 +50,14 @@ async function start() {
   state = loadState();
   const today = todayString();
   if (!state.today || state.today.date !== today) {
-    state.today = { date: today, items: pickToday() }; // 日付が変わっていたら、新しく10問を選ぶ
+    state.today = { date: today, items: [] }; // 日付が変わっていたら、新しく10問を選ぶ
+    state.today.items = pickSet(1);
     saveState();
   }
 
-  questions = buildQuestions(state.today.items);
+  // 今日の最後のセットを出す（前の版で保存した10問には round がないので、1セット目として扱う）
+  round = Math.max(...state.today.items.map((it) => it.round || 1));
+  questions = buildQuestions(state.today.items.filter((it) => (it.round || 1) === round));
   reviewing = false;
 
   // 途中まで解いていたら続きから。全部終わっていたら結果を出す
@@ -60,17 +66,18 @@ async function start() {
   else showQuestion();
 }
 
-// ---- 今日の10語を選ぶ ----
+// ---- 1セット（10語）を選ぶ。今日もう出した単語は除く ----
 // 優先順：①苦手な単語 → ②まだ出していない単語（検索回数が多いものから） → ③最後に出してから日が経った単語
-function pickToday() {
+function pickSet(setNumber) {
   const stats = state.stats;
   const byLastDate = (a, b) => stats[a.word].lastDate.localeCompare(stats[b.word].lastDate);
   const byLookups = (a, b) => (b.lookups || 0) - (a.lookups || 0);
+  const pool = wordsLeftToday();
 
   // 同じ条件の中では順番がばらばらになるよう、先に混ぜてから並べ替える
-  const weak = shuffle(words.filter((w) => isWeak(w))).sort(byLastDate);
-  const fresh = shuffle(words.filter((w) => !stats[w.word])).sort(byLookups);
-  const rest = shuffle(words.filter((w) => stats[w.word] && !isWeak(w))).sort(byLastDate);
+  const weak = shuffle(pool.filter((w) => isWeak(w))).sort(byLastDate);
+  const fresh = shuffle(pool.filter((w) => !stats[w.word])).sort(byLookups);
+  const rest = shuffle(pool.filter((w) => stats[w.word] && !isWeak(w))).sort(byLastDate);
   const chosen = [...weak, ...fresh, ...rest].slice(0, QUESTIONS_PER_DAY);
 
   // 形式はどれもだいたい同じ数に（10問を4形式で分けると2つの形式が1問多くなる。どれが多くなるかも毎回くじ引き）
@@ -82,7 +89,14 @@ function pickToday() {
     word: w.word,
     type: types[i],
     ex: Math.floor(Math.random() * (w.examples ? w.examples.length : 1)), // どの例文を使うか
+    round: setNumber, // 今日の何セット目か
   })));
+}
+
+// 今日まだ出していない単語
+function wordsLeftToday() {
+  const used = new Set(state.today.items.map((it) => it.word));
+  return words.filter((w) => !used.has(w.word));
 }
 
 // 苦手な単語：前に「分からなかった」単語か、最後に出したあとで検索回数が増えた単語
@@ -163,7 +177,7 @@ function countWords(s) {
 // ---- 問題を表示する ----
 function showQuestion() {
   const q = questions[current];
-  progress.textContent = `${reviewing ? '復習 ' : ''}${current + 1} / ${questions.length}`;
+  progress.textContent = `${reviewing ? '復習 ' : ''}${round > 1 ? `${round}セット目 ` : ''}${current + 1} / ${questions.length}`;
 
   // promptHtml は太字などを含む表示用（highlight() で安全に作ったもの）。ふつうは prompt を文字のまま出す
   let html = `<p class="type">【${TYPE_LABELS[q.type]}】</p>
@@ -239,8 +253,9 @@ function showSummary() {
   const unknown = results.filter((r) => !r.known);
   const [, m, d] = state.today.date.split('-').map(Number);
 
-  progress.textContent = reviewing ? '復習の結果' : '今日の結果';
-  let html = `<p class="type">${m}月${d}日${reviewing ? '（復習・記録なし）' : ''}</p>
+  const setName = round > 1 ? `${round}セット目` : '';
+  progress.textContent = reviewing ? '復習の結果' : (setName ? `${setName}の結果` : '今日の結果');
+  let html = `<p class="type">${m}月${d}日${setName ? ` ${setName}` : ''}${reviewing ? '（復習・記録なし）' : ''}</p>
     <p class="score">${results.length}問中 ${known}問 分かった</p>`;
   if (unknown.length > 0) {
     html += '<p>分からなかった単語：</p><ul class="wrong-list">'
@@ -248,17 +263,42 @@ function showSummary() {
       + '</ul>';
   }
 
-  // これまでの記録
+  // 今日の記録（2セット以上解いた日は合計も出す）と、これまでの記録
+  const answered = state.today.items.filter((it) => it.known !== undefined);
   const seenCount = words.filter((w) => state.stats[w.word]).length;
   const weakCount = words.filter((w) => isWeak(w)).length;
-  html += `<div class="card stats">
-      <p>これまでに出した単語：${seenCount} / ${words.length}語</p>
+  html += '<div class="card stats">';
+  if (round > 1) {
+    html += `<p>今日の合計：${answered.length}問中 ${answered.filter((it) => it.known).length}問 分かった</p>`;
+  }
+  html += `<p>これまでに出した単語：${seenCount} / ${words.length}語</p>
       <p>苦手として残っている単語：${weakCount}語</p>
-    </div>
-    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は優先して出します。</p>
-    <button id="again" class="primary">今日の10問をもう一度（記録しない）</button>`;
+    </div>`;
+
+  // 次のセット：今日まだ出していない単語があれば出せる（追加のセットも記録する）
+  const left = wordsLeftToday().length;
+  if (left > 0) {
+    html += `<button id="next" class="primary">次の${Math.min(left, QUESTIONS_PER_DAY)}問</button>
+      <p class="tip">今日まだ出していない単語から選びます。結果は記録します。</p>`;
+  } else {
+    html += `<p class="tip">今日はすべての単語（${words.length}語）を出しました。</p>`;
+  }
+  html += `<button id="again" class="wide">この${questions.length}問をもう一度（記録しない）</button>
+    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は優先して出します。</p>`;
   app.innerHTML = html;
 
+  if (left > 0) {
+    document.getElementById('next').onclick = () => {
+      round += 1;
+      const items = pickSet(round);
+      state.today.items.push(...items);
+      saveState(); // 途中で閉じても、このセットの続きから始まるように先に保存する
+      questions = buildQuestions(items);
+      reviewing = false;
+      current = 0;
+      showQuestion();
+    };
+  }
   document.getElementById('again').onclick = () => {
     reviewing = true;
     reviewResults = [];
@@ -268,7 +308,8 @@ function showSummary() {
 }
 
 // ---- 記録の読み書き ----
-// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast } }, today: { date, items: [{ word, type, ex, known }] } }
+// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast } }, today: { date, items: [{ word, type, ex, round, known }] } }
+// items には、その日に出したセットが順に並ぶ（round が何セット目か）
 function loadState() {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
