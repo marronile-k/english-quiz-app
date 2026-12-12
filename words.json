@@ -102,5 +102,41 @@
   {"word": "grief", "meaning": "深い悲しみ、悲嘆", "frequency": "高", "lookups": 1, "examples": [
     {"en": "Prolonged grief after the loss of a spouse was associated with slower recovery after hip fracture surgery.", "ja": "配偶者を亡くした後の遷延する悲嘆は、大腿骨近位部骨折術後の回復の遅れと関連していた。", "blank": "grief"},
     {"en": "The surgeon took time to support the family in their grief after the patient died of a pulmonary embolism.", "ja": "患者が肺塞栓症で亡くなった後、外科医は時間を取って悲しみに暮れる家族を支えた。", "blank": "grief"},
-    {"en": "Amputation can trigger grief comparable to the loss of a loved one.", "ja": "四肢切断は、愛する人を失ったときに匹敵する悲嘆を引き起こしうる。", "blank": "grief"}]}
+    {"en": "Amputation can trigger grief comparable to the loss of a loved one.", "ja": "四肢切断は、愛する人を失ったときに匹敵する悲嘆を引き起こしうる。", "blank": "grief"}]},
+  {"word": "get off", "meaning": "降りる、離れる、終える", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "The patient needed help to get off the examination table.", "ja": "患者は診察台から降りるのに介助が必要だった。", "blank": "get off"},
+    {"en": "I usually get off work at six unless there is an emergency operation.", "ja": "緊急手術がなければ、たいてい6時に仕事が終わる。", "blank": "get off"},
+    {"en": "Could you get off the computer so I can check the X-rays?", "ja": "X線を確認したいので、パソコンから離れてもらえますか。", "blank": "get off"}]},
+  {"word": "scores of", "meaning": "多数の、何十もの", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "Scores of patients were waiting at the clinic after the long holiday.", "ja": "連休明けの外来では、何十人もの患者が待っていた。", "blank": "Scores of"},
+    {"en": "There are scores of papers on this topic, but few are randomized trials.", "ja": "このテーマの論文は何十本もあるが、ランダム化比較試験は少ない。", "blank": "scores of"},
+    {"en": "The earthquake left scores of people with crush injuries.", "ja": "その地震で何十人もの人が圧挫傷を負った。", "blank": "scores of"}]},
+  {"word": "rub", "meaning": "こする、擦れる", "frequency": "高", "lookups": 1, "examples": [
+    {"en": "The edge of the cast was rubbing against her heel and causing a blister.", "ja": "ギプスの縁がかかとに擦れて、水ぶくれができかけていた。", "blank": "rubbing"},
+    {"en": "Do not rub the wound when you take a shower.", "ja": "シャワーを浴びるとき、傷をこすらないでください。", "blank": "rub"},
+    {"en": "He rubbed his eyes after a long night on call.", "ja": "長い当直明けに、彼は目をこすった。", "blank": "rubbed"}]},
+  {"word": "aptitude", "meaning": "適性、素質", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "Some medical students show a natural aptitude for surgery.", "ja": "医学生の中には、生まれつき外科の素質を見せる人もいる。", "blank": "aptitude"},
+    {"en": "Applicants must take an aptitude test before the interview.", "ja": "志願者は面接の前に適性検査を受けなければならない。", "blank": "aptitude"},
+    {"en": "She has a remarkable aptitude for languages and learned French in a year.", "ja": "彼女には語学の優れた素質があり、1年でフランス語を身につけた。", "blank": "aptitude"}]},
+  {"word": "hoist", "meaning": "吊り上げる、掲げる", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "The nurses used a sling to hoist the patient out of bed.", "ja": "看護師たちはスリングを使って患者をベッドから吊り上げた。", "blank": "hoist"},
+    {"en": "The crew hoisted the sails as soon as the wind picked up.", "ja": "風が強まるとすぐに、乗組員は帆を揚げた。", "blank": "hoisted"},
+    {"en": "The captain hoisted the trophy above his head after the final.", "ja": "決勝戦のあと、主将はトロフィーを頭上に掲げた。", "blank": "hoisted"}]},
+  {"word": "conspiracy", "meaning": "陰謀、共謀", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "He was charged with conspiracy to commit insurance fraud.", "ja": "彼は保険金詐欺の共謀の罪で起訴された。", "blank": "conspiracy"},
+    {"en": "Conspiracy theories about vaccines spread quickly on social media.", "ja": "ワクチンに関する陰謀論はSNSですぐに広まる。", "blank": "Conspiracy"},
+    {"en": "The king was killed in a conspiracy led by his own brother.", "ja": "王は、実の兄弟が首謀した陰謀によって殺された。", "blank": "conspiracy"}]},
+  {"word": "hoodwinked", "meaning": "だまされた", "frequency": "低", "lookups": 1, "examples": [
+    {"en": "Many elderly people were hoodwinked into buying useless supplements.", "ja": "多くの高齢者がだまされて、役に立たないサプリメントを買わされた。", "blank": "hoodwinked"},
+    {"en": "I felt hoodwinked when I found out that the reviews were fake.", "ja": "口コミが偽物だと知って、だまされたと感じた。", "blank": "hoodwinked"},
+    {"en": "Don't be hoodwinked by clinics that promise a miracle cure.", "ja": "奇跡の治療をうたうクリニックにだまされてはいけない。", "blank": "hoodwinked"}]},
+  {"word": "bait", "meaning": "餌、おとり", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "He pricked his finger while putting bait on the hook.", "ja": "彼は釣り針に餌をつけているときに指を刺した。", "blank": "bait"},
+    {"en": "The police used a parked car as bait to catch the thieves.", "ja": "警察は泥棒を捕まえるために、駐車した車をおとりに使った。", "blank": "bait"},
+    {"en": "She tried to start an argument, but I didn't take the bait.", "ja": "彼女は口論をふっかけようとしたが、私はその誘いに乗らなかった。", "blank": "bait"}]},
+  {"word": "piss off", "meaning": "失せろ、怒らせる", "frequency": "中", "lookups": 1, "examples": [
+    {"en": "He told the reporter to piss off and slammed the door.", "ja": "彼は記者に「失せろ」と言って、ドアをバタンと閉めた。", "blank": "piss off"},
+    {"en": "His rude comments pissed off everyone in the office.", "ja": "彼の失礼な発言は職場の全員を怒らせた。", "blank": "pissed off"},
+    {"en": "I don't want to piss off my boss by being late again.", "ja": "また遅刻して上司を怒らせたくない。", "blank": "piss off"}]}
 ]
