@@ -107,7 +107,7 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
 
 ## ファイル
 - `index.html`：画面の骨組み
-- `style.css`：見た目（スマホのダークモードにも対応）
+- `style.css`：見た目（スマホのダークモードにも対応）。アイコンの「紺の本」に合わせ、上の見出しタブで10問の進みと○×を示す
 - `app.js`：今日の10問の選び方、出題、分かった／分からなかったの記録
 - `words.json`：単語と例文
 - `serve.ps1`：PC で試すための簡易サーバー
