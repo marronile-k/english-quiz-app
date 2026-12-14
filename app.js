@@ -22,6 +22,7 @@ const TYPES = Object.keys(TYPE_LABELS);
 
 const app = document.getElementById('app');
 const progress = document.getElementById('progress');
+const tabs = document.getElementById('tabs');
 
 let words = [];          // words.json の中身
 let state = null;        // 保存している記録（loadState を参照）
@@ -214,6 +215,19 @@ function countWords(s) {
   return s.trim().split(/\s+/).length;
 }
 
+// ---- 見出しタブ：このセットの問題を1問1枚で並べ、解いた問題に ○× を残す ----
+function renderTabs() {
+  tabs.hidden = false;
+  document.getElementById('records-btn').hidden = false;
+  scrollTo(0, 0); // 長い結果の画面から移ったときも、上から見せる
+  tabs.innerHTML = questions.map((q, i) => {
+    const r = reviewing ? reviewResults[i] : null;
+    const known = reviewing ? (r ? r.known : undefined) : q.item.known;
+    if (known !== undefined) return `<span class="${known ? 'ok' : 'ng'}">${known ? '○' : '×'}</span>`;
+    return `<span${i === current ? ' class="now"' : ''}>${i + 1}</span>`;
+  }).join('');
+}
+
 // ---- 問題を表示する ----
 function showQuestion() {
   currentView = showQuestion;
@@ -221,13 +235,21 @@ function showQuestion() {
   const q = questions[current];
   progress.textContent = `${reviewing ? '復習 ' : ''}${round > 1 ? `${round}セット目 ` : ''}${current + 1} / ${questions.length}`;
 
+  renderTabs();
+
   // promptHtml は太字などを含む表示用（highlight() で安全に作ったもの）。ふつうは prompt を文字のまま出す
-  let html = `<p class="type">【${TYPE_LABELS[q.type]}】</p>
-    <p class="prompt">${q.promptHtml || esc(q.prompt)}</p>`;
+  // 空欄（____）は下線の枠にして見せる。日→英だけは問題文が日本語なので、書体を分ける
+  const promptHtml = q.promptHtml
+    || esc(q.prompt).replace(/____/g, '<span class="blank" role="img" aria-label="空欄"></span>');
+  const single = q.type === 'ja2en' || q.type === 'en2ja'; // 文ではなく単語だけの問題は大きく出す
+  let html = `<p class="type">${TYPE_LABELS[q.type]}</p>
+    <p class="prompt${single ? ' single' : ''}${q.type === 'ja2en' ? '' : ' en'}" lang="${q.type === 'ja2en' ? 'ja' : 'en'}">${promptHtml}</p>`;
   if (q.ask) html += `<p class="hint">${esc(q.ask)}</p>`;
   if (q.hint) html += `<p class="hint">ヒント：${esc(q.hint)}</p>`;
-  html += `<button id="reveal" class="primary">答えを見る</button>
-    <p class="tip">頭の中で答えを決めてから押す。迷ったら「分からなかった」</p>`;
+  html += `<div class="actions">
+      <p class="tip">頭の中で答えを決めてから押す。迷ったら「分からなかった」</p>
+      <button id="reveal" class="primary">答えを見る</button>
+    </div>`;
   app.innerHTML = html;
 
   const reveal = document.getElementById('reveal');
@@ -239,15 +261,19 @@ function showQuestion() {
 function showAnswer(q) {
   currentView = () => showAnswer(q);
   inRecords = false;
+  renderTabs();
   app.innerHTML = `
-    <p class="type">【${TYPE_LABELS[q.type]}】</p>
+    <p class="type">${TYPE_LABELS[q.type]}</p>
     ${answerCard(q)}
-    <div class="choices">
-      <button id="known" class="ok">○ 分かった</button>
-      <button id="unknown" class="ng">× 分からなかった</button>
+    <div class="actions choices">
+      <button id="known" class="ok"><span class="mark">○</span>分かった</button>
+      <button id="unknown" class="ng"><span class="mark">×</span>分からなかった</button>
     </div>`;
-  document.getElementById('known').onclick = () => record(q, true);
-  document.getElementById('unknown').onclick = () => record(q, false);
+  // 「答えを見る」と同じ場所に出るので、続けて2回触れたときに誤って記録しないよう、出た直後は受け付けない
+  const shownAt = Date.now();
+  const judge = (known) => { if (Date.now() - shownAt > 350) record(q, known); };
+  document.getElementById('known').onclick = () => judge(true);
+  document.getElementById('unknown').onclick = () => judge(false);
 }
 
 // 押した結果を記録して、次の問題へ
@@ -286,14 +312,14 @@ function record(q, known) {
   else showSummary();
 }
 
-// 答えのカード：単語・意味・例文（答えの部分を太字）・訳
+// 答え：単語・意味・例文（答えの部分を太字）・訳
 function answerCard(q) {
   const w = q.word;
-  let html = `<div class="card">
-    <p class="word">${esc(w.word)}</p>
-    <p>意味：${esc(w.meaning)}</p>`;
+  let html = `<div class="answer">
+    <p class="word en" lang="en">${esc(w.word)}</p>
+    <p class="meaning">${esc(w.meaning)}</p>`;
   if (q.ex) {
-    html += `<p class="ex">${highlight(q.ex.en, q.ex.blank || w.word)}</p>
+    html += `<p class="ex en" lang="en">${highlight(q.ex.en, q.ex.blank || w.word)}</p>
       <p class="ja">${esc(q.ex.ja)}</p>`;
   }
   return html + '</div>';
@@ -318,11 +344,12 @@ function showSummary() {
 
   const setName = round > 1 ? `${round}セット目` : '';
   progress.textContent = reviewing ? '復習の結果' : (setName ? `${setName}の結果` : '今日の結果');
+  renderTabs();
   let html = `<p class="type">${m}月${d}日${setName ? ` ${setName}` : ''}${reviewing ? '（復習・記録なし）' : ''}</p>
     <p class="score">${results.length}問中 ${known}問 分かった</p>`;
   if (unknown.length > 0) {
-    html += '<p>分からなかった単語：</p><ul class="wrong-list">'
-      + unknown.map((r) => `<li><strong>${esc(r.q.word.word)}</strong>：${esc(r.q.word.meaning)}</li>`).join('')
+    html += '<h2>分からなかった単語</h2><ul class="wrong-list">'
+      + unknown.map((r) => `<li><span class="en" lang="en">${esc(r.q.word.word)}</span><span>${esc(r.q.word.meaning)}</span></li>`).join('')
       + '</ul>';
   }
 
@@ -330,15 +357,15 @@ function showSummary() {
   const answered = state.today.items.filter((it) => it.known !== undefined);
   const seenCount = words.filter((w) => state.stats[w.word]).length;
   const weakCount = words.filter((w) => isWeak(w)).length;
-  html += '<div class="card stats">';
+  html += '<h2>これまでの記録</h2><dl class="stats">';
   if (round > 1) {
-    html += `<p>今日の合計：${answered.length}問中 ${answered.filter((it) => it.known).length}問 分かった</p>`;
+    html += `<div><dt>今日の合計（分かった）</dt><dd>${answered.filter((it) => it.known).length} / ${answered.length}問</dd></div>`;
   }
   const longCount = words.filter((w) => state.stats[w.word] && streakOf(state.stats[w.word]) >= 3).length;
-  html += `<p>これまでに出した単語：${seenCount} / ${words.length}語</p>
-      <p>苦手として残っている単語：${weakCount}語</p>
-      <p>2週間以上あけて出す単語（ほぼ覚えた）：${longCount}語</p>
-    </div>`;
+  html += `<div><dt>これまでに出した単語</dt><dd>${seenCount} / ${words.length}語</dd></div>
+      <div><dt>苦手として残っている単語</dt><dd>${weakCount}語</dd></div>
+      <div><dt>ほぼ覚えた単語<small>2週間以上あけて出すもの</small></dt><dd>${longCount}語</dd></div>
+    </dl>`;
 
   // 次のセット：今日まだ出していない単語があれば出せる（追加のセットも記録する）
   const left = wordsLeftToday().length;
@@ -394,14 +421,17 @@ function showRecords() {
   const back = currentView;
   const prevProgress = progress.textContent;
   progress.textContent = '設定';
+  tabs.hidden = true;
+  document.getElementById('records-btn').hidden = true;
+  scrollTo(0, 0);
 
   // 共有（ドライブ・Gmail などに渡す）が使えるか。Chrome は JSON を共有で渡せないので、テキストファイルにして渡す
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [exportFile('txt')] }));
-  let html = `<p class="type">記録の書き出し・読み込み</p>
-    <div class="card stats">
-      <p>記録のある単語：${Object.keys(state.stats).length}語（単語は全部で${words.length}語）</p>
-      <p>最後に書き出した日：<span id="last-export">${lastExportText()}</span></p>
-    </div>
+  let html = `<h2 class="first">記録の書き出し・読み込み</h2>
+    <dl class="stats">
+      <div><dt>記録のある単語</dt><dd>${Object.keys(state.stats).length} / ${words.length}語</dd></div>
+      <div><dt>最後に書き出した日</dt><dd id="last-export">${lastExportText()}</dd></div>
+    </dl>
     <p>記録はこのスマホの Chrome の中にだけあります。Chrome のデータを消したり機種を変えたりすると消えるので、ときどき書き出してください。Google ドライブに保存しておくと、機種を変えても読み込めます。</p>`;
   if (canShare) html += '<button id="share" class="primary">書き出して共有（ドライブ・Gmail など）</button>';
   html += `<button id="download" class="${canShare ? 'wide' : 'primary'}">書き出してこのスマホに保存（ダウンロード）</button>
@@ -410,8 +440,8 @@ function showRecords() {
     <p class="tip">読み込むと、今の記録はファイルの内容に置き換わります。</p>
     <p id="records-msg" class="msg"></p>
 
-    <p class="type section">毎朝の通知</p>
-    <div class="card stats"><p>状態：<span id="push-status">確認中…</span></p></div>
+    <h2>毎朝の通知</h2>
+    <dl class="stats"><div><dt>状態</dt><dd id="push-status">確認中…</dd></div></dl>
     <button id="push-on" class="wide" hidden>毎朝の通知を受け取る</button>
     <div id="push-sub" hidden>
       <p>下の文字列をコピーして、Claude のチャットに貼ってください。職場の PC に登録すると、毎朝5時に通知が届きます。</p>
