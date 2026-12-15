@@ -125,7 +125,25 @@ main > .prompt.single:not(.en) { font-size: 1.6rem; font-weight: bold; }
   background: var(--ok-bg);
   border-bottom: 2px solid var(--accent);
 }
+/* 穴埋めの空欄：頭文字を枠の左端に入れる（2026-12-16）。頭文字と枠は行の途中で分かれない */
+.blank-word {
+  white-space: nowrap;
+  padding-left: 0.15em;
+  background: var(--ok-bg);
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-weight: bold;
+}
+.blank-word .blank { width: 3.4em; background: none; border-bottom: 0; }
 .hint { color: var(--sub); font-size: 1.05rem; }
+
+/* 単語の一覧（設定の画面から） */
+.wordlist { list-style: none; margin: 0 0 8px; padding: 0; }
+.wordlist li { padding: 8px 0; border-top: 1px solid var(--line); }
+.wordlist .w { font-weight: bold; }
+.wordlist .m { display: block; color: var(--sub); font-size: 0.95rem; }
+.wordlist .s { float: right; color: var(--sub); font-size: 0.85rem; margin-left: 12px; }
+.wordlist li.new .s { color: var(--accent); font-weight: bold; }
 
 /* 答え */
 .answer p { margin: 0; overflow-wrap: break-word; }
