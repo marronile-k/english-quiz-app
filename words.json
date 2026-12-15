@@ -138,5 +138,53 @@
   {"word": "piss off", "meaning": "失せろ、怒らせる", "frequency": "中", "lookups": 1, "examples": [
     {"en": "He told the reporter to piss off and slammed the door.", "ja": "彼は記者に「失せろ」と言って、ドアをバタンと閉めた。", "blank": "piss off"},
     {"en": "His rude comments pissed off everyone in the office.", "ja": "彼の失礼な発言は職場の全員を怒らせた。", "blank": "pissed off"},
-    {"en": "I don't want to piss off my boss by being late again.", "ja": "また遅刻して上司を怒らせたくない。", "blank": "piss off"}]}
+    {"en": "I don't want to piss off my boss by being late again.", "ja": "また遅刻して上司を怒らせたくない。", "blank": "piss off"}]},
+  {"word": "juicy news", "meaning": "刺激的なゴシップ", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "The nurses were whispering some juicy news about the new head of department.", "ja": "看護師たちは新しい部長についての刺激的なうわさをひそひそ話していた。", "blank": "juicy news"},
+    {"en": "At the conference dinner, everyone wanted to hear the juicy news about the hospital merger.", "ja": "学会の懇親会では、誰もが病院合併についての刺激的な話を聞きたがった。", "blank": "juicy news"},
+    {"en": "Got any juicy news from the department meeting?", "ja": "医局会で何か面白い話はあった？", "blank": "juicy news"}]},
+  {"word": "quirk", "meaning": "癖、奇妙な特徴", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Her habit of humming during surgery is just one of her quirks.", "ja": "手術中に鼻歌を歌うのは、彼女の癖の一つにすぎない。", "blank": "quirks"},
+    {"en": "One quirk of the software is that it resets the cup angles when you change the view.", "ja": "このソフトの変わった点は、表示を切り替えるとカップ角度がリセットされることだ。", "blank": "quirk"},
+    {"en": "The nerve ran anterior to the muscle, an anatomical quirk we had never seen before.", "ja": "神経は筋の前方を走っていた。これまで見たことのない解剖学的な変わり種だった。", "blank": "quirk"}]},
+  {"word": "lurk", "meaning": "潜む、待ち伏せる", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Infection may lurk around the implant for months before symptoms appear.", "ja": "感染は、症状が出るまで何か月もインプラントの周りに潜んでいることがある。", "blank": "lurk"},
+    {"en": "Hidden pitfalls lurk in every revision case.", "ja": "どの再置換症例にも、見えない落とし穴が潜んでいる。", "blank": "lurk"},
+    {"en": "A cat lurked behind the hedge, waiting for the birds.", "ja": "猫が生け垣の陰に潜んで、鳥を待ち伏せしていた。", "blank": "lurked"}]},
+  {"word": "curl", "meaning": "巻き毛、丸める", "frequency": "高", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "The little girl had blond curls and a big smile.", "ja": "その女の子は金色の巻き毛で、満面の笑みを浮かべていた。", "blank": "curls"},
+    {"en": "Ask the patient to curl the toes to test the flexor tendons.", "ja": "屈筋腱を調べるため、患者に足の指を丸めてもらう。", "blank": "curl"},
+    {"en": "The patient lay curled up in bed because of severe back pain.", "ja": "患者は激しい腰痛のため、ベッドで体を丸めて横になっていた。", "blank": "curled"}]},
+  {"word": "tick", "meaning": "チェック印、ダニ", "frequency": "高", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Put a tick in the box if the patient has had previous hip surgery.", "ja": "股関節の手術歴があれば、欄にチェック印を付けてください。", "blank": "tick"},
+    {"en": "Ticks can transmit Lyme disease, which may cause arthritis.", "ja": "ダニはライム病を媒介し、ライム病は関節炎を起こすことがある。", "blank": "Ticks"},
+    {"en": "The resident ticked off each item on the surgical safety checklist.", "ja": "研修医は手術安全チェックリストの項目を一つずつチェックしていった。", "blank": "ticked"}]},
+  {"word": "what makes someone tick", "meaning": "人の行動の原動力", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "After years of working together, I still don't know what makes him tick.", "ja": "何年も一緒に働いているが、彼が何に突き動かされているのか今でも分からない。", "blank": "what makes him tick"},
+    {"en": "A good mentor tries to understand what makes each resident tick.", "ja": "良い指導者は、研修医一人ひとりが何を原動力にしているのかを理解しようとする。", "blank": "what makes each resident tick"},
+    {"en": "The interview was a chance to find out what makes her tick.", "ja": "その面接は、彼女を動かしているものが何かを知る機会だった。", "blank": "what makes her tick"}]},
+  {"word": "rabid", "meaning": "狂犬病の、熱狂的な", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "A patient bitten by a possibly rabid dog needs urgent post-exposure prophylaxis.", "ja": "狂犬病の疑いのある犬にかまれた患者には、緊急の曝露後予防が必要だ。", "blank": "rabid"},
+    {"en": "He is a rabid football fan who never misses a home game.", "ja": "彼はホームの試合を一度も欠かさない熱狂的なサッカーファンだ。", "blank": "rabid"},
+    {"en": "The new guideline drew rabid opposition from some surgeons.", "ja": "新しいガイドラインは、一部の外科医から猛烈な反対を受けた。", "blank": "rabid"}]},
+  {"word": "quill", "meaning": "羽根ペン、針", "frequency": "低", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Old anatomy texts were written with a quill and ink.", "ja": "昔の解剖学書は羽根ペンとインクで書かれていた。", "blank": "quill"},
+    {"en": "A porcupine's quills can cause painful puncture wounds.", "ja": "ヤマアラシの針は、痛い刺し傷を起こすことがある。", "blank": "quills"},
+    {"en": "He signed the guest book with a goose quill.", "ja": "彼はガチョウの羽根ペンで芳名帳に署名した。", "blank": "quill"}]},
+  {"word": "keen", "meaning": "熱心な、鋭い", "frequency": "高", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "She is keen to learn the anterior approach.", "ja": "彼女は前方アプローチを学ぶことに熱心だ。", "blank": "keen"},
+    {"en": "A keen eye is needed to spot subtle fractures on radiographs.", "ja": "X線写真で微細な骨折を見つけるには、鋭い目が必要だ。", "blank": "keen"},
+    {"en": "He is a keen sailor and spends most weekends on the water.", "ja": "彼は熱心なヨット乗りで、週末のほとんどを海の上で過ごす。", "blank": "keen"}]},
+  {"word": "rebel", "meaning": "反逆者、反抗する", "frequency": "高", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Teenage patients often rebel against wearing a brace.", "ja": "10代の患者は、装具をつけることに反発することが多い。", "blank": "rebel"},
+    {"en": "He was a rebel in medical school but became a careful surgeon.", "ja": "彼は医学部時代は反逆児だったが、慎重な外科医になった。", "blank": "rebel"},
+    {"en": "The rebels took control of the northern part of the country.", "ja": "反乱軍が国の北部を掌握した。", "blank": "rebels"}]},
+  {"word": "glisten", "meaning": "きらきら光る", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Healthy articular cartilage glistens under the arthroscope.", "ja": "健康な関節軟骨は、関節鏡で見るとつやつやと光っている。", "blank": "glistens"},
+    {"en": "Her eyes glistened with tears when she walked again.", "ja": "再び歩けたとき、彼女の目は涙で光っていた。", "blank": "glistened"},
+    {"en": "The wet road glistened under the streetlights.", "ja": "濡れた道路が街灯の下できらきら光っていた。", "blank": "glistened"}]},
+  {"word": "entrant", "meaning": "参加者、新規参入者", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
+    {"en": "Each entrant must submit an abstract by the end of March.", "ja": "参加者はそれぞれ、3月末までに抄録を提出しなければならない。", "blank": "entrant"},
+    {"en": "The new entrant to the implant market offers a cheaper stem.", "ja": "インプラント市場に新しく参入した会社は、より安いステムを出している。", "blank": "entrant"},
+    {"en": "Over a hundred entrants took part in the hospital charity marathon.", "ja": "病院のチャリティーマラソンには、100人を超える参加者が出場した。", "blank": "entrants"}]}
 ]
