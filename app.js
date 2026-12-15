@@ -190,12 +190,14 @@ function makeQuestion(word, type, exIndex) {
   return { type: 'en2ja', word, ex, prompt: word.word, hint: '' };
 }
 
-// 例文の中の blank の部分を、1語ずつ「頭文字＋____」に置き換える（"rubbed his" → "r____ h____"）。見つからなければ null
-// 頭文字は例文の中の形のまま（文頭なら大文字）。空欄だけだと言い換えがいくつも入るので、頭文字で答えを絞る（2026-12-16 宏明さん希望）
+// 例文の中の blank の部分を ____ に置き換え、最初の語にだけ頭文字を付ける（"piss off" → "p____ ____"）。見つからなければ null
+// 頭文字は例文の中の形のまま（文頭なら大文字）。空欄だけだと言い換えがいくつも入るので、頭文字で答えを絞る。
+// 2語以上でも頭文字は最初の1つだけ（2026-12-16 宏明さん希望）
 function blankOut(sentence, blank) {
   const m = findWord(sentence, blank);
   if (!m) return null;
-  const line = sentence.slice(m.index, m.index + m.length).trim().split(/\s+/).map((w) => `${w[0]}____`).join(' ');
+  const line = sentence.slice(m.index, m.index + m.length).trim().split(/\s+/)
+    .map((w, i) => (i === 0 ? `${w[0]}____` : '____')).join(' ');
   return sentence.slice(0, m.index) + line + sentence.slice(m.index + m.length);
 }
 
@@ -242,9 +244,11 @@ function showQuestion() {
 
   // promptHtml は太字などを含む表示用（highlight() で安全に作ったもの）。ふつうは prompt を文字のまま出す
   // 空欄（____）は下線の枠にして見せる。日→英だけは問題文が日本語なので、書体を分ける
-  // 頭文字と空欄の枠は、行の途中で分かれないよう1つにまとめる
+  // 頭文字と空欄の枠は、行の途中で分かれないよう1つにまとめる（頭文字のない2語目以降は枠だけ）
   const promptHtml = q.promptHtml
-    || esc(q.prompt).replace(/(\S)____/g, (_, c) => `<span class="blank-word">${c}<span class="blank" role="img" aria-label="${c} で始まる空欄"></span></span>`);
+    || esc(q.prompt).replace(/(\S?)____/g, (_, c) => (c
+      ? `<span class="blank-word">${c}<span class="blank" role="img" aria-label="${c} で始まる空欄"></span></span>`
+      : '<span class="blank" role="img" aria-label="空欄"></span>'));
   const single = q.type === 'ja2en' || q.type === 'en2ja'; // 文ではなく単語だけの問題は大きく出す
   let html = `<p class="type">${TYPE_LABELS[q.type]}</p>
     <p class="prompt${single ? ' single' : ''}${q.type === 'ja2en' ? '' : ' en'}" lang="${q.type === 'ja2en' ? 'ja' : 'en'}">${promptHtml}</p>`;
