@@ -52,10 +52,18 @@ self.addEventListener('fetch', (event) => {
 
 // ---- 毎朝の通知（2026-12-11 追加） ----
 // 職場の PC（tools/send-push.ps1、Windows のタスクで毎朝5時）から合図が届いたら、通知を出す。
-// 合図に中身はないので、出す文はここで決める。
+// 2026-12-16 から、PC が文を {"body": "…"} で送る（昨夜の単語の取り込みが止まった日は、その知らせ）。
+// 中身がない・読めないときは、いつもの文を出す。
 self.addEventListener('push', (event) => {
+  let body = '今朝も整形英単語に取り組もう！';
+  try {
+    const data = event.data ? event.data.json() : null;
+    if (data && data.body) body = String(data.body);
+  } catch (e) {
+    // いつもの文のまま
+  }
   event.waitUntil(self.registration.showNotification('Ortho Words', {
-    body: '今朝も整形英単語に取り組もう！',
+    body,
     icon: 'icons/icon-192.png',
     badge: 'icons/badge-96.png', // 通知バーに出る白い小さなアイコン
     tag: 'daily',                 // 前の日の通知が残っていたら、置き換える
