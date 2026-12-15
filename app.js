@@ -82,14 +82,19 @@ async function start() {
 }
 
 // ---- 1セット（10語）を選ぶ。今日もう出した単語は除く ----
-// 優先順：①苦手で、出す日が来た単語（また調べた単語はすぐ） → ②出す日が来た単語（遅れているものから）
-//        → ③まだ出していない単語（検索回数が多いものから） → ④出す日がまだ先の単語（日が近いものから。10問に足りないときだけ）
-// count：選ぶ数（ふつうは10）。freshFirst：まだ出していない単語を①より先に取る（設定の「今日の残りを選び直す」用）
-function pickSet(setNumber, count = QUESTIONS_PER_DAY, freshFirst = false) {
+// 優先順（2026-12-16 から。宏明さんの案）：
+//        ①まだ一度も出していない単語（先に調べた単語から。出なかった単語は翌日もここに残り、先頭に来る）
+//        → ②苦手で、出す日が来た単語（また調べた単語はすぐ） → ③出す日が来た単語（遅れているものから）
+//        → ④出す日がまだ先の単語（日が近いものから。10問に足りないときだけ）
+// それまでは①が③の後ろで、出す日が来た単語で10問が埋まると新しい単語がいつまでも出なかった。
+// 10語以上調べた翌日は10問とも新しい単語になり、復習が1日ずれる（1日10語以上は調べないので、それでよい）。
+// count：選ぶ数（ふつうは10。設定の「今日の残りを選び直す」では解いていない問題の数）
+function pickSet(setNumber, count = QUESTIONS_PER_DAY) {
   const stats = state.stats;
   const today = state.today.date;
   const byDue = (a, b) => dueDate(stats[a.word]).localeCompare(dueDate(stats[b.word]));
-  const byLookups = (a, b) => (b.lookups || 0) - (a.lookups || 0);
+  // 先に調べた単語から。調べた日（added）が同じなら検索回数が多いものから
+  const byAddedThenLookups = (a, b) => (a.added || '').localeCompare(b.added || '') || (b.lookups || 0) - (a.lookups || 0);
   const pool = wordsLeftToday();
   const seen = pool.filter((w) => stats[w.word]);
   const isDue = (w) => lookedUpAgain(w) || dueDate(stats[w.word]) <= today;
@@ -97,9 +102,9 @@ function pickSet(setNumber, count = QUESTIONS_PER_DAY, freshFirst = false) {
   // 同じ条件の中では順番がばらばらになるよう、先に混ぜてから並べ替える
   const weak = shuffle(seen.filter((w) => isWeak(w) && isDue(w))).sort(byDue);
   const due = shuffle(seen.filter((w) => !isWeak(w) && isDue(w))).sort(byDue);
-  const fresh = shuffle(pool.filter((w) => !stats[w.word])).sort(byLookups);
+  const fresh = shuffle(pool.filter((w) => !stats[w.word])).sort(byAddedThenLookups);
   const early = shuffle(seen.filter((w) => !isDue(w))).sort(byDue);
-  const chosen = (freshFirst ? [...fresh, ...weak, ...due, ...early] : [...weak, ...due, ...fresh, ...early]).slice(0, count);
+  const chosen = [...fresh, ...weak, ...due, ...early].slice(0, count);
 
   // 形式はどれもだいたい同じ数に（10問を4形式で分けると2つの形式が1問多くなる。どれが多くなるかも毎回くじ引き）
   const order = shuffle(TYPES);
@@ -607,7 +612,7 @@ async function repickToday() {
   }
   if (!confirm(`まだ解いていない${open.length}問を、選び直します。よろしいですか？`)) return;
   state.today.items = items.filter((it) => !open.includes(it));
-  const picked = pickSet(lastRound, open.length, true);
+  const picked = pickSet(lastRound, open.length);
   state.today.items.push(...picked);
   saveState();
   inRecords = false;
