@@ -84,7 +84,8 @@ async function start() {
 // ---- 1セット（10語）を選ぶ。今日もう出した単語は除く ----
 // 優先順：①苦手で、出す日が来た単語（また調べた単語はすぐ） → ②出す日が来た単語（遅れているものから）
 //        → ③まだ出していない単語（検索回数が多いものから） → ④出す日がまだ先の単語（日が近いものから。10問に足りないときだけ）
-function pickSet(setNumber) {
+// count：選ぶ数（ふつうは10）。freshFirst：まだ出していない単語を①より先に取る（設定の「今日の残りを選び直す」用）
+function pickSet(setNumber, count = QUESTIONS_PER_DAY, freshFirst = false) {
   const stats = state.stats;
   const today = state.today.date;
   const byDue = (a, b) => dueDate(stats[a.word]).localeCompare(dueDate(stats[b.word]));
@@ -98,7 +99,7 @@ function pickSet(setNumber) {
   const due = shuffle(seen.filter((w) => !isWeak(w) && isDue(w))).sort(byDue);
   const fresh = shuffle(pool.filter((w) => !stats[w.word])).sort(byLookups);
   const early = shuffle(seen.filter((w) => !isDue(w))).sort(byDue);
-  const chosen = [...weak, ...due, ...fresh, ...early].slice(0, QUESTIONS_PER_DAY);
+  const chosen = (freshFirst ? [...fresh, ...weak, ...due, ...early] : [...weak, ...due, ...fresh, ...early]).slice(0, count);
 
   // 形式はどれもだいたい同じ数に（10問を4形式で分けると2つの形式が1問多くなる。どれが多くなるかも毎回くじ引き）
   const order = shuffle(TYPES);
@@ -445,6 +446,9 @@ function showRecords() {
     </dl>
     <p class="tip">プロジェクトで調べた単語は、毎晩23時すぎに取り込まれます。前の日に調べた単語がここに出ていなければ、取り込みが止まっています。</p>
     <button id="wordlist" class="wide">単語の一覧を見る</button>
+    <button id="repick" class="wide">今日の残りの問題を選び直す</button>
+    <p class="tip">まだ解いていない問題を、いま入っている単語から選び直します。まだ出ていない単語（新しく入った単語など）を先に入れます。解いた問題の記録はそのまま。外れた単語は明日以降に出ます。</p>
+    <p id="repick-msg" class="msg"></p>
 
     <h2>記録の書き出し・読み込み</h2>
     <dl class="stats">
@@ -538,6 +542,7 @@ function showRecords() {
   };
 
   document.getElementById('wordlist').onclick = showWordList;
+  document.getElementById('repick').onclick = repickToday;
 
   document.getElementById('back').onclick = () => {
     inRecords = false;
@@ -575,6 +580,39 @@ function showWordList() {
   html += '<button id="list-back" class="wide">設定に戻る</button>';
   app.innerHTML = html;
   document.getElementById('list-back').onclick = showRecords;
+}
+
+// ---- 今日の残りの問題を選び直す（2026-12-16 追加） ----
+// 今日の10問は朝に決まるので、その後で取り込まれた単語は翌日まで出ない。すぐ解きたいときに使う。
+// 今のセットのうち解いていない問題を外し、同じ数を、まだ出ていない単語を先にして選び直す。解いた問題と記録はそのまま。
+async function repickToday() {
+  const msg = (text, isError) => {
+    const el = document.getElementById('repick-msg');
+    el.textContent = text;
+    el.classList.toggle('error', !!isError);
+  };
+  try {
+    const res = await fetch('words.json', { cache: 'no-store' }); // 取り込まれたばかりの単語も入れる
+    words = await res.json();
+    wordsUpdatedAt = res.headers.get('last-modified');
+  } catch (e) {
+    // 読めなければ、いま持っている単語で選ぶ
+  }
+  const items = state.today.items;
+  const lastRound = Math.max(...items.map((it) => it.round || 1));
+  const open = items.filter((it) => (it.round || 1) === lastRound && it.known === undefined);
+  if (open.length === 0) {
+    msg('今のセットはもう全部解いてあります。結果の画面の「次の10問」で、今日まだ出していない単語から出せます。');
+    return;
+  }
+  if (!confirm(`まだ解いていない${open.length}問を、選び直します。よろしいですか？`)) return;
+  state.today.items = items.filter((it) => !open.includes(it));
+  const picked = pickSet(lastRound, open.length, true);
+  state.today.items.push(...picked);
+  saveState();
+  inRecords = false;
+  progress.textContent = recordsReturn ? recordsReturn.progress : '';
+  start(); // 解いた問題の次から続ける
 }
 
 // このスマホでの出題の状態
