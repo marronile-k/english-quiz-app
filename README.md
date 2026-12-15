@@ -125,13 +125,15 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
   - 入れてあるアプリのアイコンは、自動では大きく変わらない：Android の Chrome は、ホーム画面に入れたアプリのアイコンが前と11%以上違うと、更新しても前のアイコンのままにする（なりすまし防止。Chrome 160 のソースで確認、2026-12-11）。名前の変更は、確認の画面が出て変えられる。アイコンを大きく変えたときは、記録を書き出してから、ホーム画面のアプリを消して入れ直す
 - `tools/check_words.py`：words.json の点検、前の版との違いの表示、1語ずつ届いた JSON の取り込み
 - `tools/send-push.ps1`：毎朝の通知を送る（Windows のタスクから動かす。下の「毎朝の通知」）
+- `tools/webpush-encrypt.cs`：通知の中身の暗号化（send-push.ps1 が読み込む）。`tools/test-webpush.ps1` はその試験
 - `.nojekyll`：GitHub Pages に、ファイルをそのまま配るよう伝える空のファイル
 
 ## 毎朝の通知（2026-12-11 追加）
 毎朝5時に、スマホのアプリに「今日の10問」の通知を出す。通知を押すとアプリが開く。
 - **しくみ**：常に起動している PC の Windows のタスク（「Ortho Words 朝の通知」）が、毎朝5時に `tools/send-push.ps1` を動かし、スマホのアプリに合図を送る（Web プッシュ。Google の通知の仕組みを通る）。合図を受けた `sw.js` が通知を出す。Claude は使わない。
   - Kotlin に作り直す案もあったが、通知のためだけに作り直すのは手間が大きいので、今のアプリのままにした。
-  - 合図には中身を入れない（中身を暗号化して送る手間を省くため）。通知の文は `sw.js` に書いてある。
+  - 通知の文は PC が決めて、暗号化して送る（2026-12-16 から。それまでは中身なしで、文は `sw.js` に書いていた）。暗号化は Web プッシュの決まり（RFC 8291、aes128gcm）どおりで、`tools/webpush-encrypt.cs`。Windows PowerShell 5.1 には AES-GCM がないので自前で組んだ。`tools/test-webpush.ps1` で RFC の例と一致することを確かめられる。中身がない・読めないときは、`sw.js` がいつもの文を出す。
+  - **昨夜の単語の取り込みが止まった日は知らせる**（2026-12-16 追加。12/15 の夜に Claude の利用上限で止まり、気づけなかったため）：毎晩の取り込みは、終わるときに `%USERPROFILE%\OrthoWordsPush\nightly.log` に「日時 ok/problem 要約」を1行残す。朝5時の送信のとき、昨日の11時より後の行がなければ「昨夜の単語の取り込みが止まっています」、problem なら「問題がありました」を送る。どちらもなければいつもの文。`send-push.ps1 -DryRun` で、送らずに選ばれる文だけ見られる。
   - PC が止まっている日は通知が来ない。5時に再起動中などで逃したら、PC が戻ったときに送る。
 - **鍵**：PC が送り主であることを示す鍵の組（VAPID）を使う。公開の鍵は `app.js` の `VAPID_PUBLIC_KEY`、秘密の鍵は PC の `%USERPROFILE%\OrthoWordsPush\vapid-private.json`（リポジトリに入れない・公開しない）。鍵を作り直したら、スマホでも受け取り直す。
 - **はじめに（スマホ）**：アプリの「設定」→「毎朝の通知を受け取る」→ 通知を許可 →「文字列をコピーする」→ Claude のチャットに貼る。Claude がそれを PC の `%USERPROFILE%\OrthoWordsPush\subscription.json` に保存する。

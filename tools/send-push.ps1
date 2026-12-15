@@ -6,10 +6,18 @@
 #   %USERPROFILE%\OrthoWordsPush\subscription.json   … スマホのアプリの「設定」→「毎朝の通知を受け取る」で出た文字列
 # 結果は %USERPROFILE%\OrthoWordsPush\send-push.log に1行ずつ残す。
 #
-# 中身のない通知（合図だけ）を送り、表示する文はスマホ側の sw.js が決める（中身を暗号化して送る手間を省くため）。
-# 使い方：powershell -NoProfile -ExecutionPolicy Bypass -File send-push.ps1 [-Dir フォルダ]
+# 通知の文はここで決めて、暗号化して送る（2026-12-16 から。それまでは中身なしで、文は sw.js が決めていた）。
+#   昨夜の単語の取り込み（Claude の定期タスク english-quiz-words-nightly）が、終わるときに nightly.log に1行残す。
+#   昨夜の行がない（止まった・PC が寝ていた）、または problem で終わったときは、その知らせを通知の文にする。
+#   暗号化は tools/webpush-encrypt.cs（試験は tools/test-webpush.ps1）。
+# 使い方：powershell -NoProfile -ExecutionPolicy Bypass -File send-push.ps1 [-Dir フォルダ] [-Body 文] [-DryRun]
+#   -Body：文を指定して送る（試し送り用）。-DryRun：送らずに、選んだ文だけ出す。
 
-param([string]$Dir = "$env:USERPROFILE\OrthoWordsPush")
+param([string]$Dir = "$env:USERPROFILE\OrthoWordsPush", [string]$Body = '', [switch]$DryRun)
+
+$NORMAL_BODY = '今朝も整形英単語に取り組もう！'
+$STOPPED_BODY = '昨夜の単語の取り込みが止まっています。PC の Claude を確かめてください'
+$PROBLEM_BODY = '昨夜の単語の取り込みで問題がありました。PC の Claude で結果を確かめてください'
 
 $ErrorActionPreference = 'Stop'
 $log = Join-Path $Dir 'send-push.log'
@@ -25,7 +33,28 @@ function ConvertFrom-B64Url([string]$s) {
   [Convert]::FromBase64String($t)
 }
 
+# 昨夜の取り込みの結果から、通知の文を選ぶ。nightly.log の1行は「2026-12-16 23:14  ok  増えた 3語…」の形
+# 昨日の11時より後の行があれば昨夜の分とみなす（23:13 の予定が遅れて夜中や朝に動いた場合も含める）
+function Get-NightlyBody {
+  $path = Join-Path $Dir 'nightly.log'
+  if (-not (Test-Path $path)) { return @($STOPPED_BODY, 'nightly.log がない') }
+  $since = (Get-Date).Date.AddHours(-13)
+  $last = $null
+  foreach ($line in [IO.File]::ReadAllLines($path, [Text.Encoding]::UTF8)) {
+    if ($line -match '^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s+(\S+)') {
+      $t = [datetime]::ParseExact($Matches[1], 'yyyy-MM-dd HH:mm', $null)
+      if ($t -gt $since) { $last = $Matches[2] }
+    }
+  }
+  if ($null -eq $last) { return @($STOPPED_BODY, '昨夜の記録がない') }
+  if ($last -ne 'ok') { return @($PROBLEM_BODY, "昨夜の記録が $last") }
+  return @($NORMAL_BODY, '昨夜は ok')
+}
+
 try {
+  if ($Body) { $why = '文を指定' } else { $Body, $why = Get-NightlyBody }
+  if ($DryRun) { Write-Output "送る文：$Body（$why）"; exit 0 }
+
   $subPath = Join-Path $Dir 'subscription.json'
   if (-not (Test-Path $subPath)) { Write-Log 'まだスマホの登録がない（subscription.json がない）。送らなかった'; exit 0 }
   $key = [IO.File]::ReadAllText((Join-Path $Dir 'vapid-private.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
@@ -51,17 +80,28 @@ try {
   $sig = $ecdsa.SignData([Text.Encoding]::ASCII.GetBytes($unsigned), [System.Security.Cryptography.HashAlgorithmName]::SHA256)
   $jwt = "$unsigned." + (ConvertTo-B64Url $sig)
 
-  # 送る（中身なし。6時間のうちにスマホが電波のあるところに出れば届く。high＝スマホが省電力中でもすぐ届ける）
+  # 中身（{"body": 文}）をスマホの鍵で暗号化する
+  Add-Type -Path (Join-Path $PSScriptRoot 'webpush-encrypt.cs') -ReferencedAssemblies System.Core
+  $json = ConvertTo-Json @{ body = $Body } -Compress
+  $payload = [WebPushCrypto]::Encrypt([Text.Encoding]::UTF8.GetBytes($json),
+    (ConvertFrom-B64Url $sub.keys.p256dh), (ConvertFrom-B64Url $sub.keys.auth), $null, $null, $null)
+
+  # 送る（6時間のうちにスマホが電波のあるところに出れば届く。high＝スマホが省電力中でもすぐ届ける）
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   $req = [Net.HttpWebRequest]::Create($endpoint)
   $req.Method = 'POST'
   $req.Headers.Add('TTL', '21600')
   $req.Headers.Add('Urgency', 'high')
   $req.Headers.Add('Authorization', "vapid t=$jwt, k=$($key.publicKey)")
-  $req.ContentLength = 0
+  $req.Headers.Add('Content-Encoding', 'aes128gcm')
+  $req.ContentType = 'application/octet-stream'
+  $req.ContentLength = $payload.Length
+  $stream = $req.GetRequestStream()
+  $stream.Write($payload, 0, $payload.Length)
+  $stream.Close()
   try {
     $res = $req.GetResponse()
-    Write-Log ("送った（{0} {1}）" -f [int]$res.StatusCode, $res.StatusDescription)
+    Write-Log ("送った（{0} {1}）：{2}（{3}）" -f [int]$res.StatusCode, $res.StatusDescription, $Body, $why)
     $res.Close()
   } catch [Net.WebException] {
     $r = $_.Exception.Response
