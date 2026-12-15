@@ -82,29 +82,28 @@ async function start() {
 }
 
 // ---- 1セット（10語）を選ぶ。今日もう出した単語は除く ----
-// 優先順（2026-12-16 から。宏明さんの案）：
-//        ①まだ一度も出していない単語（先に調べた単語から。出なかった単語は翌日もここに残り、先頭に来る）
+// 優先順（2026-12-16 から）：
+//        ①まだ一度も出していない単語を NEW_PER_SET 語まで（先に調べた単語から。出なかった単語は翌日もここに残り、先頭に来る）
 //        → ②苦手で、出す日が来た単語（また調べた単語はすぐ） → ③出す日が来た単語（遅れているものから）
-//        → ④出す日がまだ先の単語（日が近いものから。10問に足りないときだけ）
-// それまでは①が③の後ろで、出す日が来た単語で10問が埋まると新しい単語がいつまでも出なかった。
-// 10語以上調べた翌日は10問とも新しい単語になり、復習が1日ずれる（1日10語以上は調べないので、それでよい）。
+//        → ④①に入りきらなかった、まだ出していない単語 → ⑤出す日がまだ先の単語（日が近いものから。10問に足りないときだけ）
+// それまでは未出題が③の後ろで、出す日が来た単語で10問が埋まると新しい単語がいつまでも出なかった。
+// 新しい単語に上限を付けるのは、たくさん調べた翌日も復習（②③）を止めないため（宏明さん判断）。
 // count：選ぶ数（ふつうは10。設定の「今日の残りを選び直す」では解いていない問題の数）
+const NEW_PER_SET = 6;
 function pickSet(setNumber, count = QUESTIONS_PER_DAY) {
   const stats = state.stats;
-  const today = state.today.date;
   const byDue = (a, b) => dueDate(stats[a.word]).localeCompare(dueDate(stats[b.word]));
   // 先に調べた単語から。調べた日（added）が同じなら検索回数が多いものから
   const byAddedThenLookups = (a, b) => (a.added || '').localeCompare(b.added || '') || (b.lookups || 0) - (a.lookups || 0);
   const pool = wordsLeftToday();
   const seen = pool.filter((w) => stats[w.word]);
-  const isDue = (w) => lookedUpAgain(w) || dueDate(stats[w.word]) <= today;
 
   // 同じ条件の中では順番がばらばらになるよう、先に混ぜてから並べ替える
   const weak = shuffle(seen.filter((w) => isWeak(w) && isDue(w))).sort(byDue);
   const due = shuffle(seen.filter((w) => !isWeak(w) && isDue(w))).sort(byDue);
   const fresh = shuffle(pool.filter((w) => !stats[w.word])).sort(byAddedThenLookups);
   const early = shuffle(seen.filter((w) => !isDue(w))).sort(byDue);
-  const chosen = [...fresh, ...weak, ...due, ...early].slice(0, count);
+  const chosen = [...fresh.slice(0, NEW_PER_SET), ...weak, ...due, ...fresh.slice(NEW_PER_SET), ...early].slice(0, count);
 
   // 形式はどれもだいたい同じ数に（10問を4形式で分けると2つの形式が1問多くなる。どれが多くなるかも毎回くじ引き）
   const order = shuffle(TYPES);
@@ -117,6 +116,12 @@ function pickSet(setNumber, count = QUESTIONS_PER_DAY) {
     ex: Math.floor(Math.random() * (w.examples ? w.examples.length : 1)), // どの例文を使うか
     round: setNumber, // 今日の何セット目か
   })));
+}
+
+// 出したことのある単語で、出す日が来ているもの（また調べた単語は日を待たずに出す）
+function isDue(w) {
+  const s = state.stats[w.word];
+  return !!s && (lookedUpAgain(w) || dueDate(s) <= state.today.date);
 }
 
 // 今日まだ出していない単語
@@ -382,10 +387,20 @@ function showSummary() {
     </dl>`;
 
   // 次のセット：今日まだ出していない単語があれば出せる（追加のセットも記録する）
-  const left = wordsLeftToday().length;
+  // 出す日が来ているのに今日まだ出していない単語の数も出す（1日10問で復習が追いついているかを見るため。2026-12-16 追加）
+  const leftWords = wordsLeftToday();
+  const left = leftWords.length;
+  const dueLeft = leftWords.filter(isDue).length;
+  const newLeft = leftWords.filter((w) => !state.stats[w.word]).length;
+  if (!reviewing && (dueLeft > 0 || newLeft > 0)) {
+    html += `<h2>今日の残り</h2><dl class="stats">
+      <div><dt>出す日が来ている単語<small>今日まだ出していないもの</small></dt><dd>あと${dueLeft}語</dd></div>
+      <div><dt>まだ一度も出していない単語</dt><dd>あと${newLeft}語</dd></div>
+    </dl>`;
+  }
   if (left > 0) {
     html += `<button id="next" class="primary">次の${Math.min(left, QUESTIONS_PER_DAY)}問</button>
-      <p class="tip">今日まだ出していない単語から選びます。結果は記録します。</p>`;
+      <p class="tip">今日まだ出していない単語から選びます（新しい単語は${NEW_PER_SET}語まで、残りは出す日が来た単語から）。結果は記録します。</p>`;
   } else {
     html += `<p class="tip">今日はすべての単語（${words.length}語）を出しました。</p>`;
   }
