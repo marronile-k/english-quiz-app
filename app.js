@@ -25,6 +25,7 @@ const progress = document.getElementById('progress');
 const tabs = document.getElementById('tabs');
 
 let words = [];          // words.json の中身
+let wordsUpdatedAt = null; // words.json がサーバーで最後に更新された日時（Last-Modified。取れなければ null）
 let state = null;        // 保存している記録（loadState を参照）
 let questions = [];      // 今解いているセットの問題
 let round = 1;           // 今日の何セット目か（朝の10問が1）
@@ -55,6 +56,7 @@ async function start() {
   try {
     const res = await fetch('words.json', { cache: 'no-store' });
     words = await res.json();
+    wordsUpdatedAt = res.headers.get('last-modified'); // 単語の一覧に「最後に単語が更新された日時」として出す
   } catch (e) {
     app.innerHTML = '<p class="error">words.json を読み込めませんでした。serve.ps1 で開いているか確認してください。</p>';
     return;
@@ -188,11 +190,12 @@ function makeQuestion(word, type, exIndex) {
   return { type: 'en2ja', word, ex, prompt: word.word, hint: '' };
 }
 
-// 例文の中の blank の部分を ____ に置き換える。見つからなければ null
+// 例文の中の blank の部分を、1語ずつ「頭文字＋____」に置き換える（"rubbed his" → "r____ h____"）。見つからなければ null
+// 頭文字は例文の中の形のまま（文頭なら大文字）。空欄だけだと言い換えがいくつも入るので、頭文字で答えを絞る（2026-12-16 から）
 function blankOut(sentence, blank) {
   const m = findWord(sentence, blank);
   if (!m) return null;
-  const line = blank.trim().split(/\s+/).map(() => '____').join(' ');
+  const line = sentence.slice(m.index, m.index + m.length).trim().split(/\s+/).map((w) => `${w[0]}____`).join(' ');
   return sentence.slice(0, m.index) + line + sentence.slice(m.index + m.length);
 }
 
@@ -239,8 +242,9 @@ function showQuestion() {
 
   // promptHtml は太字などを含む表示用（highlight() で安全に作ったもの）。ふつうは prompt を文字のまま出す
   // 空欄（____）は下線の枠にして見せる。日→英だけは問題文が日本語なので、書体を分ける
+  // 頭文字と空欄の枠は、行の途中で分かれないよう1つにまとめる
   const promptHtml = q.promptHtml
-    || esc(q.prompt).replace(/____/g, '<span class="blank" role="img" aria-label="空欄"></span>');
+    || esc(q.prompt).replace(/(\S)____/g, (_, c) => `<span class="blank-word">${c}<span class="blank" role="img" aria-label="${c} で始まる空欄"></span></span>`);
   const single = q.type === 'ja2en' || q.type === 'en2ja'; // 文ではなく単語だけの問題は大きく出す
   let html = `<p class="type">${TYPE_LABELS[q.type]}</p>
     <p class="prompt${single ? ' single' : ''}${q.type === 'ja2en' ? '' : ' en'}" lang="${q.type === 'ja2en' ? 'ja' : 'en'}">${promptHtml}</p>`;
@@ -415,11 +419,12 @@ function showSummary() {
 // ---- 設定の画面：記録の書き出し・読み込み、毎朝の通知（2026-12-11 追加） ----
 // 記録はスマホの Chrome の中（localStorage）にしかないので、データを消したときや機種を変えたときに戻せるよう、
 // ファイルに書き出して、あとで読み込めるようにする。
+let recordsReturn = null; // 設定の画面を閉じたときに戻る先（問題の途中など）と、そのときの上の表示
+
 function showRecords() {
   if (!state) return; // words.json を読めていないときなど
+  if (!inRecords) recordsReturn = { view: currentView, progress: progress.textContent }; // 単語の一覧から戻ったときは取り直さない
   inRecords = true;
-  const back = currentView;
-  const prevProgress = progress.textContent;
   progress.textContent = '設定';
   tabs.hidden = true;
   document.getElementById('records-btn').hidden = true;
@@ -427,7 +432,17 @@ function showRecords() {
 
   // 共有（ドライブ・Gmail などに渡す）が使えるか。Chrome は JSON を共有で渡せないので、テキストファイルにして渡す
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [exportFile('txt')] }));
-  let html = `<h2 class="first">記録の書き出し・読み込み</h2>
+  const latest = latestAdded();
+  let html = `<h2 class="first">登録されている単語</h2>
+    <dl class="stats">
+      <div><dt>単語の数</dt><dd>${words.length}語</dd></div>
+      <div><dt>いちばん新しく調べた日</dt><dd>${latest ? `${formatJa(latest)}（${words.filter((w) => w.added === latest).length}語）` : '—'}</dd></div>
+      <div><dt>単語の一覧が更新された日時</dt><dd>${wordsUpdatedText()}</dd></div>
+    </dl>
+    <p class="tip">プロジェクトで調べた単語は、毎晩23時すぎに取り込まれます。前の日に調べた単語がここに出ていなければ、取り込みが止まっています。</p>
+    <button id="wordlist" class="wide">単語の一覧を見る</button>
+
+    <h2>記録の書き出し・読み込み</h2>
     <dl class="stats">
       <div><dt>記録のある単語</dt><dd>${Object.keys(state.stats).length} / ${words.length}語</dd></div>
       <div><dt>最後に書き出した日</dt><dd id="last-export">${lastExportText()}</dd></div>
@@ -518,12 +533,67 @@ function showRecords() {
     start(); // 読み込んだ記録で、今日の問題を出し直す
   };
 
+  document.getElementById('wordlist').onclick = showWordList;
+
   document.getElementById('back').onclick = () => {
     inRecords = false;
-    progress.textContent = prevProgress;
-    if (back) back();
+    progress.textContent = recordsReturn.progress;
+    if (recordsReturn.view) recordsReturn.view();
     else start();
   };
+}
+
+// ---- 単語の一覧（2026-12-16 追加）：調べた単語がちゃんと取り込まれているかを確かめる ----
+// 調べた日（added）の新しい順に、日ごとにまとめて出す。いちばん新しい日の単語は色を変える。
+// 右側は、このスマホでの出題の状態（まだ出ていない／次に出す日）
+function showWordList() {
+  progress.textContent = '単語の一覧';
+  scrollTo(0, 0);
+  const latest = latestAdded();
+  const groups = new Map();
+  [...words]
+    .sort((a, b) => (b.added || '').localeCompare(a.added || ''))
+    .forEach((w) => {
+      const key = w.added || '';
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(w);
+    });
+
+  let html = `<p class="tip">全部で ${words.length}語。調べた日の新しい順です。右は、このスマホで次に出る日です。</p>`;
+  for (const [date, list] of groups) {
+    html += `<h2>${date ? formatJa(date) : '調べた日が分からない単語'}（${list.length}語）</h2><ul class="wordlist">`;
+    for (const w of list) {
+      html += `<li${date && date === latest ? ' class="new"' : ''}><span class="s">${esc(wordStatus(w))}</span>`
+        + `<span class="w en" lang="en">${esc(w.word)}</span><span class="m">${esc(w.meaning)}</span></li>`;
+    }
+    html += '</ul>';
+  }
+  html += '<button id="list-back" class="wide">設定に戻る</button>';
+  app.innerHTML = html;
+  document.getElementById('list-back').onclick = showRecords;
+}
+
+// このスマホでの出題の状態
+function wordStatus(w) {
+  const s = state.stats[w.word];
+  if (!s) return 'まだ出ていない';
+  if (lookedUpAgain(w)) return 'また調べた→次に出る';
+  const due = dueDate(s);
+  if (due <= state.today.date) return '次に出る';
+  const [, m, d] = due.split('-').map(Number);
+  return `次は${m}/${d}`;
+}
+
+// いちばん新しく調べた日（"2026-12-15" の形）。added のない単語しかなければ null
+function latestAdded() {
+  return words.reduce((max, w) => (w.added && (!max || w.added > max) ? w.added : max), null);
+}
+
+// words.json の Last-Modified を「12月16日 10:05」の形に。取れなければ「分からない」
+function wordsUpdatedText() {
+  const d = wordsUpdatedAt ? new Date(wordsUpdatedAt) : null;
+  if (!d || isNaN(d)) return '分からない';
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 // ---- 毎朝の通知（Web プッシュ） ----
