@@ -186,5 +186,45 @@
   {"word": "entrant", "meaning": "参加者、新規参入者", "frequency": "中", "lookups": 1, "added": "2026-12-15", "examples": [
     {"en": "Each entrant must submit an abstract by the end of March.", "ja": "参加者はそれぞれ、3月末までに抄録を提出しなければならない。", "blank": "entrant"},
     {"en": "The new entrant to the implant market offers a cheaper stem.", "ja": "インプラント市場に新しく参入した会社は、より安いステムを出している。", "blank": "entrant"},
-    {"en": "Over a hundred entrants took part in the hospital charity marathon.", "ja": "病院のチャリティーマラソンには、100人を超える参加者が出場した。", "blank": "entrants"}]}
+    {"en": "Over a hundred entrants took part in the hospital charity marathon.", "ja": "病院のチャリティーマラソンには、100人を超える参加者が出場した。", "blank": "entrants"}]},
+  {"word": "exhilarate", "meaning": "爽快にする、高揚させる", "frequency": "中", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "The first successful case with the new technique exhilarated the whole surgical team.", "ja": "新しい術式での最初の成功例に、手術チーム全員が高揚した。", "blank": "exhilarated"},
+    {"en": "Patients often feel exhilarated when they walk without crutches for the first time.", "ja": "初めて松葉杖なしで歩けたとき、患者はしばしば爽快な気分になる。", "blank": "exhilarated"},
+    {"en": "A morning run along the coast never fails to exhilarate me.", "ja": "海沿いの朝のランニングは、いつも私を爽快な気分にしてくれる。", "blank": "exhilarate"}]},
+  {"word": "crikey", "meaning": "うわっ、なんてこった", "frequency": "低", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "Crikey, look at the length of that waiting list!", "ja": "うわっ、あの待機リストの長さを見てよ！", "blank": "Crikey"},
+    {"en": "Crikey, I've left my pager in the changing room.", "ja": "なんてこった、更衣室にポケベルを忘れてきた。", "blank": "Crikey"},
+    {"en": "Crikey, it's freezing out here this morning.", "ja": "うわっ、今朝は外が凍えるほど寒い。", "blank": "Crikey"}]},
+  {"word": "nasty", "meaning": "不快な、意地悪な、ひどい", "frequency": "高", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "He had a nasty fall on the ice and fractured his wrist.", "ja": "彼は氷の上でひどい転び方をして、手首を骨折した。", "blank": "nasty"},
+    {"en": "The infected wound gave off a nasty smell when the dressing was removed.", "ja": "被覆材を外すと、感染した創から不快なにおいがした。", "blank": "nasty"},
+    {"en": "It was nasty of him to mock a colleague's mistake in front of the students.", "ja": "学生の前で同僚のミスをあざけるなんて、彼は意地が悪かった。", "blank": "nasty"}]},
+  {"word": "stink", "meaning": "悪臭を放つ、最悪だ", "frequency": "高", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "After six weeks, the cast on his leg stank.", "ja": "6週間たって、彼の脚のギプスはひどいにおいがした。", "blank": "stank"},
+    {"en": "Being on call over the New Year holiday really stinks.", "ja": "年末年始に当直なんて、本当に最悪だ。", "blank": "stinks"},
+    {"en": "The rubbish bin in the staff room stinks, so could someone empty it?", "ja": "職員休憩室のゴミ箱がにおうので、誰か空にしてくれますか。", "blank": "stinks"}]},
+  {"word": "git", "meaning": "嫌なやつ、ばか（英）", "frequency": "中", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "The cheeky git took the last coffee and didn't make a fresh pot.", "ja": "あの図々しいやつ、最後のコーヒーを飲んで新しく淹れなかった。", "blank": "git"},
+    {"en": "Don't be such a miserable old git; come to the party.", "ja": "そんな偏屈なじいさんみたいにしてないで、パーティーに来なよ。", "blank": "git"},
+    {"en": "Some git has parked in the ambulance bay again.", "ja": "どこかのばかが、また救急車の停車スペースに車を停めている。", "blank": "git"}]},
+  {"word": "tense", "meaning": "緊張した、緊満した、時制", "frequency": "高", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "The lower leg was swollen and tense, so we suspected compartment syndrome.", "ja": "下腿は腫脹して緊満しており、コンパートメント症候群を疑った。", "blank": "tense"},
+    {"en": "The atmosphere in the operating room grew tense when the bleeding would not stop.", "ja": "出血が止まらず、手術室の空気は張り詰めた。", "blank": "tense"},
+    {"en": "In the methods section, describe what you did in the past tense.", "ja": "方法のセクションでは、行ったことを過去時制で書きなさい。", "blank": "tense"}]},
+  {"word": "vile", "meaning": "ひどく不快な、卑劣な", "frequency": "中", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "The cough syrup tasted vile, but it worked.", "ja": "その咳止めシロップはひどい味だったが、よく効いた。", "blank": "vile"},
+    {"en": "Posting vile comments about a colleague online is unacceptable.", "ja": "ネット上に同僚について卑劣な書き込みをするのは許されない。", "blank": "vile"},
+    {"en": "The weather was vile all week, so I skipped my morning runs.", "ja": "一週間ずっとひどい天気だったので、朝のランニングを休んだ。", "blank": "vile"}]},
+  {"word": "pathetic", "meaning": "情けない、哀れな", "frequency": "高", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "After the wrist fracture, my grip was so weak that I felt pathetic.", "ja": "手首の骨折のあと握力がとても弱く、自分が情けなく感じた。", "blank": "pathetic"},
+    {"en": "The stray dog limping outside the clinic was a pathetic sight.", "ja": "診療所の外で足を引きずる野良犬は、哀れな姿だった。", "blank": "pathetic"},
+    {"en": "Our response rate to the survey was pathetic, so we sent a reminder.", "ja": "アンケートの回答率が情けないほど低かったので、催促を送った。", "blank": "pathetic"}]},
+  {"word": "sonny", "meaning": "坊や、若いの（呼びかけ）", "frequency": "低", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "Listen, sonny, I was fixing hips before you were born.", "ja": "いいかい若いの、わしは君が生まれる前から股関節を治してきたんだ。", "blank": "sonny"},
+    {"en": "The old man patted the boy's head and said, 'Off you go, sonny.'", "ja": "老人は男の子の頭をなでて「さあ行っておいで、坊や」と言った。", "blank": "sonny"},
+    {"en": "Don't you talk back to me, sonny.", "ja": "口答えするんじゃないよ、坊や。", "blank": "sonny"}]},
+  {"word": "scummy", "meaning": "卑劣な、汚い", "frequency": "中", "lookups": 1, "added": "2026-12-16", "examples": [
+    {"en": "It was a scummy trick to take credit for the resident's data.", "ja": "研修医のデータを自分の手柄にするなんて、卑劣なやり口だった。", "blank": "scummy"},
+    {"en": "The shower in the old on-call room was scummy and smelled of mould.", "ja": "古い当直室のシャワーは汚れていて、カビのにおいがした。", "blank": "scummy"},
+    {"en": "A scummy landlord refused to return my deposit.", "ja": "卑劣な大家が、敷金を返してくれなかった。", "blank": "scummy"}]}
 ]
