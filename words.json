@@ -226,5 +226,29 @@
   {"word": "scummy", "meaning": "卑劣な、汚い", "frequency": "中", "lookups": 1, "added": "2026-12-16", "examples": [
     {"en": "It was a scummy trick to take credit for the resident's data.", "ja": "研修医のデータを自分の手柄にするなんて、卑劣なやり口だった。", "blank": "scummy"},
     {"en": "The shower in the old on-call room was scummy and smelled of mould.", "ja": "古い当直室のシャワーは汚れていて、カビのにおいがした。", "blank": "scummy"},
-    {"en": "A scummy landlord refused to return my deposit.", "ja": "卑劣な大家が、敷金を返してくれなかった。", "blank": "scummy"}]}
+    {"en": "A scummy landlord refused to return my deposit.", "ja": "卑劣な大家が、敷金を返してくれなかった。", "blank": "scummy"}]},
+  {"word": "foe", "meaning": "敵、かたき", "frequency": "中", "lookups": 1, "added": "2026-12-17", "examples": [
+    {"en": "Infection remains the surgeon's most persistent foe after joint replacement.", "ja": "人工関節置換術のあと、感染は外科医にとって最もしつこい敵であり続ける。", "blank": "foe"},
+    {"en": "The two professors were old foes, yet they co-authored the new guideline.", "ja": "その2人の教授は古くからの宿敵だったが、新しいガイドラインを共同で執筆した。", "blank": "foes"},
+    {"en": "In the old war film, the soldiers could not tell friend from foe in the fog.", "ja": "その古い戦争映画で、兵士たちは霧の中で味方と敵の区別がつかなかった。", "blank": "foe"}]},
+  {"word": "pal", "meaning": "友だち、仲間", "frequency": "高", "lookups": 1, "added": "2026-12-17", "examples": [
+    {"en": "He went to the pub with a few pals after the long operating list.", "ja": "長い手術リストを終えたあと、彼は何人かの友だちとパブに行った。", "blank": "pals"},
+    {"en": "Thanks, pal, I owe you one for covering my night shift.", "ja": "ありがとな、相棒。夜勤を代わってくれて恩に着るよ。", "blank": "pal"},
+    {"en": "The two residents have been pals since their first year of medical school.", "ja": "その2人の研修医は、医学部1年生のころからの友だちだ。", "blank": "pals"}]},
+  {"word": "sawdust", "meaning": "おがくず", "frequency": "中", "lookups": 1, "added": "2026-12-17", "examples": [
+    {"en": "The carpenter swept the sawdust from his workshop floor every evening.", "ja": "その大工は毎晩、作業場の床のおがくずを掃いた。", "blank": "sawdust"},
+    {"en": "The patient cut his hand at a woodworking shop, and the wound was full of sawdust.", "ja": "患者は木工所で手を切り、傷はおがくずだらけだった。", "blank": "sawdust"},
+    {"en": "Reaming the femoral canal produces bone debris that looks a bit like sawdust.", "ja": "大腿骨髄腔をリーミングすると、おがくずに少し似た骨くずが出る。", "blank": "sawdust"}]},
+  {"word": "you can bet", "meaning": "きっと〜だ、もちろん", "frequency": "高", "lookups": 1, "added": "2026-12-17", "examples": [
+    {"en": "If the reviewers spot even one error, you can bet they will ask for another revision.", "ja": "査読者が誤りを一つでも見つけたら、きっともう一度修正を求めてくるだろう。", "blank": "you can bet"},
+    {"en": "You can bet the waiting room will be packed on the Monday after a long weekend.", "ja": "連休明けの月曜日は、きっと待合室が混み合うだろう。", "blank": "You can bet"},
+    {"en": "\"Will you be at the conference dinner?\" \"You can bet on it.\"", "ja": "「学会の懇親会には来る？」「もちろん行くよ。」", "blank": "You can bet"}]},
+  {"word": "play to one's strengths", "meaning": "自分の強みを活かす", "frequency": "中", "lookups": 1, "added": "2026-12-17", "examples": [
+    {"en": "A good team leader assigns tasks so that each surgeon can play to their strengths.", "ja": "良いチームリーダーは、外科医それぞれが自分の強みを活かせるように仕事を割り振る。", "blank": "play to their strengths"},
+    {"en": "In your conference presentation, play to your strengths and focus on the imaging data.", "ja": "学会発表では自分の強みを活かして、画像データに焦点を当てなさい。", "blank": "play to your strengths"},
+    {"en": "The new fellow played to his strengths and took on the biomechanics research.", "ja": "新しいフェローは自分の強みを活かし、バイオメカニクスの研究を引き受けた。", "blank": "played to his strengths"}]},
+  {"word": "flutter", "meaning": "粗動、はためく", "frequency": "中", "lookups": 1, "added": "2026-12-17", "examples": [
+    {"en": "The ECG showed atrial flutter, so the anesthesiologist postponed the elective hip replacement.", "ja": "心電図で心房粗動が見られたため、麻酔科医は予定の人工股関節置換術を延期した。", "blank": "flutter"},
+    {"en": "The flags fluttered in the wind outside the conference center.", "ja": "学会会場の外で、旗が風にはためいていた。", "blank": "fluttered"},
+    {"en": "A butterfly fluttered past the window of the rehabilitation ward.", "ja": "リハビリ病棟の窓の外を、蝶がひらひらと飛んでいった。", "blank": "fluttered"}]}
 ]
