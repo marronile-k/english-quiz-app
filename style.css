@@ -91,7 +91,8 @@ button.small {
   line-height: 28px;
   text-align: center;
 }
-#tabs .ok, #tabs .ng { font-size: 1rem; }
+#tabs .ok, #tabs .ng, #tabs .mid { font-size: 1rem; }
+#tabs .mid { background: #dde6ef; color: #0e2648; font-weight: bold; }
 #tabs .ok { background: #9bd3ee; color: #0e2648; font-weight: bold; }
 #tabs .ng { background: #ecc25a; color: #0e2648; font-weight: bold; }
 #tabs .now { height: 36px; line-height: 36px; background: var(--bg); color: var(--fg); font-weight: bold; }
@@ -204,6 +205,9 @@ main > .tip { margin: 8px 0 12px; }
 .mark { display: block; font-size: 1.5rem; line-height: 1.2; }
 button.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 button.ng { background: var(--ng-bg); border-color: var(--ng); color: var(--ng); }
+/* △ 自信なし（2026-12-18）：○ と × の間。色は付けず、地の色で */
+button.mid { background: var(--bg); border-color: var(--sub); color: var(--fg); }
+main > .score small { display: block; font-size: 1rem; font-weight: normal; color: var(--sub); }
 
 /* 結果の画面 */
 main > .score { font-size: 1.6rem; font-weight: bold; margin: 0; }
