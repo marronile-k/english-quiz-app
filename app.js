@@ -9,6 +9,7 @@
 
 const QUESTIONS_PER_DAY = 10; // 1セットの問題数
 const INTERVALS = [3, 7, 14, 30, 60]; // 「分かった」が1回・2回…続いたときに、次に出すまであける日数（最後の値が上限）
+const UNSURE_DAYS = 2; // 「自信なし」のとき、次に出すまであける日数（「分からなかった」は翌日）
 const STORAGE_KEY = 'english-quiz-v1'; // スマホの中に記録をしまうときの名前
 
 // 問題の種類と、画面に出す名前
@@ -239,6 +240,8 @@ function renderTabs() {
   tabs.innerHTML = questions.map((q, i) => {
     const r = reviewing ? reviewResults[i] : null;
     const known = reviewing ? (r ? r.known : undefined) : q.item.known;
+    const unsure = reviewing ? !!(r && r.unsure) : !!q.item.unsure;
+    if (unsure) return '<span class="mid">△</span>';
     if (known !== undefined) return `<span class="${known ? 'ok' : 'ng'}">${known ? '○' : '×'}</span>`;
     return `<span${i === current ? ' class="now"' : ''}>${i + 1}</span>`;
   }).join('');
@@ -266,7 +269,7 @@ function showQuestion() {
   if (q.ask) html += `<p class="hint">${esc(q.ask)}</p>`;
   if (q.hint) html += `<p class="hint">ヒント：${esc(q.hint)}</p>`;
   html += `<div class="actions">
-      <p class="tip">頭の中で答えを決めてから押す。迷ったら「分からなかった」</p>
+      <p class="tip">頭の中で答えを決めてから押す。合っていても迷ったら「自信なし」</p>
       <button id="reveal" class="primary">答えを見る</button>
     </div>`;
   app.innerHTML = html;
@@ -286,21 +289,28 @@ function showAnswer(q) {
     ${answerCard(q)}
     <div class="actions choices">
       <button id="known" class="ok"><span class="mark">○</span>分かった</button>
+      <button id="unsure" class="mid"><span class="mark">△</span>自信なし</button>
       <button id="unknown" class="ng"><span class="mark">×</span>分からなかった</button>
     </div>`;
   // 「答えを見る」と同じ場所に出るので、続けて2回触れたときに誤って記録しないよう、出た直後は受け付けない
   const shownAt = Date.now();
-  const judge = (known) => { if (Date.now() - shownAt > 350) record(q, known); };
-  document.getElementById('known').onclick = () => judge(true);
-  document.getElementById('unknown').onclick = () => judge(false);
+  const judge = (result) => { if (Date.now() - shownAt > 350) record(q, result); };
+  document.getElementById('known').onclick = () => judge('ok');
+  document.getElementById('unsure').onclick = () => judge('unsure');
+  document.getElementById('unknown').onclick = () => judge('ng');
 }
 
-// 押した結果を記録して、次の問題へ
-function record(q, known) {
+// 押した結果を記録して、次の問題へ。result は 'ok'（○ 分かった）・'unsure'（△ 自信なし）・'ng'（× 分からなかった）
+// △（2026-12-18 追加）：記録の上では「分からなかった」の仲間（known は false、苦手として翌日以降に優先）だが、
+//   次に出すのは UNSURE_DAYS 日後。間隔の段階は1つ戻すだけなので、次に分かれば △ の前と同じ間隔に戻る（延ばさない）。
+function record(q, result) {
+  const known = result === 'ok';
+  const unsure = result === 'unsure';
   if (reviewing) {
-    reviewResults.push({ q, known }); // 復習は記録しない
+    reviewResults.push({ q, known, unsure }); // 復習は記録しない
   } else {
     q.item.known = known;
+    if (unsure) q.item.unsure = true;
     const today = state.today.date;
     const isNew = !state.stats[q.word.word];
     const s = state.stats[q.word.word] || (state.stats[q.word.word] = { seen: 0, known: 0 });
@@ -313,6 +323,9 @@ function record(q, known) {
       const early = !isNew && streak > 0 && dueDate(s) > today;
       if (!early) streak += 1;
       s.due = addDays(today, intervalFor(streak));
+    } else if (unsure) {
+      streak = Math.max(0, streak - 1);
+      s.due = addDays(today, UNSURE_DAYS);
     } else {
       streak = 0;
       s.due = addDays(today, 1); // 分からなかった単語は翌日
@@ -321,8 +334,10 @@ function record(q, known) {
 
     s.seen += 1;
     if (known) s.known += 1;
+    if (unsure) s.unsure = (s.unsure || 0) + 1;
     s.lastDate = today;
     s.lastKnown = known;
+    s.lastUnsure = unsure;
     s.lookupsAtLast = q.word.lookups || 0; // このときの検索回数を覚えておき、あとで増えたかを見る
     saveState(); // 1問ごとに保存（途中でアプリを閉じても消えない）
   }
@@ -356,21 +371,22 @@ function highlight(sentence, target) {
 function showSummary() {
   currentView = showSummary;
   inRecords = false;
-  const results = reviewing ? reviewResults : questions.map((q) => ({ q, known: q.item.known }));
+  const results = reviewing ? reviewResults : questions.map((q) => ({ q, known: q.item.known, unsure: !!q.item.unsure }));
   const known = results.filter((r) => r.known).length;
-  const unknown = results.filter((r) => !r.known);
+  const unsureList = results.filter((r) => r.unsure);
+  const unknown = results.filter((r) => !r.known && !r.unsure);
   const [, m, d] = state.today.date.split('-').map(Number);
 
   const setName = round > 1 ? `${round}セット目` : '';
   progress.textContent = reviewing ? '復習の結果' : (setName ? `${setName}の結果` : '今日の結果');
   renderTabs();
   let html = `<p class="type">${m}月${d}日${setName ? ` ${setName}` : ''}${reviewing ? '（復習・記録なし）' : ''}</p>
-    <p class="score">${results.length}問中 ${known}問 分かった</p>`;
-  if (unknown.length > 0) {
-    html += '<h2>分からなかった単語</h2><ul class="wrong-list">'
-      + unknown.map((r) => `<li><span class="en" lang="en">${esc(r.q.word.word)}</span><span>${esc(r.q.word.meaning)}</span></li>`).join('')
-      + '</ul>';
-  }
+    <p class="score">${results.length}問中 ${known}問 分かった${unsureList.length ? `<small>（自信なし ${unsureList.length}問）</small>` : ''}</p>`;
+  const wordList = (title, list) => `<h2>${title}</h2><ul class="wrong-list">`
+    + list.map((r) => `<li><span class="en" lang="en">${esc(r.q.word.word)}</span><span>${esc(r.q.word.meaning)}</span></li>`).join('')
+    + '</ul>';
+  if (unknown.length > 0) html += wordList('分からなかった単語', unknown);
+  if (unsureList.length > 0) html += wordList('自信がなかった単語', unsureList);
 
   // 今日の記録（2セット以上解いた日は合計も出す）と、これまでの記録
   const answered = state.today.items.filter((it) => it.known !== undefined);
@@ -405,7 +421,7 @@ function showSummary() {
     html += `<p class="tip">今日はすべての単語（${words.length}語）を出しました。</p>`;
   }
   html += `<button id="again" class="wide">この${questions.length}問をもう一度（記録しない）</button>
-    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は翌日、分かった単語は 3日→7日→14日→30日→60日 と間をあけて出します。</p>`;
+    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は翌日、自信がなかった単語は${UNSURE_DAYS}日後、分かった単語は 3日→7日→14日→30日→60日 と間をあけて出します。</p>`;
 
   // 書き出しを勧める：一度も書き出していないか、最後に書き出してから EXPORT_REMIND_DAYS 日以上たったとき
   const sinceExport = state.lastExport ? daysBetween(state.lastExport, state.today.date) : null;
@@ -759,7 +775,8 @@ function lastExportText() {
 }
 
 // ---- 記録の読み書き ----
-// 中身：{ version, stats: { 単語: { seen, known, lastDate, lastKnown, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known }] }, lastExport }
+// 中身：{ version, stats: { 単語: { seen, known, unsure, lastDate, lastKnown, lastUnsure, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known, unsure }] }, lastExport }
+// unsure・lastUnsure は「自信なし」（2026-12-18 追加。△のとき known・lastKnown は false）
 // lastExport は最後に記録を書き出した日（2026-12-11 追加）
 // streak は「分かった」が続いた回数、due は次に出す日（2026-12-11 追加。それより前の記録にはないので streakOf・dueDate で補う）
 // items には、その日に出したセットが順に並ぶ（round が何セット目か）
