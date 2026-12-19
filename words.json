@@ -250,5 +250,21 @@
   {"word": "flutter", "meaning": "粗動、はためく", "frequency": "中", "lookups": 1, "added": "2026-12-17", "examples": [
     {"en": "The ECG showed atrial flutter, so the anesthesiologist postponed the elective hip replacement.", "ja": "心電図で心房粗動が見られたため、麻酔科医は予定の人工股関節置換術を延期した。", "blank": "flutter"},
     {"en": "The flags fluttered in the wind outside the conference center.", "ja": "学会会場の外で、旗が風にはためいていた。", "blank": "fluttered"},
-    {"en": "A butterfly fluttered past the window of the rehabilitation ward.", "ja": "リハビリ病棟の窓の外を、蝶がひらひらと飛んでいった。", "blank": "fluttered"}]}
+    {"en": "A butterfly fluttered past the window of the rehabilitation ward.", "ja": "リハビリ病棟の窓の外を、蝶がひらひらと飛んでいった。", "blank": "fluttered"}]},
+  {"word": "go back to your knitting", "meaning": "口出しせず引っ込んでろ", "frequency": "低", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "\"Go back to your knitting,\" the old man snapped when his neighbour criticised his driving.", "ja": "隣人に運転のことを言われ、老人は「口出しするな、引っ込んでろ」とぴしゃりと言った。", "blank": "Go back to your knitting"},
+    {"en": "When the junior resident questioned his plan, the grumpy surgeon told him to go back to his knitting.", "ja": "研修医が治療方針に疑問を挟むと、気難しい外科医は「口出しせず引っ込んでいろ」と言い放った。", "blank": "go back to his knitting"},
+    {"en": "\"Nobody asked for your opinion, so go back to your knitting,\" she muttered at her nosy brother.", "ja": "「誰も意見なんて聞いてないんだから、口出ししないで」と彼女はおせっかいな兄にぼそっと言った。", "blank": "go back to your knitting"}]},
+  {"word": "sod", "meaning": "芝土、嫌なやつ（英俗）", "frequency": "中", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "The groundskeeper laid fresh sod on the hospital's front lawn after the renovation.", "ja": "改修のあと、管理人は病院の前庭に新しい芝土を敷いた。", "blank": "sod"},
+    {"en": "Some sod has taken my umbrella from the ward again.", "ja": "どこかの嫌なやつが、また病棟から私の傘を持っていった。", "blank": "sod"},
+    {"en": "He tripped on a loose piece of sod in his garden and fractured his wrist.", "ja": "彼は庭のはがれかけた芝土につまずき、手首を骨折した。", "blank": "sod"}]},
+  {"word": "barking mad", "meaning": "完全にいかれている（英）", "frequency": "中", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Everyone thought he was barking mad to run a marathon so soon after his hip replacement.", "ja": "人工股関節置換術のあとすぐにマラソンを走るなんて完全にどうかしている、と皆が思った。", "blank": "barking mad"},
+    {"en": "My neighbour must be barking mad; he mows his lawn at midnight.", "ja": "隣の人は完全にいかれているに違いない。真夜中に芝刈りをするのだ。", "blank": "barking mad"},
+    {"en": "The idea sounded barking mad at first, but the technique eventually became standard practice.", "ja": "その発想は最初は完全にどうかしていると思われたが、その手技はやがて標準的な方法になった。", "blank": "barking mad"}]},
+  {"word": "distraught", "meaning": "取り乱した、動揺した", "frequency": "中", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "The distraught mother waited outside the operating theatre while her son's fracture was fixed.", "ja": "息子の骨折の手術のあいだ、取り乱した母親は手術室の外で待っていた。", "blank": "distraught"},
+    {"en": "He was distraught when told that his career as a professional footballer might be over.", "ja": "プロサッカー選手としての選手生命が終わるかもしれないと告げられ、彼はひどく動揺した。", "blank": "distraught"},
+    {"en": "The nurse sat with a distraught patient who had just heard her biopsy result.", "ja": "看護師は、生検の結果を聞いたばかりで取り乱している患者に付き添った。", "blank": "distraught"}]}
 ]
