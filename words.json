@@ -266,5 +266,65 @@
   {"word": "distraught", "meaning": "取り乱した、動揺した", "frequency": "中", "lookups": 1, "added": "2026-12-19", "examples": [
     {"en": "The distraught mother waited outside the operating theatre while her son's fracture was fixed.", "ja": "息子の骨折の手術のあいだ、取り乱した母親は手術室の外で待っていた。", "blank": "distraught"},
     {"en": "He was distraught when told that his career as a professional footballer might be over.", "ja": "プロサッカー選手としての選手生命が終わるかもしれないと告げられ、彼はひどく動揺した。", "blank": "distraught"},
-    {"en": "The nurse sat with a distraught patient who had just heard her biopsy result.", "ja": "看護師は、生検の結果を聞いたばかりで取り乱している患者に付き添った。", "blank": "distraught"}]}
+    {"en": "The nurse sat with a distraught patient who had just heard her biopsy result.", "ja": "看護師は、生検の結果を聞いたばかりで取り乱している患者に付き添った。", "blank": "distraught"}]},
+  {"word": "where were we?", "meaning": "どこまで話したっけ", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Sorry, I had to take that call. Now, where were we?", "ja": "すみません、電話に出なければならなくて。さて、どこまで話しましたっけ？", "blank": "where were we"},
+    {"en": "Where were we before the pager went off? Ah, yes, the postoperative plan.", "ja": "呼び出しが鳴る前、どこまで話していましたっけ？ああ、そうだ、術後の方針ですね。", "blank": "Where were we"},
+    {"en": "Right, everyone has a coffee now, so where were we with the journal club paper?", "ja": "さて、みんなコーヒーも持ったことだし、抄読会の論文はどこまで話したっけ？", "blank": "where were we"}]},
+  {"word": "speaking of which", "meaning": "それで思い出したが、ところで", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "The new implants arrive on Monday. Speaking of which, have you booked the training session?", "ja": "新しいインプラントは月曜に届きます。それで思い出しましたが、研修の予約はしましたか？", "blank": "Speaking of which"},
+    {"en": "I'm starving after that long case. Speaking of which, is the cafeteria still open?", "ja": "長い手術のあとで腹ぺこだ。そういえば、食堂はまだ開いているかな？", "blank": "Speaking of which"},
+    {"en": "We should send more residents to the spring congress. Speaking of which, the abstract deadline is tomorrow.", "ja": "春の学会にはもっと研修医を参加させたいね。それで思い出したけど、抄録の締め切りは明日だよ。", "blank": "Speaking of which"}]},
+  {"word": "long story short", "meaning": "要するに、手短に言うと", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Long story short, the flight was canceled and I missed the first day of the congress.", "ja": "手短に言うと、飛行機が欠航になって、学会の初日に出られなかったんだ。", "blank": "Long story short"},
+    {"en": "I slipped on the stairs, and long story short, I ended up in a cast.", "ja": "階段で足を滑らせてね、要するに、ギプスをはめる羽目になったんだ。", "blank": "long story short"},
+    {"en": "We tried every reduction maneuver we knew. Long story short, he needed open surgery.", "ja": "知っている整復法はすべて試した。手短に言うと、彼には切開手術が必要だった。", "blank": "Long story short"}]},
+  {"word": "I feel you", "meaning": "わかるよ、同感だ", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "I feel you. Three night shifts in a row would wear anyone out.", "ja": "わかるよ。3日連続の夜勤なんて、誰だってへとへとになる。", "blank": "I feel you"},
+    {"en": "You're tired of rewriting the discussion section? I feel you, my friend.", "ja": "考察の書き直しにうんざりしてるって？わかるよ、友よ。", "blank": "I feel you"},
+    {"en": "I feel you, man. I failed my driving test twice, too.", "ja": "わかるよ。僕も運転免許の試験に2回落ちたから。", "blank": "I feel you"}]},
+  {"word": "sounds like a plan", "meaning": "いいね、それでいこう", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "\"Let's review the X-rays first and then see the patient.\" \"Sounds like a plan.\"", "ja": "「まずレントゲンを見直して、それから患者さんを診よう。」「いいね、そうしよう。」", "blank": "Sounds like a plan"},
+    {"en": "Dinner at seven after the last session? Sounds like a plan.", "ja": "最後のセッションのあと、7時に夕食？いいね、それでいこう。", "blank": "Sounds like a plan"},
+    {"en": "You write the methods and I'll make the figures? Sounds like a plan to me.", "ja": "君が方法を書いて、僕が図を作るってこと？いいね、それでいこう。", "blank": "Sounds like a plan"}]},
+  {"word": "help yourself", "meaning": "ご自由にどうぞ", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Please help yourself to the sandwiches in the conference room.", "ja": "会議室のサンドイッチをご自由にお取りください。", "blank": "help yourself"},
+    {"en": "Help yourself to coffee while you wait for the meeting to start.", "ja": "会議が始まるのを待つ間、コーヒーをご自由にどうぞ。", "blank": "Help yourself"},
+    {"en": "If you need a pen, help yourself to one from the drawer.", "ja": "ペンが必要なら、引き出しから自由に取ってください。", "blank": "help yourself"}]},
+  {"word": "be my guest", "meaning": "どうぞご自由に", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "\"May I use your microscope this afternoon?\" \"Be my guest.\"", "ja": "「今日の午後、顕微鏡をお借りしてもいいですか？」「ええ、どうぞ。」", "blank": "Be my guest"},
+    {"en": "If you want to try fixing the printer yourself, be my guest.", "ja": "自分でプリンターを直してみたいなら、どうぞご自由に。", "blank": "be my guest"},
+    {"en": "You'd like the last piece of cake? Be my guest; I'm already full.", "ja": "最後の一切れのケーキが欲しいの？どうぞどうぞ、私はもうお腹いっぱいだから。", "blank": "Be my guest"}]},
+  {"word": "take your time", "meaning": "ゆっくりどうぞ", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Take your time getting dressed; there is no rush.", "ja": "ゆっくり着替えてください。急ぐ必要はありませんから。", "blank": "Take your time"},
+    {"en": "Please take your time and read the consent form carefully before you sign it.", "ja": "署名する前に、どうぞ時間をかけて同意書をよくお読みください。", "blank": "take your time"},
+    {"en": "Take your time with the closure; the patient is stable.", "ja": "閉創はゆっくりやっていいよ。患者さんの状態は安定しているから。", "blank": "Take your time"}]},
+  {"word": "I'm down", "meaning": "乗った、賛成", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "If you're going for ramen after work, I'm down.", "ja": "仕事のあとにラーメンに行くなら、乗った。", "blank": "I'm down"},
+    {"en": "A weekend hike with the whole team? I'm down!", "ja": "週末にチームのみんなでハイキング？乗った！", "blank": "I'm down"},
+    {"en": "I'm down for a quick game of tennis if the rain stops.", "ja": "雨がやんだら、軽くテニスをするのに賛成だよ。", "blank": "I'm down"}]},
+  {"word": "give me a break", "meaning": "勘弁してくれよ", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Give me a break! I just finished a long shift, and you want another report?", "ja": "勘弁してくれよ！長い勤務が終わったばかりなのに、また報告書を書けって？", "blank": "Give me a break"},
+    {"en": "Oh, give me a break. Nobody finishes a thesis in one weekend.", "ja": "おいおい、勘弁してくれよ。週末だけで学位論文を書き上げる人なんていないよ。", "blank": "give me a break"},
+    {"en": "Another software update in the middle of clinic? Give me a break.", "ja": "外来の真っ最中に、またソフトの更新？勘弁してくれよ。", "blank": "Give me a break"}]},
+  {"word": "here we go", "meaning": "さあ行くぞ、ほら来た", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "Is everyone ready? Okay, here we go: one, two, three, lift!", "ja": "みんな準備はいい？よし、行くぞ。1、2、3、持ち上げて！", "blank": "here we go"},
+    {"en": "Here we go again; the printer has jammed right before the meeting.", "ja": "ほら、また始まった。会議の直前にプリンターが紙詰まりだ。", "blank": "Here we go"},
+    {"en": "The lights are going down and the band is coming out. Here we go!", "ja": "照明が落ちて、バンドが出てくる。さあ、始まるぞ！", "blank": "Here we go"}]},
+  {"word": "what a relief", "meaning": "ああよかった、安堵", "frequency": "高", "lookups": 1, "added": "2026-12-19", "examples": [
+    {"en": "The biopsy came back benign. What a relief!", "ja": "生検の結果は良性だった。ああ、よかった！", "blank": "What a relief"},
+    {"en": "What a relief to hear that the surgery went well.", "ja": "手術がうまくいったと聞いて、本当にほっとしました。", "blank": "What a relief"},
+    {"en": "I found my passport in my other bag. What a relief!", "ja": "パスポートは別のかばんに入っていた。ああ、よかった！", "blank": "What a relief"}]},
+  {"word": "pretty much", "meaning": "ほとんど、まあそんなところ", "frequency": "高", "lookups": 1, "added": "2026-12-20", "examples": [
+    {"en": "The fracture has pretty much healed, so you can start jogging again.", "ja": "骨折はほとんど治っているので、ジョギングを再開していいですよ。", "blank": "pretty much"},
+    {"en": "The cafeteria was pretty much empty by the time we finished surgery.", "ja": "手術が終わったころには、食堂にはほとんど人がいなかった。", "blank": "pretty much"},
+    {"en": "\"So you're done with the slides?\" \"Pretty much. I just need to check the references.\"", "ja": "「じゃあ、スライドはもうできたの？」「まあ、そんなところ。あとは文献を確認するだけ。」", "blank": "Pretty much"}]},
+  {"word": "ghastly", "meaning": "ぞっとする、ひどい", "frequency": "中", "lookups": 1, "added": "2026-12-20", "examples": [
+    {"en": "The open fracture looked ghastly, but the nerves and vessels were intact.", "ja": "その開放骨折はぞっとするような見た目だったが、神経と血管は無事だった。", "blank": "ghastly"},
+    {"en": "The coffee in the waiting room was so ghastly that I left most of it.", "ja": "待合室のコーヒーはあまりにひどい味で、ほとんど残してしまった。", "blank": "ghastly"},
+    {"en": "Sending that email to the whole department was a ghastly mistake.", "ja": "あのメールを科の全員に送ってしまったのは、ひどい失敗だった。", "blank": "ghastly"}]},
+  {"word": "frivolity", "meaning": "軽薄さ、くだらないこと", "frequency": "低", "lookups": 1, "added": "2026-12-20", "examples": [
+    {"en": "After a week of exams, the students were ready for an evening of frivolity.", "ja": "1週間の試験を終えて、学生たちは一晩くだらないことをして楽しむ気満々だった。", "blank": "frivolity"},
+    {"en": "The professor had no patience for frivolity during the morning conference.", "ja": "教授は、朝のカンファレンスでの軽薄な振る舞いには我慢がならなかった。", "blank": "frivolity"},
+    {"en": "He regretted the frivolity of his remarks at such a solemn ceremony.", "ja": "あれほど厳粛な式典での自分の発言の軽薄さを、彼は後悔した。", "blank": "frivolity"}]}
 ]
