@@ -326,5 +326,49 @@
   {"word": "frivolity", "meaning": "軽薄さ、くだらないこと", "frequency": "低", "lookups": 1, "added": "2026-12-20", "examples": [
     {"en": "After a week of exams, the students were ready for an evening of frivolity.", "ja": "1週間の試験を終えて、学生たちは一晩くだらないことをして楽しむ気満々だった。", "blank": "frivolity"},
     {"en": "The professor had no patience for frivolity during the morning conference.", "ja": "教授は、朝のカンファレンスでの軽薄な振る舞いには我慢がならなかった。", "blank": "frivolity"},
-    {"en": "He regretted the frivolity of his remarks at such a solemn ceremony.", "ja": "あれほど厳粛な式典での自分の発言の軽薄さを、彼は後悔した。", "blank": "frivolity"}]}
+    {"en": "He regretted the frivolity of his remarks at such a solemn ceremony.", "ja": "あれほど厳粛な式典での自分の発言の軽薄さを、彼は後悔した。", "blank": "frivolity"}]},
+  {"word": "inception", "meaning": "始まり、発端、開始", "frequency": "中", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "The registry has collected data on every hip replacement since its inception.", "ja": "その登録制度は、開始以来、すべての人工股関節置換術のデータを集めてきた。", "blank": "inception"},
+    {"en": "She has been involved in the trial from its inception to the final analysis.", "ja": "彼女は、その試験に始まりから最終解析まで関わってきた。", "blank": "inception"},
+    {"en": "We searched each database from inception to the end of last year.", "ja": "各データベースを、収録開始時から昨年末まで検索した。", "blank": "inception"}]},
+  {"word": "foremost", "meaning": "最も重要な、真っ先に", "frequency": "中", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "Infection is foremost among the concerns when a wound keeps draining after surgery.", "ja": "術後に創からの滲出が続くとき、懸念の中で最も重要なのは感染である。", "blank": "foremost"},
+    {"en": "She is one of the world's foremost experts on hip dysplasia.", "ja": "彼女は、股関節形成不全の世界的な第一人者の一人だ。", "blank": "foremost"},
+    {"en": "First and foremost, we must confirm the correct side before making the incision.", "ja": "何よりも真っ先に、切開の前に左右の間違いがないことを確認しなければならない。", "blank": "foremost"}]},
+  {"word": "besmirch", "meaning": "汚す、中傷する", "frequency": "低", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "The false accusations besmirched the reputation of a well-respected surgeon.", "ja": "その虚偽の告発は、尊敬を集める外科医の評判を汚した。", "blank": "besmirched"},
+    {"en": "He refused to let one scandal besmirch the good name of the hospital.", "ja": "彼は、一つの不祥事で病院の名声が汚されるのを許さなかった。", "blank": "besmirch"},
+    {"en": "She accused her rival of trying to besmirch her character with anonymous letters.", "ja": "彼女は、匿名の手紙で自分の人格を中傷しようとしたとして、ライバルを非難した。", "blank": "besmirch"}]},
+  {"word": "babbling", "meaning": "べちゃくちゃ喋る、せせらぎ", "frequency": "中", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "He was still babbling about his holiday when the anesthetic took effect.", "ja": "麻酔が効いてきたとき、彼はまだ休暇の話をべちゃくちゃ喋っていた。", "blank": "babbling"},
+    {"en": "We ate our lunch beside a babbling brook at the foot of the mountain.", "ja": "私たちは山のふもとで、さらさらと音を立てて流れる小川のそばで昼食をとった。", "blank": "babbling"},
+    {"en": "The baby was babbling happily while I examined her hips.", "ja": "私が股関節を診察している間、赤ちゃんはご機嫌で「あーうー」とおしゃべりしていた。", "blank": "babbling"}]},
+  {"word": "bumble", "meaning": "へまをする、ぶんぶん飛ぶ", "frequency": "低", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "He bumbled through his first conference talk, dropping his notes and losing his place.", "ja": "彼は初めての学会発表で、メモを落としたり、どこまで話したか分からなくなったりと、へまをしながら何とか終えた。", "blank": "bumbled"},
+    {"en": "A fat bee bumbled from flower to flower in the hospital garden.", "ja": "丸々としたハチが、病院の庭で花から花へとぶんぶん飛んでいた。", "blank": "bumbled"},
+    {"en": "The detective in the film bumbles through every case but always catches the thief.", "ja": "その映画の刑事は、どの事件でもへまばかりするが、必ず泥棒を捕まえる。", "blank": "bumbles"}]},
+  {"word": "baboon", "meaning": "ヒヒ、粗野な人", "frequency": "低", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "A baboon stole a sandwich from our picnic table during the safari.", "ja": "サファリの途中で、ヒヒがピクニックテーブルからサンドイッチを盗んでいった。", "blank": "baboon"},
+    {"en": "The study compared the pelvis of a baboon with that of a human.", "ja": "その研究では、ヒヒの骨盤とヒトの骨盤を比較した。", "blank": "baboon"},
+    {"en": "Stop behaving like a baboon and apologize to the nurses.", "ja": "ヒヒみたいに粗野なふるまいはやめて、看護師たちに謝りなさい。", "blank": "baboon"}]},
+  {"word": "slumber", "meaning": "眠り、まどろむ", "frequency": "低", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "The pager woke him from a deep slumber at three in the morning.", "ja": "午前3時、ポケベルの音で彼は深い眠りから覚めた。", "blank": "slumber"},
+    {"en": "The whole village slumbered under a thick blanket of snow.", "ja": "村全体が、厚い雪の毛布の下でまどろんでいた。", "blank": "slumbered"},
+    {"en": "She fell into a peaceful slumber soon after the pain finally eased.", "ja": "ようやく痛みが和らぐと、彼女はまもなく安らかな眠りに落ちた。", "blank": "slumber"}]},
+  {"word": "prance", "meaning": "跳ね回る、気取って歩く", "frequency": "低", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "The children pranced around the living room in their new costumes.", "ja": "子どもたちは新しい衣装を着て、居間を跳ね回った。", "blank": "pranced"},
+    {"en": "The white horse pranced proudly at the head of the parade.", "ja": "白い馬が、パレードの先頭で誇らしげに跳ねるように歩いた。", "blank": "pranced"},
+    {"en": "He pranced into the meeting in an expensive suit, expecting everyone to admire him.", "ja": "彼は高価なスーツを着て、皆に感心されるつもりで、気取った足取りで会議に入ってきた。", "blank": "pranced"}]},
+  {"word": "slay", "meaning": "殺す、圧倒する、最高", "frequency": "中", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "In the story, a young knight slays the dragon and saves the village.", "ja": "その物語では、若い騎士が竜を殺して村を救う。", "blank": "slays"},
+    {"en": "That dress is gorgeous, and you're going to slay at the party tonight!", "ja": "そのドレス、すごくすてき。今夜のパーティーでは最高に輝いて、みんなを圧倒するよ！", "blank": "slay"},
+    {"en": "Her jokes always slay me, even at the end of a long shift.", "ja": "長い勤務の終わりでも、彼女の冗談にはいつも死ぬほど笑わされる。", "blank": "slay"}]},
+  {"word": "take after", "meaning": "（親に）似る", "frequency": "高", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "She takes after her mother in both looks and personality.", "ja": "彼女は、見た目も性格も母親に似ている。", "blank": "takes after"},
+    {"en": "Neither of my sons takes after me; they both hate getting up early.", "ja": "息子は二人とも私に似ていない。どちらも早起きが大嫌いだ。", "blank": "takes after"},
+    {"en": "Everyone says I take after my grandfather, who was stubborn but kind.", "ja": "私は、頑固だけれど優しかった祖父に似ていると、みんなに言われる。", "blank": "take after"}]},
+  {"word": "maternal", "meaning": "母の、母方の、母性的な", "frequency": "高", "lookups": 1, "added": "2026-12-21", "examples": [
+    {"en": "Heavy maternal smoking during pregnancy can affect the growth of the baby.", "ja": "妊娠中の母親の多量の喫煙は、赤ちゃんの発育に影響することがある。", "blank": "maternal"},
+    {"en": "Her maternal grandmother also had surgery for hip dysplasia.", "ja": "彼女の母方の祖母も、股関節形成不全の手術を受けた。", "blank": "maternal"},
+    {"en": "The head nurse felt almost maternal toward the new staff on her ward.", "ja": "看護師長は、病棟の新人たちに対して、母性的ともいえる気持ちを抱いていた。", "blank": "maternal"}]}
 ]
