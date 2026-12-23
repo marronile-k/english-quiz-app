@@ -21,23 +21,37 @@
   --ng: #754c00;       /* 分からなかった：本の角の真鍮 */
   --ng-bg: #fbedc8;
   --error: #b3261e;
+  --tab-ok: #9bd3ee;   /* 解いたタブ */
+  --tab-mid: #dde6ef;
+  --tab-ng: #ecc25a;
+  --tab-on: #0e2648;
 }
+/* ダーク（2026-12-24 落ち着いた配色に変更）
+   決め方：アイコンの紺の色相 215° を基本に、地・カード・線・文字はすべて同じ色相で彩度 10〜30% の灰色寄り。
+   ○・強調は近い色相（210°）を少し明るく、× だけ反対側の暖色（38° の砂色）にして区別する。
+   どれも彩度 35% 以下。文字と地の明るさの差（コントラスト比）はすべて 4.5 以上（薄い文字 7.1、ボタン 7.9）。 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cover: #163660;
-    --cover-tab: #2b5182;
-    --bg: #10192a;
-    --fg: #e6edf5;
-    --sub: #a9b9cc;
-    --card: #1a2740;
-    --line: #35486a;
-    --accent: #8cc8ea;
-    --on-accent: #0e2648;
-    --ok: #a6dbf5;
-    --ok-bg: #17374f;
-    --ng: #f2cd6e;
-    --ng-bg: #43350f;
+    --cover: #1e2938;
+    --cover-tab: #2f3b4c;
+    --on-cover: #e8eaee;
+    --on-cover-sub: #aeb6c2;
+    --bg: #151b23;
+    --fg: #e2e5e9;
+    --sub: #9ea7b3;
+    --card: #1c222c;
+    --line: #323b48;
+    --accent: #9db2c8;
+    --on-accent: #151b23;
+    --ok: #aec2d5;
+    --ok-bg: #202d3c;
+    --ng: #cdba98;
+    --ng-bg: #322b20;
     --error: #ffb4ab;
+    --tab-ok: #8099b2;
+    --tab-mid: #818a98;
+    --tab-ng: #b29c76;
+    --tab-on: #151b23;
   }
 }
 
@@ -92,9 +106,9 @@ button.small {
   text-align: center;
 }
 #tabs .ok, #tabs .ng, #tabs .mid { font-size: 1rem; }
-#tabs .mid { background: #dde6ef; color: #0e2648; font-weight: bold; }
-#tabs .ok { background: #9bd3ee; color: #0e2648; font-weight: bold; }
-#tabs .ng { background: #ecc25a; color: #0e2648; font-weight: bold; }
+#tabs .mid { background: var(--tab-mid); color: var(--tab-on); font-weight: bold; }
+#tabs .ok { background: var(--tab-ok); color: var(--tab-on); font-weight: bold; }
+#tabs .ng { background: var(--tab-ng); color: var(--tab-on); font-weight: bold; }
 #tabs .now { height: 36px; line-height: 36px; background: var(--bg); color: var(--fg); font-weight: bold; }
 
 main {
