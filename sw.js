@@ -14,7 +14,8 @@ const FILES = [
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
-  './icons/badge-96.png',
+  './icons/notify-192.png',
+  './icons/notify-badge-96.png',
 ];
 
 // 初めて入れたとき：ファイルをまとめてしまう
@@ -64,8 +65,8 @@ self.addEventListener('push', (event) => {
   }
   event.waitUntil(self.registration.showNotification('Ortho Words', {
     body,
-    icon: 'icons/icon-192.png',
-    badge: 'icons/badge-96.png', // 通知バーに出る白い小さなアイコン
+    icon: 'icons/notify-192.png',         // 通知の右側に出る絵（アプリのアイコンとは別。2026-12-24）
+    badge: 'icons/notify-badge-96.png', // 通知バーに出る白い小さなアイコン
     tag: 'daily',                 // 前の日の通知が残っていたら、置き換える
   }));
 });
