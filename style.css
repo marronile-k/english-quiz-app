@@ -26,32 +26,31 @@
   --tab-ng: #ecc25a;
   --tab-on: #0e2648;
 }
-/* ダーク（2026-12-24 落ち着いた配色に変更）
-   決め方：アイコンの紺の色相 215° を基本に、地・カード・線・文字はすべて同じ色相で彩度 10〜30% の灰色寄り。
-   ○・強調は近い色相（210°）を少し明るく、× だけ反対側の暖色（38° の砂色）にして区別する。
-   どれも彩度 35% 以下。文字と地の明るさの差（コントラスト比）はすべて 4.5 以上（薄い文字 7.1、ボタン 7.9）。 */
+/* ダーク（2026-12-24 に選んだ配色）
+   テーマカラーは青緑（色相 190°）。地は灰色のまま、上の帯・主ボタン・強調語・○ にだけ青緑を使う。
+   ○△× は補色：○ はテーマの青緑、× は正反対の珊瑚色（10°）、△ は灰。文字と地の明るさの差はすべて 4.5 以上。 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --cover: #1e2938;
-    --cover-tab: #2f3b4c;
-    --on-cover: #e8eaee;
-    --on-cover-sub: #aeb6c2;
-    --bg: #151b23;
-    --fg: #e2e5e9;
-    --sub: #9ea7b3;
-    --card: #1c222c;
-    --line: #323b48;
-    --accent: #9db2c8;
-    --on-accent: #151b23;
-    --ok: #aec2d5;
-    --ok-bg: #202d3c;
-    --ng: #cdba98;
-    --ng-bg: #322b20;
+    --cover: #23535c;
+    --cover-tab: #2e5860;
+    --on-cover: #eeeeee;
+    --on-cover-sub: #c8d4d6;
+    --bg: #1c1c1c;
+    --fg: #e6e6e6;
+    --sub: #a8a8a8;
+    --card: #242424;
+    --line: #3a3a3a;
+    --accent: #7dc5d4;
+    --on-accent: #1c1c1c;
+    --ok: #9dd2dd;
+    --ok-bg: #243d42;
+    --ng: #e1a498;
+    --ng-bg: #442822;
     --error: #ffb4ab;
-    --tab-ok: #8099b2;
-    --tab-mid: #818a98;
-    --tab-ng: #b29c76;
-    --tab-on: #151b23;
+    --tab-ok: #70bdcd;
+    --tab-mid: #8a8a8a;
+    --tab-ng: #d37b69;
+    --tab-on: #1c1c1c;
   }
 }
 
