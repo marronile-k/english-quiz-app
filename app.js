@@ -290,11 +290,12 @@ function showAnswer(q) {
     <div class="actions choices">
       <button id="known" class="ok"><span class="mark">○</span>分かった</button>
       <button id="unsure" class="mid"><span class="mark">△</span>自信なし</button>
-      <button id="unknown" class="ng"><span class="mark">×</span>分からなかった</button>
+      <button id="unknown" class="ng"><span class="mark">×</span>分からない</button>
     </div>`;
   // 「答えを見る」と同じ場所に出るので、続けて2回触れたときに誤って記録しないよう、出た直後は受け付けない
+  // （2026-12-24 350ms → 600ms。3つ並びにして真ん中の △ に当たりやすくなったため。ボタンの文言も Pixel の幅に収まるよう「分からない」に）
   const shownAt = Date.now();
-  const judge = (result) => { if (Date.now() - shownAt > 350) record(q, result); };
+  const judge = (result) => { if (Date.now() - shownAt > 600) record(q, result); };
   document.getElementById('known').onclick = () => judge('ok');
   document.getElementById('unsure').onclick = () => judge('unsure');
   document.getElementById('unknown').onclick = () => judge('ng');
