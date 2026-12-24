@@ -68,6 +68,7 @@ self.addEventListener('push', (event) => {
     icon: 'icons/notify-192.png',         // 通知の右側に出る絵（アプリのアイコンとは別。2026-12-24）
     badge: 'icons/notify-badge-96.png', // 通知バーに出る白い小さなアイコン
     tag: 'daily',                 // 前の日の通知が残っていたら、置き換える
+    renotify: true,               // 置き換えるときも、毎回鳴らす（2026-12-24。これがないと音なしで入れ替わる）
   }));
 });
 
