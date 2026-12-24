@@ -370,5 +370,25 @@
   {"word": "maternal", "meaning": "母の、母方の、母性的な", "frequency": "高", "lookups": 1, "added": "2026-12-21", "examples": [
     {"en": "Heavy maternal smoking during pregnancy can affect the growth of the baby.", "ja": "妊娠中の母親の多量の喫煙は、赤ちゃんの発育に影響することがある。", "blank": "maternal"},
     {"en": "Her maternal grandmother also had surgery for hip dysplasia.", "ja": "彼女の母方の祖母も、股関節形成不全の手術を受けた。", "blank": "maternal"},
-    {"en": "The head nurse felt almost maternal toward the new staff on her ward.", "ja": "看護師長は、病棟の新人たちに対して、母性的ともいえる気持ちを抱いていた。", "blank": "maternal"}]}
+    {"en": "The head nurse felt almost maternal toward the new staff on her ward.", "ja": "看護師長は、病棟の新人たちに対して、母性的ともいえる気持ちを抱いていた。", "blank": "maternal"}]},
+  {"word": "frightening", "meaning": "恐ろしい、ぞっとする", "frequency": "高", "lookups": 1, "added": "2026-12-24", "examples": [
+    {"en": "Waking up in intensive care can be a frightening experience for patients.", "ja": "集中治療室で目を覚ますのは、患者にとって恐ろしい体験になることがある。", "blank": "frightening"},
+    {"en": "It is frightening how quickly necrotizing fasciitis can spread.", "ja": "壊死性筋膜炎がどれほど速く広がりうるかを思うと、ぞっとする。", "blank": "frightening"},
+    {"en": "The MRI scanner can be frightening for young children, so we let them see it beforehand.", "ja": "MRIの装置は幼い子どもには怖いことがあるので、事前に見せておく。", "blank": "frightening"}]},
+  {"word": "cut out for", "meaning": "向いている、適任の", "frequency": "中", "lookups": 1, "added": "2026-12-24", "examples": [
+    {"en": "After fainting twice in the operating room, he wondered if he was cut out for surgery.", "ja": "手術室で二度気を失ったあと、彼は自分が外科に向いているのだろうかと思った。", "blank": "cut out for"},
+    {"en": "With her patience and sense of humor, she is perfectly cut out for teaching.", "ja": "忍耐強くユーモアもあるので、彼女は教える仕事にまさに向いている。", "blank": "cut out for"},
+    {"en": "I tried working in administration for a year, but I'm just not cut out for desk work.", "ja": "1年間事務の仕事をしてみたが、私はどうもデスクワークには向いていない。", "blank": "cut out for"}]},
+  {"word": "take the mickey out", "meaning": "からかう、馬鹿にする（英）", "frequency": "中", "lookups": 1, "added": "2026-12-24", "examples": [
+    {"en": "My colleagues still take the mickey out of me for getting lost on my first day.", "ja": "初日に道に迷ったことで、同僚たちは今でも私をからかう。", "blank": "take the mickey out"},
+    {"en": "Don't be offended; he was only taking the mickey out of you.", "ja": "気を悪くしないで。彼は君をからかっていただけだよ。", "blank": "taking the mickey out"},
+    {"en": "The junior doctors took the mickey out of their boss's golf swing at the Christmas party.", "ja": "若手医師たちはクリスマス会で、上司のゴルフのスイングをからかった。", "blank": "took the mickey out"}]},
+  {"word": "dashing", "meaning": "粋な、颯爽とした", "frequency": "中", "lookups": 1, "added": "2026-12-24", "examples": [
+    {"en": "You look very dashing in that suit; are you giving a talk today?", "ja": "そのスーツ、とても粋ですね。今日は講演をされるのですか？", "blank": "dashing"},
+    {"en": "The drama features a dashing young surgeon who never seems to do any paperwork.", "ja": "そのドラマには、書類仕事をまったくしていなさそうな、颯爽とした若い外科医が登場する。", "blank": "dashing"},
+    {"en": "The groom cut a dashing figure in his navy tuxedo.", "ja": "紺のタキシードを着た新郎は、颯爽として見えた。", "blank": "dashing"}]},
+  {"word": "procession", "meaning": "行列、行進、進行", "frequency": "中", "lookups": 1, "added": "2026-12-24", "examples": [
+    {"en": "The funeral procession moved slowly through the quiet streets of the town.", "ja": "葬列は、町の静かな通りをゆっくりと進んだ。", "blank": "procession"},
+    {"en": "The graduates entered the hall in procession, wearing their caps and gowns.", "ja": "卒業生たちは角帽とガウンを身に着け、列をなして会場に入場した。", "blank": "procession"},
+    {"en": "A steady procession of visitors came to her hospital room all afternoon.", "ja": "午後の間ずっと、彼女の病室には見舞客が列をなすように次々と訪れた。", "blank": "procession"}]}
 ]
