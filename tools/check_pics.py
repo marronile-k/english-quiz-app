@@ -3,9 +3,12 @@
 使い方：
   python tools/check_pics.py words.json pics.json
   python tools/check_pics.py words.json pics.json --sheet 一覧.html [--only 単語 単語 …]
+  python tools/check_pics.py words.json pics.json --merge 足す分.json [--sheet 一覧.html]
 
 点検：単語が words.json にあるか、SVG として読めるか、使ってよい要素だけか、大きすぎないか。
 問題があれば終了コード 1。--sheet は、絵を目で確かめるための HTML を書き出す（リポジトリには入れない）。
+--merge は {"単語": "SVG の中身"} を取り込む（同じ単語は置き換え、null なら絵を外す）。問題があれば何も書き換えない。
+--merge と --sheet を一緒に使うと、足した分だけの一覧になる。--dry-run なら pics.json は書き換えない。
 絵の決まりは README の「pics.json の形」。
 """
 import argparse
@@ -69,6 +72,19 @@ def sheet(words, pics, path):
                 f'span{{color:#aaa;font-size:13px}}</style>{cells}')
 
 
+def save(words, pics, path):
+    # 1行に1語、words.json の順
+    lines = ',\n'.join(f'{json.dumps(w, ensure_ascii=False)}: {json.dumps(pics[w], ensure_ascii=False)}'
+                       for w in words if w in pics)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('{\n' + lines + '\n}\n')
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f, object_pairs_hook=no_duplicates)
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser()
@@ -76,22 +92,33 @@ def main():
     ap.add_argument('pics')
     ap.add_argument('--sheet')
     ap.add_argument('--only', nargs='+')
+    ap.add_argument('--merge')
+    ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     with open(a.words, encoding='utf-8') as f:
         words = {w['word']: w['meaning'] for w in json.load(f)}
     try:
-        with open(a.pics, encoding='utf-8') as f:
-            pics = json.load(f, object_pairs_hook=no_duplicates)
+        pics = load(a.pics)
+        added = load(a.merge) if a.merge else {}
     except ValueError as e:
-        print(f'pics.json を読めない：{e}')
+        print(f'JSON を読めない：{e}')
         return 1
+    for w, p in added.items():
+        if p is None:
+            pics.pop(w, None)
+        else:
+            pics[w] = str(p)
+    if a.merge and not a.only:
+        a.only = [w for w, p in added.items() if p is not None]
     problems = check(words, pics)
+    if a.merge and not problems and not a.dry_run:
+        save(words, pics, a.pics)
     print(f'絵 {len(pics)}語／単語 {len(words)}語')
     print('絵のない単語：' + '、'.join(w for w in words if w not in pics))
     for p in problems:
         print('問題：' + p)
     if a.sheet:
-        sheet(words, {w: p for w, p in pics.items() if not a.only or w in a.only}, a.sheet)
+        sheet(words, {w: p for w, p in pics.items() if a.only is None or w in a.only}, a.sheet)
     return 1 if problems else 0
 
 

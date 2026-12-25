@@ -77,6 +77,7 @@ Claude プロジェクト「English words quiz」の単語で、毎朝10問を�
 - キーは words.json の `word` と同じ形。値は SVG の中身だけで、外側の `<svg viewBox="0 0 240 150">` はアプリが付ける。
 - 絵にしにくい単語（pretty much、foremost など）には付けない。ない単語は、絵なしで表示する。
 - 描き方：平らな図形だけで、意味が一目で分かる場面を1つ。上下左右に 4 以上の余白を取る。文字は、意味に要るときだけ。
+- 新しい単語の絵：プロジェクトで単語を調べたときに見せてもらい、決まった絵をドライブの「単語絵 〈単語〉.md」に置く。毎晩の更新がそれを取り込む。なければ、毎晩の更新のときに Claude が描く。
 - 色（暗い地 #242424 の上で見る）：青緑 #7dc5d4・濃い青緑 #23535c・珊瑚 #d37b69・白 #e6e6e6・灰 #8a8a8a・黒 #1c1c1c・砂 #e3c07a・茶 #a87c45・緑 #7fae84
 - 使う要素は g・path・circle・ellipse・rect・polyline・polygon・line・text だけ（`tools/check_pics.py` が点検する）。
 
@@ -144,7 +145,7 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
   - `notify-192.png`・`notify-badge-96.png`：通知に出る絵（右側のカラーの絵と、通知バーの白い小さな絵）。5冊の本を椎体のように積んだ背骨（2026-12-24、股関節の絵が不気味に見えたため変更）。`tools/make_notify_icons.py`（Pillow が要る）で描く
   - 入れてあるアプリのアイコンは、自動では大きく変わらない：Android の Chrome は、ホーム画面に入れたアプリのアイコンが前と11%以上違うと、更新しても前のアイコンのままにする（なりすまし防止。Chrome 160 のソースで確認、2026-12-11）。名前の変更は、確認の画面が出て変えられる。アイコンを大きく変えたときは、記録を書き出してから、ホーム画面のアプリを消して入れ直す
 - `tools/check_words.py`：words.json の点検、前の版との違いの表示、1語ずつ届いた JSON の取り込み
-- `tools/check_pics.py`：pics.json の点検と、絵を目で確かめるための一覧ページの作成（`--sheet`）
+- `tools/check_pics.py`：pics.json の点検・取り込み（`--merge`）と、絵を目で確かめるための一覧ページの作成（`--sheet`）
 - `tools/send-push.ps1`：毎朝の通知を送る（Windows のタスクから動かす。下の「毎朝の通知」）
 - `tools/webpush-encrypt.cs`：通知の中身の暗号化（send-push.ps1 が読み込む）。`tools/test-webpush.ps1` はその試験
 - `.nojekyll`：GitHub Pages に、ファイルをそのまま配るよう伝える空のファイル
