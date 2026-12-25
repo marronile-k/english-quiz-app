@@ -26,6 +26,7 @@ const progress = document.getElementById('progress');
 const tabs = document.getElementById('tabs');
 
 let words = [];          // words.json の中身
+let pics = {};           // pics.json の中身（単語 → 絵の SVG。絵のない単語もある）
 let wordsUpdatedAt = null; // words.json がサーバーで最後に更新された日時（Last-Modified。取れなければ null）
 let state = null;        // 保存している記録（loadState を参照）
 let questions = [];      // 今解いているセットの問題
@@ -61,6 +62,13 @@ async function start() {
   } catch (e) {
     app.innerHTML = '<p class="error">words.json を読み込めませんでした。serve.ps1 で開いているか確認してください。</p>';
     return;
+  }
+
+  // 絵は読めなくても困らないので、失敗したら絵なしで続ける
+  try {
+    pics = await (await fetch('pics.json', { cache: 'no-store' })).json();
+  } catch (e) {
+    pics = {};
   }
 
   state = loadState();
@@ -347,10 +355,18 @@ function record(q, result) {
   else showSummary();
 }
 
-// 答え：単語・意味・例文（答えの部分を太字）・訳
+// 単語の絵（pics.json にあるものだけ）。img で出すので、絵の中に何が書かれていても動くことはない
+function picture(word) {
+  if (!Object.hasOwn(pics, word)) return '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">${pics[word]}</svg>`;
+  return `<img class="pic" alt="" src="data:image/svg+xml,${encodeURIComponent(svg)}">`;
+}
+
+// 答え：絵・単語・意味・例文（答えの部分を太字）・訳
 function answerCard(q) {
   const w = q.word;
   let html = `<div class="answer">
+    ${picture(w.word)}
     <p class="word en" lang="en">${esc(w.word)}</p>
     <p class="meaning">${esc(w.meaning)}</p>`;
   if (q.ex) {
