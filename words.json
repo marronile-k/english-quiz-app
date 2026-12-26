@@ -390,5 +390,9 @@
   {"word": "procession", "meaning": "行列、行進、進行", "frequency": "中", "lookups": 1, "added": "2026-12-24", "examples": [
     {"en": "The funeral procession moved slowly through the quiet streets of the town.", "ja": "葬列は、町の静かな通りをゆっくりと進んだ。", "blank": "procession"},
     {"en": "The graduates entered the hall in procession, wearing their caps and gowns.", "ja": "卒業生たちは角帽とガウンを身に着け、列をなして会場に入場した。", "blank": "procession"},
-    {"en": "A steady procession of visitors came to her hospital room all afternoon.", "ja": "午後の間ずっと、彼女の病室には見舞客が列をなすように次々と訪れた。", "blank": "procession"}]}
+    {"en": "A steady procession of visitors came to her hospital room all afternoon.", "ja": "午後の間ずっと、彼女の病室には見舞客が列をなすように次々と訪れた。", "blank": "procession"}]},
+  {"word": "deceptive", "meaning": "人を欺く、紛らわしい", "frequency": "高", "lookups": 1, "added": "2026-12-25", "examples": [
+    {"en": "The small skin wound was deceptive, because the fracture underneath was heavily contaminated.", "ja": "皮膚の傷は小さくて紛らわしかったが、その下の骨折部はひどく汚染されていた。", "blank": "deceptive"},
+    {"en": "Normal radiographs can be deceptive in the early stages of osteonecrosis of the femoral head.", "ja": "大腿骨頭壊死症の早期には、正常に見える単純X線写真が判断を誤らせることがある。", "blank": "deceptive"},
+    {"en": "The company was fined for using deceptive advertising to sell its joint supplements.", "ja": "その会社は、関節サプリメントを売るために人を欺く広告を使ったとして罰金を科された。", "blank": "deceptive"}]}
 ]
