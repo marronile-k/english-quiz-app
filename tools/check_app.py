@@ -74,9 +74,11 @@ async function run() {
   check('最初に開くと10問が始まる', text('progress') === '1 / 10', text('progress'));
   check('10問がすべて違う単語', new Set(saved().today.items.map((i) => i.word)).size === 10);
   check('単語が全部読み込まれる', inApp('words.length') === words.length, inApp('words.length'));
-  check('絵が読み込まれる', inApp('Object.keys(pics).length') === Object.keys(pics).length);
+  await until(() => inApp('Object.keys(pics).length') === Object.keys(pics).length, '絵の読み込み'); // 絵は問題が始まったあとに届く
 
   // 全単語・全例文を、4つの形式で実際に画面に出す
+  // 値が抜けると「undefined」「null」と出る。nullify のように、もとの文にある分は数えない
+  const blanks = (s) => (s.match(/undefined|null/g) || []).length;
   const bad = [];
   for (const w of words) {
     for (let ex = 0; ex < w.examples.length; ex++) {
@@ -90,7 +92,7 @@ async function run() {
             && (type !== 'ctx' || shown.querySelector('strong'));
           $('reveal').click();
           const answer = f.contentDocument.querySelector('.answer');
-          if (!ok || !answer.querySelector('.ex strong') || /undefined|null/.test(answer.textContent)) bad.push(`${w.word}(${type} ${ex + 1})`);
+          if (!ok || !answer.querySelector('.ex strong') || blanks(answer.textContent) > blanks([w.word, w.meaning, w.examples[ex].en, w.examples[ex].ja].filter((s) => typeof s === 'string').join('\n'))) bad.push(`${w.word}(${type} ${ex + 1})`);
         } catch (e) { bad.push(`${w.word}(${type} ${ex + 1}) ${e.message}`); }
       }
     }
@@ -104,6 +106,16 @@ async function run() {
     try { await box.querySelector('img').decode(); } catch (e) { badPics.push(word); }
   }
   check(`絵${Object.keys(pics).length}枚が表示できる`, !badPics.length, badPics.join('、'));
+
+  // 絵がいつまでも届かなくても、問題は始まる
+  localStorage.clear();
+  await fetch('/__hold_pics__', { method: 'POST' });
+  try {
+    await open(D1);
+    check('絵が届かなくても問題が始まる', text('progress') === '1 / 10' && inApp('Object.keys(pics).length') === 0, text('progress'));
+    $('reveal').click();
+    check('絵が届かなくても答えが出る', !!f.contentDocument.querySelector('.answer') && !f.contentDocument.querySelector('.answer .pic'));
+  } finally { await fetch('/__send_pics__', { method: 'POST' }); }
 
   // 1日目：3問解いて開き直し、残りを解く（○4・△3・×3）
   localStorage.clear();
@@ -160,6 +172,8 @@ run()
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
+        if self.path.split('?')[0] == '/pics.json':
+            self.server.pics.wait(LIMIT)
         if self.path != '/__check__':
             return super().do_GET()
         body = PAGE.encode('utf-8')
@@ -173,7 +187,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get('Content-Length', 0)))
         self.send_response(204)
         self.end_headers()
-        if self.path == '/__result__':
+        if self.path == '/__hold_pics__':
+            self.server.pics.clear()
+        elif self.path == '/__send_pics__':
+            self.server.pics.set()
+        elif self.path == '/__result__':
             self.server.results = json.loads(body)
             self.server.done.set()
 
@@ -202,6 +220,8 @@ def main():
 
     server = Server(('127.0.0.1', 0), functools.partial(Handler, directory=a.root))
     server.done = threading.Event()
+    server.pics = threading.Event()  # 下ろしている間は、絵（pics.json）を送らずに待たせる
+    server.pics.set()
     server.results = []
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with tempfile.TemporaryDirectory(prefix='ortho-check-', ignore_cleanup_errors=True) as profile:

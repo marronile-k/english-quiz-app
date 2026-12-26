@@ -64,12 +64,7 @@ async function start() {
     return;
   }
 
-  // 絵は読めなくても困らないので、失敗したら絵なしで続ける
-  try {
-    pics = await (await fetch('pics.json', { cache: 'no-store' })).json();
-  } catch (e) {
-    pics = {};
-  }
+  loadPics(); // 待たずに問題を始める（電波が弱くても止まらないように）
 
   state = loadState();
   const today = todayString();
@@ -88,6 +83,15 @@ async function start() {
   current = questions.findIndex((q) => q.item.known === undefined);
   if (current === -1) showSummary();
   else showQuestion();
+}
+
+// 絵を読む。読めるまでと、読めなかったときは、絵なしで続ける
+async function loadPics() {
+  try {
+    pics = await (await fetch('pics.json', { cache: 'no-store' })).json();
+  } catch (e) {
+    // 絵なしのまま（前に読めていれば、その絵を使う）
+  }
 }
 
 // ---- 1セット（10語）を選ぶ。今日もう出した単語は除く ----
