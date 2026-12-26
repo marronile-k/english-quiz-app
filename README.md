@@ -128,6 +128,8 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
 - 日付を変えて試すときは、アドレスの最後に `?date=2026-12-12` のように付ける（その日として動く）。
 - 記録を消して最初からにするときは、ブラウザの開発者ツール（F12）のコンソールで `localStorage.clear()` を実行する。
 
+- 直したあとは `python tools/check_app.py` で動きを点検する（合格なら終了コード 0）。
+
 ## ファイル
 - `index.html`：画面の骨組み
 - `style.css`：見た目（スマホのダークモードにも対応）。アイコンの「紺の本」に合わせ、上の見出しタブで10問の進みと○×を示す
@@ -145,6 +147,7 @@ powershell -ExecutionPolicy Bypass -File .\serve.ps1
   - `notify-192.png`・`notify-badge-96.png`：通知に出る絵（右側のカラーの絵と、通知バーの白い小さな絵）。5冊の本を椎体のように積んだ背骨（2026-12-24、股関節の絵が不気味に見えたため変更）。`tools/make_notify_icons.py`（Pillow が要る）で描く
   - 入れてあるアプリのアイコンは、自動では大きく変わらない：Android の Chrome は、ホーム画面に入れたアプリのアイコンが前と11%以上違うと、更新しても前のアイコンのままにする（なりすまし防止。Chrome 160 のソースで確認、2026-12-11）。名前の変更は、確認の画面が出て変えられる。アイコンを大きく変えたときは、記録を書き出してから、ホーム画面のアプリを消して入れ直す
 - `tools/check_words.py`：words.json の点検、前の版との違いの表示、1語ずつ届いた JSON の取り込み
+- `tools/check_app.py`：アプリを画面の出ない Chrome で実際に動かす点検（10問を解く・続きから始まる・翌日の出題・全単語と絵の表示など。約10秒）。毎晩の更新と、アプリを直したときに、push の前に行う
 - `tools/check_pics.py`：pics.json の点検・取り込み（`--merge`）と、絵を目で確かめるための一覧ページの作成（`--sheet`）
 - `tools/send-push.ps1`：毎朝の通知を送る（Windows のタスクから動かす。下の「毎朝の通知」）
 - `tools/webpush-encrypt.cs`：通知の中身の暗号化（send-push.ps1 が読み込む）。`tools/test-webpush.ps1` はその試験
