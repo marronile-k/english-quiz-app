@@ -394,5 +394,17 @@
   {"word": "deceptive", "meaning": "人を欺く、紛らわしい", "frequency": "高", "lookups": 1, "added": "2026-12-25", "examples": [
     {"en": "The small skin wound was deceptive, because the fracture underneath was heavily contaminated.", "ja": "皮膚の傷は小さくて紛らわしかったが、その下の骨折部はひどく汚染されていた。", "blank": "deceptive"},
     {"en": "Normal radiographs can be deceptive in the early stages of osteonecrosis of the femoral head.", "ja": "大腿骨頭壊死症の早期には、正常に見える単純X線写真が判断を誤らせることがある。", "blank": "deceptive"},
-    {"en": "The company was fined for using deceptive advertising to sell its joint supplements.", "ja": "その会社は、関節サプリメントを売るために人を欺く広告を使ったとして罰金を科された。", "blank": "deceptive"}]}
+    {"en": "The company was fined for using deceptive advertising to sell its joint supplements.", "ja": "その会社は、関節サプリメントを売るために人を欺く広告を使ったとして罰金を科された。", "blank": "deceptive"}]},
+  {"word": "loquacious", "meaning": "おしゃべりな、多弁な", "frequency": "低", "lookups": 1, "added": "2026-12-28", "examples": [
+    {"en": "The usually loquacious patient fell silent when we mentioned surgery.", "ja": "ふだんはおしゃべりな患者が、手術の話をすると黙り込んだ。", "blank": "loquacious"},
+    {"en": "Our loquacious taxi driver talked about his knee pain all the way to the conference center.", "ja": "おしゃべりなタクシー運転手は、学会場に着くまでずっと自分の膝の痛みについて話していた。", "blank": "loquacious"},
+    {"en": "He is quiet in the operating room but becomes loquacious after a glass of wine.", "ja": "彼は手術室では静かだが、ワインを1杯飲むと多弁になる。", "blank": "loquacious"}]},
+  {"word": "on nerve", "meaning": "度胸で、肝っ玉で", "frequency": "低", "lookups": 1, "added": "2026-12-28", "examples": [
+    {"en": "After two nights without sleep, the resident got through the presentation on nerve alone.", "ja": "二晩眠っていなかったが、その専攻医は度胸だけで発表を乗り切った。", "blank": "on nerve"},
+    {"en": "It was her first talk in English, and she survived the questions on nerve and a few memorized phrases.", "ja": "英語での発表は初めてで、彼女は度胸といくつかの暗記した表現で質疑応答を乗り切った。", "blank": "on nerve"},
+    {"en": "The climber finished the last stretch on nerve rather than strength.", "ja": "その登山者は、最後の区間を体力ではなく度胸で登りきった。", "blank": "on nerve"}]},
+  {"word": "mull", "meaning": "熟考する（mull over）", "frequency": "中", "lookups": 1, "added": "2026-12-28", "examples": [
+    {"en": "The surgeon mulled over the treatment options before calling the family.", "ja": "外科医は家族に電話する前に、治療の選択肢をじっくり考えた。", "blank": "mulled"},
+    {"en": "I need a few days to mull over the job offer from the other hospital.", "ja": "別の病院からの採用の話については、数日じっくり考える時間が必要だ。", "blank": "mull"},
+    {"en": "We are still mulling whether to add another control group to the study.", "ja": "研究に対照群をもう1つ加えるかどうか、私たちはまだじっくり考えている。", "blank": "mulling"}]}
 ]
