@@ -281,7 +281,6 @@ function showQuestion() {
   if (q.ask) html += `<p class="hint">${esc(q.ask)}</p>`;
   if (q.hint) html += `<p class="hint">ヒント：${esc(q.hint)}</p>`;
   html += `<div class="actions">
-      <p class="tip">頭の中で答えを決めてから押す。合っていても迷ったら「自信なし」</p>
       <button id="reveal" class="primary">答えを見る</button>
     </div>`;
   app.innerHTML = html;

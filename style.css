@@ -215,7 +215,6 @@ main > .tip { margin: 8px 0 12px; }
   padding: 16px 0 0;
   background: var(--bg);
 }
-.actions .tip { margin: 0 0 10px; text-align: center; }
 .actions button { min-height: 60px; }
 .choices { display: flex; gap: 12px; }
 .choices button {
