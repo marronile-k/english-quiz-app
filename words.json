@@ -406,5 +406,21 @@
   {"word": "mull", "meaning": "熟考する（mull over）", "frequency": "中", "lookups": 1, "added": "2026-12-28", "examples": [
     {"en": "The surgeon mulled over the treatment options before calling the family.", "ja": "外科医は家族に電話する前に、治療の選択肢をじっくり考えた。", "blank": "mulled"},
     {"en": "I need a few days to mull over the job offer from the other hospital.", "ja": "別の病院からの採用の話については、数日じっくり考える時間が必要だ。", "blank": "mull"},
-    {"en": "We are still mulling whether to add another control group to the study.", "ja": "研究に対照群をもう1つ加えるかどうか、私たちはまだじっくり考えている。", "blank": "mulling"}]}
+    {"en": "We are still mulling whether to add another control group to the study.", "ja": "研究に対照群をもう1つ加えるかどうか、私たちはまだじっくり考えている。", "blank": "mulling"}]},
+  {"word": "nod", "meaning": "うなずく、会釈、居眠り", "frequency": "高", "lookups": 1, "added": "2026-12-30", "examples": [
+    {"en": "The patient nodded when I asked if the pain had improved.", "ja": "痛みが良くなったか尋ねると、患者はうなずいた。", "blank": "nodded"},
+    {"en": "The surgeon gave me a friendly nod as we passed in the corridor.", "ja": "廊下ですれ違うとき、その外科医は私に親しげに会釈してくれた。", "blank": "nod"},
+    {"en": "I almost nodded off during the afternoon lecture after a night on call.", "ja": "当直明けの午後の講義で、危うく居眠りするところだった。", "blank": "nodded"}]},
+  {"word": "spit out", "meaning": "吐き出す、まくし立てる", "frequency": "高", "lookups": 1, "added": "2026-12-30", "examples": [
+    {"en": "The child spat out the tablet because it tasted bitter.", "ja": "苦い味がしたので、その子は錠剤を吐き出した。", "blank": "spat out"},
+    {"en": "After gargling, spit out the mouthwash and do not swallow it.", "ja": "うがいをしたら、洗口液は飲み込まずに吐き出してください。", "blank": "spit out"},
+    {"en": "He angrily spat out a list of complaints at the reception desk.", "ja": "彼は受付で、怒って不満を次々とまくし立てた。", "blank": "spat out"}]},
+  {"word": "tiptoe", "meaning": "つま先で歩く、忍び足", "frequency": "中", "lookups": 1, "added": "2026-12-30", "examples": [
+    {"en": "The nurse tiptoed out of the room so as not to wake the patient.", "ja": "患者を起こさないように、看護師は忍び足で部屋を出た。", "blank": "tiptoed"},
+    {"en": "The doctor asked her to stand on tiptoe to check her calf strength.", "ja": "ふくらはぎの筋力を調べるため、医師は彼女につま先で立つように言った。", "blank": "tiptoe"},
+    {"en": "I came home late and tiptoed upstairs in the dark.", "ja": "遅くに帰宅し、暗い中を忍び足で2階へ上がった。", "blank": "tiptoed"}]},
+  {"word": "tickle", "meaning": "くすぐる、くすぐったい", "frequency": "中", "lookups": 1, "added": "2026-12-30", "examples": [
+    {"en": "The baby laughed when her father tickled her feet.", "ja": "父親が足をくすぐると、赤ちゃんは声を上げて笑った。", "blank": "tickled"},
+    {"en": "The ultrasound probe may tickle a little when I move it over your ribs.", "ja": "超音波のプローブを肋骨の上で動かすと、少しくすぐったいかもしれません。", "blank": "tickle"},
+    {"en": "Don't tickle me while I'm trying to drink my coffee!", "ja": "コーヒーを飲もうとしているときに、くすぐらないで！", "blank": "tickle"}]}
 ]
