@@ -127,6 +127,8 @@ async function run() {
   check('途中で閉じても続きから始まる', text('progress') === '4 / 10', text('progress'));
   for (const b of plan.slice(3)) fits = await solve(b) && fits;
   check('スマホの幅（412px）に収まる', fits);
+  $('next').click(); $('again').click(); $('finish').click();
+  check('結果が出た直後に触れても進まない', !!$('again') && saved().today.items.length === 10, text('progress'));
   check('10問を最後まで解ける', $('again') && text('app').includes('10問中 4問 分かった') && text('app').includes('自信なし 3問'), text('app').slice(0, 80));
 
   const day1 = saved();
@@ -150,10 +152,12 @@ async function run() {
   await rejudge(0, 'known');
   check('付け直して元に戻すと、記録も元どおり', same(saved().stats[w0], day1.stats[w0]), JSON.stringify(saved().stats[w0]));
 
+  await sleep(650); // 結果が出た直後は押せない
   $('finish').click();
   check('「今日は終わり」で記録の画面に移る', text('app').includes('これまでに出した単語') && text('app').includes('今日の残り') && !$('again'));
   $('to-summary').click();
   const before = saved();
+  await sleep(650);
   $('again').click();
   check('「もう一度」で最初の問題に戻る', text('progress') === '復習 1 / 10', text('progress'));
   await solve('unknown');
@@ -162,6 +166,7 @@ async function run() {
 
   await open(D1);
   check('解き終えて開き直すと結果が出る', !!$('again'));
+  await sleep(650);
   $('next').click();
   const extra = saved().today.items;
   check('「次の10問」に同じ単語が出ない', extra.length === 20 && new Set(extra.map((i) => i.word)).size === 20, extra.length);
@@ -179,9 +184,12 @@ async function run() {
   const missed = day1.today.items.filter((_, i) => plan[i] === 'unknown').map((i) => i.word);
   check('分からなかった単語が翌日に出る', text('progress') === '1 / 10' && missed.every((w) => day2.includes(w)), `${missed} → ${day2}`);
 
-  // 前から記録のある単語を、途中で付け直す
+  // 前から記録のある単語を、途中で付け直す（2回続けて分かっていた単語にして、間隔の段階も比べる）
   const day2start = saved();
   const at = day2.findIndex((w) => missed.includes(w));
+  Object.assign(day2start.stats[day2[at]], { streak: 2, lastKnown: true });
+  localStorage.setItem('english-quiz-v1', JSON.stringify(day2start));
+  await open(D2);
   for (let i = 0; i < at; i++) await solve('known');
   await solve('unsure');
   const direct = saved().stats[day2[at]];
@@ -190,8 +198,11 @@ async function run() {
   for (let i = 0; i < at; i++) await solve('known');
   await solve('known');
   const place = at < 9 ? `${at + 2} / 10` : '今日の結果';
+  const again = JSON.stringify(day2[at]);
+  inApp(`{ const w = words.find((x) => x.word === ${again}); w.lookups = (w.lookups || 0) + 1; }`); // 答えたあとに、また調べた
   await rejudge(at, 'unsure');
   check('途中で付け直しても、最初からそう答えたのと同じ記録', same(saved().stats[day2[at]], direct), JSON.stringify([saved().stats[day2[at]], direct]));
+  check('答えたあとにまた調べた単語は、付け直してもすぐ出る', inApp(`lookedUpAgain(words.find((x) => x.word === ${again}))`));
   check('付け直したあと、解いていた問題に戻る', text('progress') === place, text('progress'));
 
   // 電波がないとき用にしまうファイルが1つでも欠けると、全部しまえなくなる

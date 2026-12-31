@@ -150,9 +150,9 @@ function isWeak(word) {
 }
 
 // 最後に出したあとで、プロジェクトでまた調べた（検索回数が増えた）単語
-function lookedUpAgain(word) {
+function lookedUpAgain(word, lookups = word.lookups || 0) {
   const s = state.stats[word.word];
-  return !!s && s.lookupsAtLast !== undefined && (word.lookups || 0) > s.lookupsAtLast;
+  return !!s && s.lookupsAtLast !== undefined && lookups > s.lookupsAtLast;
 }
 
 // ---- 間隔（次に出す日） ----
@@ -343,12 +343,17 @@ function showAnswer(q) {
     </div>`;
   // 「答えを見る」と同じ場所に出るので、続けて2回触れたときに誤って記録しないよう、出た直後は受け付けない
   // （2026-12-24 350ms → 600ms。3つ並びにして真ん中の △ に当たりやすくなったため。ボタンの文言も Pixel の幅に収まるよう「分からない」に）
-  const shownAt = Date.now();
-  const judge = (result) => { if (Date.now() - shownAt > 600) record(q, result); };
+  const judge = afterDelay((result) => record(q, result));
   document.getElementById('known').onclick = () => judge('ok');
   document.getElementById('unsure').onclick = () => judge('unsure');
   document.getElementById('unknown').onclick = () => judge('ng');
   if (now) document.getElementById('keep').onclick = goOn;
+}
+
+// 画面を出してから 0.6 秒は、押しても何もしないようにする
+function afterDelay(action) {
+  const shownAt = Date.now();
+  return (...args) => { if (Date.now() - shownAt > 600) action(...args); };
 }
 
 // 押した結果を記録して、次の問題へ。result は 'ok'（○ 分かった）・'unsure'（△ 自信なし）・'ng'（× 分からなかった）
@@ -361,8 +366,11 @@ function record(q, result) {
     reviewResults[current] = { q, known, unsure }; // 復習は記録しない
   } else {
     const { word } = q.word;
+    let lookups = q.word.lookups || 0;
     if (q.item.before !== undefined) {
       // 付け直し：答える前の記録に戻してから、もう一度付ける（出た回数や間隔が二重に変わらないように）
+      // 検索回数は最初に答えたときの値を使う（答えたあとにまた調べた単語が、すぐ出るままになるように）
+      lookups = state.stats[word].lookupsAtLast;
       if (q.item.before) state.stats[word] = { ...q.item.before };
       else delete state.stats[word];
     } else {
@@ -376,7 +384,7 @@ function record(q, result) {
 
     // 次に出す日を決める
     let streak = isNew ? 0 : streakOf(s);
-    if (!isNew && lookedUpAgain(q.word)) streak = 0; // また調べた＝覚えていなかったので、最初から
+    if (!isNew && lookedUpAgain(q.word, lookups)) streak = 0; // また調べた＝覚えていなかったので、最初から
     if (known) {
       // 予定の日より早く出たときは、分かっても間隔は延ばさない（早く出たぶん、本当に覚えたかは分からないため）
       const early = !isNew && streak > 0 && dueDate(s) > today;
@@ -397,7 +405,7 @@ function record(q, result) {
     s.lastDate = today;
     s.lastKnown = known;
     s.lastUnsure = unsure;
-    s.lookupsAtLast = q.word.lookups || 0; // このときの検索回数を覚えておき、あとで増えたかを見る
+    s.lookupsAtLast = lookups; // このときの検索回数を覚えておき、あとで増えたかを見る
     saveState(); // 1問ごとに保存（途中でアプリを閉じても消えない）
   }
   goOn();
@@ -464,9 +472,10 @@ function showSummary() {
     </div>`;
   app.innerHTML = html;
 
-  document.getElementById('finish').onclick = showFinish;
+  // 最後の問題の ○△× と同じ場所に出ることがあるので、続けて2回触れても進まないようにする
+  document.getElementById('finish').onclick = afterDelay(showFinish);
   if (left > 0) {
-    document.getElementById('next').onclick = () => {
+    document.getElementById('next').onclick = afterDelay(() => {
       round += 1;
       const items = pickSet(round);
       state.today.items.push(...items);
@@ -475,14 +484,14 @@ function showSummary() {
       reviewing = false;
       current = 0;
       showQuestion();
-    };
+    });
   }
-  document.getElementById('again').onclick = () => {
+  document.getElementById('again').onclick = afterDelay(() => {
     reviewing = true;
     reviewResults = [];
     current = 0;
     showQuestion();
-  };
+  });
 }
 
 // ---- 「今日は終わり」の画面：これまでの記録と、今日の残り ----
