@@ -422,5 +422,69 @@
   {"word": "tickle", "meaning": "くすぐる、くすぐったい", "frequency": "中", "lookups": 1, "added": "2026-12-30", "examples": [
     {"en": "The baby laughed when her father tickled her feet.", "ja": "父親が足をくすぐると、赤ちゃんは声を上げて笑った。", "blank": "tickled"},
     {"en": "The ultrasound probe may tickle a little when I move it over your ribs.", "ja": "超音波のプローブを肋骨の上で動かすと、少しくすぐったいかもしれません。", "blank": "tickle"},
-    {"en": "Don't tickle me while I'm trying to drink my coffee!", "ja": "コーヒーを飲もうとしているときに、くすぐらないで！", "blank": "tickle"}]}
+    {"en": "Don't tickle me while I'm trying to drink my coffee!", "ja": "コーヒーを飲もうとしているときに、くすぐらないで！", "blank": "tickle"}]},
+  {"word": "skull session", "meaning": "作戦会議、ブレスト", "frequency": "低", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "Let's have a quick skull session before tomorrow's complex revision case.", "ja": "明日の複雑な再置換術の前に、手短に作戦会議をしよう。", "blank": "skull session"},
+    {"en": "The coach called a skull session to go over the game plan.", "ja": "コーチは試合のプランを確認するために作戦会議を開いた。", "blank": "skull session"},
+    {"en": "We came up with the study design during a late-night skull session.", "ja": "私たちは深夜のブレストで、その研究デザインを思いついた。", "blank": "skull session"}]},
+  {"word": "gill", "meaning": "えら、ひだ、峡谷", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "Fish take in oxygen through their gills.", "ja": "魚はえらから酸素を取り込む。", "blank": "gills"},
+    {"en": "The gills under the mushroom cap were white.", "ja": "そのキノコのかさの裏のひだは白かった。", "blank": "gills"},
+    {"en": "We followed the stream up a narrow gill in the hills of northern England.", "ja": "私たちはイングランド北部の丘で、沢沿いに狭い峡谷を登った。", "blank": "gill"}]},
+  {"word": "turnip", "meaning": "カブ、かぶら", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "She chopped a turnip and added it to the soup.", "ja": "彼女はカブを刻んでスープに入れた。", "blank": "turnip"},
+    {"en": "My grandmother grows turnips and carrots in her garden.", "ja": "祖母は庭でカブとニンジンを育てている。", "blank": "turnips"},
+    {"en": "The hospital cafeteria served roasted turnips with the chicken today.", "ja": "今日の病院の食堂では、鶏肉にローストしたカブが添えられていた。", "blank": "turnips"}]},
+  {"word": "admirably", "meaning": "見事に、立派に", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "The implant has performed admirably, even in young and active patients.", "ja": "そのインプラントは、若く活動的な患者でも見事な成績を示している。", "blank": "admirably"},
+    {"en": "The residents coped admirably with a very busy night in the emergency department.", "ja": "研修医たちは、救急外来のとても忙しい夜を立派に乗り切った。", "blank": "admirably"},
+    {"en": "She handled the difficult questions admirably after her presentation.", "ja": "彼女は発表のあと、難しい質問に見事に対応した。", "blank": "admirably"}]},
+  {"word": "innate", "meaning": "生まれつきの、先天的な", "frequency": "高", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "The innate immune system is the body's first line of defense against infection.", "ja": "生まれつき備わった免疫（自然免疫）は、感染に対する体の最初の防御線だ。", "blank": "innate"},
+    {"en": "Surgical skill is not innate; it comes from years of practice.", "ja": "手術の技術は生まれつきのものではなく、長年の練習で身につくものだ。", "blank": "innate"},
+    {"en": "Children have an innate curiosity about the world around them.", "ja": "子どもには、身の回りの世界に対する生まれつきの好奇心がある。", "blank": "innate"}]},
+  {"word": "moral fiber", "meaning": "気骨、不屈の精神力", "frequency": "低", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "It takes moral fiber to admit your own mistakes in front of colleagues.", "ja": "同僚の前で自分の間違いを認めるには、気骨がいる。", "blank": "moral fiber"},
+    {"en": "He lacked the moral fiber to stand up to his boss.", "ja": "彼には、上司に立ち向かうだけの気骨がなかった。", "blank": "moral fiber"},
+    {"en": "Her refusal to alter the data showed real moral fiber.", "ja": "データの改変を拒んだことは、彼女の本物の気骨を示していた。", "blank": "moral fiber"}]},
+  {"word": "tragic", "meaning": "悲劇的な、痛ましい", "frequency": "高", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "The tragic accident left the young man paralyzed from the waist down.", "ja": "その痛ましい事故で、若い男性は下半身が麻痺した。", "blank": "tragic"},
+    {"en": "It would be tragic to lose the limb because of a delayed diagnosis.", "ja": "診断の遅れのために肢を失うとしたら、痛ましいことだ。", "blank": "tragic"},
+    {"en": "The film had a tragic ending, and half the audience was in tears.", "ja": "その映画は悲劇的な結末で、観客の半分が涙を流していた。", "blank": "tragic"}]},
+  {"word": "lure", "meaning": "おびき寄せる、疑似餌", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "The clinic tried to lure patients with promises of painless surgery.", "ja": "そのクリニックは、痛くない手術をうたって患者をおびき寄せようとした。", "blank": "lure"},
+    {"en": "He tied a shiny lure to the end of his fishing line.", "ja": "彼は釣り糸の先に、光る疑似餌を結びつけた。", "blank": "lure"},
+    {"en": "Do not let a high salary lure you into a job you will hate.", "ja": "高い給料につられて、嫌になるような仕事に就いてはいけない。", "blank": "lure"}]},
+  {"word": "misfit", "meaning": "適応できない人、はみ出し者", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "He felt like a misfit at medical school until he discovered orthopedics.", "ja": "彼は整形外科に出会うまで、医学部で自分をはみ出し者のように感じていた。", "blank": "misfit"},
+    {"en": "The film is about a group of misfits who form a rock band.", "ja": "その映画は、ロックバンドを組むはみ出し者たちの話だ。", "blank": "misfits"},
+    {"en": "As a teenager, she was a misfit who preferred books to parties.", "ja": "10代のころの彼女は、パーティーより本を好む、周りになじめない子だった。", "blank": "misfit"}]},
+  {"word": "indulge", "meaning": "ふける、甘やかす、楽しむ", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "After the board exam, I finally indulged in a whole weekend of doing nothing.", "ja": "専門医試験のあと、私はようやく、何もしない週末を心ゆくまで楽しんだ。", "blank": "indulged"},
+    {"en": "Grandparents often indulge their grandchildren with sweets and toys.", "ja": "祖父母は、お菓子やおもちゃで孫を甘やかすことが多い。", "blank": "indulge"},
+    {"en": "On vacation, she likes to indulge in a slice of cake every afternoon.", "ja": "休暇中、彼女は毎日午後にケーキを一切れ楽しむのが好きだ。", "blank": "indulge"}]},
+  {"word": "wee", "meaning": "ちっちゃい（スコット）、おしっこ", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "Would you like a wee cup of tea before you go?", "ja": "帰る前に、お茶をちょっと一杯いかがですか。", "blank": "wee"},
+    {"en": "The wee boy held his mother's hand while the doctor removed his cast.", "ja": "医師がギプスを外す間、そのちっちゃな男の子は母親の手を握っていた。", "blank": "wee"},
+    {"en": "\"Mummy, I need a wee!\" the little boy shouted in the waiting room.", "ja": "「ママ、おしっこ！」と、小さな男の子が待合室で叫んだ。", "blank": "wee"}]},
+  {"word": "testimony", "meaning": "証言、証拠、証明", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "The surgeon gave expert testimony in a malpractice case.", "ja": "その外科医は、医療過誤の裁判で専門家として証言をした。", "blank": "testimony"},
+    {"en": "The jury did not believe the witness's testimony.", "ja": "陪審は、その目撃者の証言を信じなかった。", "blank": "testimony"},
+    {"en": "Her rapid recovery is testimony to the skill of the rehabilitation team.", "ja": "彼女の早い回復は、リハビリチームの技量の証しだ。", "blank": "testimony"}]},
+  {"word": "consequential", "meaning": "重大な、結果として生じる", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "Choosing between fixation and replacement is a consequential decision for the patient.", "ja": "骨接合か人工関節かの選択は、患者にとって重大な決断だ。", "blank": "consequential"},
+    {"en": "The trial was one of the most consequential studies in the field.", "ja": "その試験は、この分野で最も重大な影響を与えた研究の一つだった。", "blank": "consequential"},
+    {"en": "The insurance covers the damage and any consequential loss of income.", "ja": "その保険は、損害と、その結果として生じる収入の減少を補償する。", "blank": "consequential"}]},
+  {"word": "genuine", "meaning": "本物の、心からの", "frequency": "高", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "Is this a genuine treatment effect, or just the result of bias?", "ja": "これは本物の治療効果なのか、それとも単なるバイアスの結果なのか。", "blank": "genuine"},
+    {"en": "The patient thanked the nurses with genuine warmth.", "ja": "その患者は、心からの温かさを込めて看護師たちに感謝した。", "blank": "genuine"},
+    {"en": "The museum confirmed that the painting was genuine.", "ja": "美術館は、その絵が本物であることを確認した。", "blank": "genuine"}]},
+  {"word": "wretched", "meaning": "みじめな、ひどい", "frequency": "中", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "I felt wretched for days after catching the flu.", "ja": "インフルエンザにかかって、何日もひどい気分だった。", "blank": "wretched"},
+    {"en": "The refugees were living in wretched conditions without clean water.", "ja": "難民たちは、きれいな水もないみじめな環境で暮らしていた。", "blank": "wretched"},
+    {"en": "This wretched printer has jammed again!", "ja": "このひどいプリンター、また紙が詰まった！", "blank": "wretched"}]},
+  {"word": "filthy", "meaning": "ひどく汚い、下品な", "frequency": "高", "lookups": 1, "added": "2026-12-31", "examples": [
+    {"en": "The wound was filthy, so we irrigated it with plenty of saline.", "ja": "傷がひどく汚れていたので、私たちは大量の生理食塩水で洗浄した。", "blank": "filthy"},
+    {"en": "Take off those filthy boots before you come into the house.", "ja": "家に入る前に、そのひどく汚い長靴を脱ぎなさい。", "blank": "filthy"},
+    {"en": "He told a filthy joke, and nobody at the dinner table laughed.", "ja": "彼は下品な冗談を言ったが、夕食の席の誰も笑わなかった。", "blank": "filthy"}]}
 ]
