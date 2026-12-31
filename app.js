@@ -31,7 +31,7 @@ let wordsUpdatedAt = null; // words.json がサーバーで最後に更新され
 let state = null;        // 保存している記録（loadState を参照）
 let questions = [];      // 今解いているセットの問題
 let round = 1;           // 今日の何セット目か（朝の10問が1）
-let current = 0;         // セットの中で今何問目か（0から数える）
+let current = 0;         // セットの中で今何問目か（0から数える。結果の画面では -1）
 let reviewing = false;   // 「もう一度解く」の最中は記録しない
 let reviewResults = [];  // 「もう一度解く」の結果（保存しない）
 let currentView = null;  // 今出している画面を出し直す関数（「記録」の画面から戻るときに使う）
@@ -80,9 +80,7 @@ async function start() {
   reviewing = false;
 
   // 途中まで解いていたら続きから。全部終わっていたら結果を出す
-  current = questions.findIndex((q) => q.item.known === undefined);
-  if (current === -1) showSummary();
-  else showQuestion();
+  goOn();
 }
 
 // 絵を読む。読めるまでと、読めなかったときは、絵なしで続ける
@@ -244,19 +242,55 @@ function countWords(s) {
   return s.trim().split(/\s+/).length;
 }
 
-// ---- 見出しタブ：このセットの問題を1問1枚で並べ、解いた問題に ○× を残す ----
+// ---- 見出しタブ：このセットの問題を1問1枚で並べ、解いた問題に ○△× を残す ----
+// 解いた問題のタブを押すと、その答えに戻って ○△× を付け直せる。次に解く問題のタブを押すと、続きに戻る
+function resultOf(i) {
+  if (reviewing) return reviewResults[i];
+  const { known, unsure } = questions[i].item;
+  return known === undefined ? undefined : { known, unsure: !!unsure };
+}
+
+// まだ解いていない最初の問題（全部解いていれば -1）
+function nextOpen() {
+  return questions.findIndex((_, i) => !resultOf(i));
+}
+
+// 付け直せるか。before（答える前の記録）を残す前の版で解いた問題は、元に戻せないので付け直せない
+function canRejudge(i) {
+  return !!resultOf(i) && (reviewing || questions[i].item.before !== undefined);
+}
+
 function renderTabs() {
   tabs.hidden = false;
   document.getElementById('records-btn').hidden = false;
   scrollTo(0, 0); // 長い結果の画面から移ったときも、上から見せる
+  const open = nextOpen();
   tabs.innerHTML = questions.map((q, i) => {
-    const r = reviewing ? reviewResults[i] : null;
-    const known = reviewing ? (r ? r.known : undefined) : q.item.known;
-    const unsure = reviewing ? !!(r && r.unsure) : !!q.item.unsure;
-    if (unsure) return '<span class="mid">△</span>';
-    if (known !== undefined) return `<span class="${known ? 'ok' : 'ng'}">${known ? '○' : '×'}</span>`;
-    return `<span${i === current ? ' class="now"' : ''}>${i + 1}</span>`;
+    const r = resultOf(i);
+    const mark = r ? (r.unsure ? '△' : r.known ? '○' : '×') : i + 1;
+    const cls = [r && (r.unsure ? 'mid' : r.known ? 'ok' : 'ng'), i === current && 'now'].filter(Boolean).join(' ');
+    const tag = i !== current && (canRejudge(i) || i === open) ? 'button' : 'span';
+    return `<${tag} class="${cls}" data-i="${i}" aria-label="${i + 1}問目${r ? ` ${mark}` : ''}">${mark}</${tag}>`;
   }).join('');
+  tabs.querySelectorAll('button').forEach((b) => {
+    b.onclick = () => {
+      current = Number(b.dataset.i);
+      if (resultOf(current)) showAnswer(questions[current]);
+      else showQuestion();
+    };
+  });
+}
+
+// 次に解く問題へ。全部解いていれば結果へ
+function goOn() {
+  current = nextOpen();
+  if (current === -1) showSummary();
+  else showQuestion();
+}
+
+// 上の帯に出す「3 / 10」
+function progressText() {
+  return `${reviewing ? '復習 ' : ''}${round > 1 ? `${round}セット目 ` : ''}${current + 1} / ${questions.length}`;
 }
 
 // ---- 問題を表示する ----
@@ -264,7 +298,7 @@ function showQuestion() {
   currentView = showQuestion;
   inRecords = false;
   const q = questions[current];
-  progress.textContent = `${reviewing ? '復習 ' : ''}${round > 1 ? `${round}セット目 ` : ''}${current + 1} / ${questions.length}`;
+  progress.textContent = progressText();
 
   renderTabs();
 
@@ -294,14 +328,18 @@ function showQuestion() {
 function showAnswer(q) {
   currentView = () => showAnswer(q);
   inRecords = false;
+  const now = resultOf(current); // タブで戻ってきたときは、前に付けた ○△×
+  const pressed = (on) => (now && on ? ' aria-pressed="true"' : '');
+  progress.textContent = progressText();
   renderTabs();
   app.innerHTML = `
     <p class="type">${TYPE_LABELS[q.type]}</p>
     ${answerCard(q)}
+    ${now ? '<button id="keep" class="wide">変えずに戻る</button>' : ''}
     <div class="actions choices">
-      <button id="known" class="ok"><span class="mark">○</span>分かった</button>
-      <button id="unsure" class="mid"><span class="mark">△</span>自信なし</button>
-      <button id="unknown" class="ng"><span class="mark">×</span>分からない</button>
+      <button id="known" class="ok"${pressed(now?.known)}><span class="mark">○</span>分かった</button>
+      <button id="unsure" class="mid"${pressed(now?.unsure)}><span class="mark">△</span>自信なし</button>
+      <button id="unknown" class="ng"${pressed(now && !now.known && !now.unsure)}><span class="mark">×</span>分からない</button>
     </div>`;
   // 「答えを見る」と同じ場所に出るので、続けて2回触れたときに誤って記録しないよう、出た直後は受け付けない
   // （2026-12-24 350ms → 600ms。3つ並びにして真ん中の △ に当たりやすくなったため。ボタンの文言も Pixel の幅に収まるよう「分からない」に）
@@ -310,6 +348,7 @@ function showAnswer(q) {
   document.getElementById('known').onclick = () => judge('ok');
   document.getElementById('unsure').onclick = () => judge('unsure');
   document.getElementById('unknown').onclick = () => judge('ng');
+  if (now) document.getElementById('keep').onclick = goOn;
 }
 
 // 押した結果を記録して、次の問題へ。result は 'ok'（○ 分かった）・'unsure'（△ 自信なし）・'ng'（× 分からなかった）
@@ -319,13 +358,21 @@ function record(q, result) {
   const known = result === 'ok';
   const unsure = result === 'unsure';
   if (reviewing) {
-    reviewResults.push({ q, known, unsure }); // 復習は記録しない
+    reviewResults[current] = { q, known, unsure }; // 復習は記録しない
   } else {
+    const { word } = q.word;
+    if (q.item.before !== undefined) {
+      // 付け直し：答える前の記録に戻してから、もう一度付ける（出た回数や間隔が二重に変わらないように）
+      if (q.item.before) state.stats[word] = { ...q.item.before };
+      else delete state.stats[word];
+    } else {
+      q.item.before = state.stats[word] ? { ...state.stats[word] } : null;
+    }
     q.item.known = known;
-    if (unsure) q.item.unsure = true;
+    q.item.unsure = unsure || undefined;
     const today = state.today.date;
-    const isNew = !state.stats[q.word.word];
-    const s = state.stats[q.word.word] || (state.stats[q.word.word] = { seen: 0, known: 0 });
+    const isNew = !state.stats[word];
+    const s = state.stats[word] || (state.stats[word] = { seen: 0, known: 0 });
 
     // 次に出す日を決める
     let streak = isNew ? 0 : streakOf(s);
@@ -353,9 +400,7 @@ function record(q, result) {
     s.lookupsAtLast = q.word.lookups || 0; // このときの検索回数を覚えておき、あとで増えたかを見る
     saveState(); // 1問ごとに保存（途中でアプリを閉じても消えない）
   }
-  current += 1;
-  if (current < questions.length) showQuestion();
-  else showSummary();
+  goOn();
 }
 
 // 単語の絵（pics.json にあるものだけ）。img で出すので、絵の中に何が書かれていても動くことはない
@@ -391,6 +436,7 @@ function highlight(sentence, target) {
 function showSummary() {
   currentView = showSummary;
   inRecords = false;
+  current = -1;
   const results = reviewing ? reviewResults : questions.map((q) => ({ q, known: q.item.known, unsure: !!q.item.unsure }));
   const known = results.filter((r) => r.known).length;
   const unsureList = results.filter((r) => r.unsure);
@@ -408,55 +454,17 @@ function showSummary() {
   if (unknown.length > 0) html += wordList('分からなかった単語', unknown);
   if (unsureList.length > 0) html += wordList('自信がなかった単語', unsureList);
 
-  // 今日の記録（2セット以上解いた日は合計も出す）と、これまでの記録
-  const answered = state.today.items.filter((it) => it.known !== undefined);
-  const seenCount = words.filter((w) => state.stats[w.word]).length;
-  const weakCount = words.filter((w) => isWeak(w)).length;
-  html += '<h2>これまでの記録</h2><dl class="stats">';
-  if (round > 1) {
-    html += `<div><dt>今日の合計（分かった）</dt><dd>${answered.filter((it) => it.known).length} / ${answered.length}問</dd></div>`;
-  }
-  const longCount = words.filter((w) => state.stats[w.word] && streakOf(state.stats[w.word]) >= 3).length;
-  html += `<div><dt>これまでに出した単語</dt><dd>${seenCount} / ${words.length}語</dd></div>
-      <div><dt>苦手として残っている単語</dt><dd>${weakCount}語</dd></div>
-      <div><dt>ほぼ覚えた単語<small>2週間以上あけて出すもの</small></dt><dd>${longCount}語</dd></div>
-    </dl>`;
-
-  // 次のセット：今日まだ出していない単語があれば出せる（追加のセットも記録する）
-  // 出す日が来ているのに今日まだ出していない単語の数も出す（1日10問で復習が追いついているかを見るため。2026-12-16 追加）
-  const leftWords = wordsLeftToday();
-  const left = leftWords.length;
-  const dueLeft = leftWords.filter(isDue).length;
-  const newLeft = leftWords.filter((w) => !state.stats[w.word]).length;
-  if (!reviewing && (dueLeft > 0 || newLeft > 0)) {
-    html += `<h2>今日の残り</h2><dl class="stats">
-      <div><dt>出す日が来ている単語<small>今日まだ出していないもの</small></dt><dd>あと${dueLeft}語</dd></div>
-      <div><dt>まだ一度も出していない単語</dt><dd>あと${newLeft}語</dd></div>
-    </dl>`;
-  }
-  if (left > 0) {
-    html += `<button id="next" class="primary">次の${Math.min(left, QUESTIONS_PER_DAY)}問</button>
-      <p class="tip">今日まだ出していない単語から選びます（新しい単語は${NEW_PER_SET}語まで、残りは出す日が来た単語から）。結果は記録します。</p>`;
-  } else {
-    html += `<p class="tip">今日はすべての単語（${words.length}語）を出しました。</p>`;
-  }
-  html += `<button id="again" class="wide">この${questions.length}問をもう一度（記録しない）</button>
-    <p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は翌日、自信がなかった単語は${UNSURE_DAYS}日後、分かった単語は 3日→7日→14日→30日→60日 と間をあけて出します。</p>`;
-
-  // 書き出しを勧める：一度も書き出していないか、最後に書き出してから EXPORT_REMIND_DAYS 日以上たったとき
-  const sinceExport = state.lastExport ? daysBetween(state.lastExport, state.today.date) : null;
-  if (seenCount > 0 && (sinceExport === null || sinceExport >= EXPORT_REMIND_DAYS)) {
-    html += `<div class="card remind">
-        <p>${sinceExport === null ? '記録をまだ書き出していません。' : `最後に記録を書き出してから${sinceExport}日たちました。`}
-        スマホのデータが消えたときや機種を変えたときに戻せるよう、書き出しておくと安心です。</p>
-        <button id="to-records" class="wide">記録を書き出す</button>
-      </div>`;
-  }
+  // 次にすることを選ぶ。結果は1問ごとに保存してあるので、どれを押しても消えない
+  // 「次の10問」は、今日まだ出していない単語があるときだけ（追加のセットも記録する）
+  const left = wordsLeftToday().length;
+  html += `<div class="next-steps">
+      <button id="finish" class="primary">今日は終わり</button>
+      <button id="again" class="wide">この${questions.length}問をもう一度</button>
+      ${left > 0 ? `<button id="next" class="wide">次の${Math.min(left, QUESTIONS_PER_DAY)}問</button>` : ''}
+    </div>`;
   app.innerHTML = html;
 
-  const toRecords = document.getElementById('to-records');
-  if (toRecords) toRecords.onclick = () => showRecords();
-
+  document.getElementById('finish').onclick = showFinish;
   if (left > 0) {
     document.getElementById('next').onclick = () => {
       round += 1;
@@ -475,6 +483,56 @@ function showSummary() {
     current = 0;
     showQuestion();
   };
+}
+
+// ---- 「今日は終わり」の画面：これまでの記録と、今日の残り ----
+function showFinish() {
+  currentView = showFinish;
+  inRecords = false;
+  progress.textContent = '今日は終わり';
+  renderTabs();
+
+  // 今日の記録（2セット以上解いた日は合計も出す）と、これまでの記録
+  const answered = state.today.items.filter((it) => it.known !== undefined);
+  const seenCount = words.filter((w) => state.stats[w.word]).length;
+  const weakCount = words.filter((w) => isWeak(w)).length;
+  let html = '<h2 class="first">これまでの記録</h2><dl class="stats">';
+  if (round > 1) {
+    html += `<div><dt>今日の合計（分かった）</dt><dd>${answered.filter((it) => it.known).length} / ${answered.length}問</dd></div>`;
+  }
+  const longCount = words.filter((w) => state.stats[w.word] && streakOf(state.stats[w.word]) >= 3).length;
+  html += `<div><dt>これまでに出した単語</dt><dd>${seenCount} / ${words.length}語</dd></div>
+      <div><dt>苦手として残っている単語</dt><dd>${weakCount}語</dd></div>
+      <div><dt>ほぼ覚えた単語<small>2週間以上あけて出すもの</small></dt><dd>${longCount}語</dd></div>
+    </dl>`;
+
+  // 出す日が来ているのに今日まだ出していない単語の数も出す（1日10問で復習が追いついているかを見るため。2026-12-16 追加）
+  const leftWords = wordsLeftToday();
+  const dueLeft = leftWords.filter(isDue).length;
+  const newLeft = leftWords.filter((w) => !state.stats[w.word]).length;
+  if (dueLeft > 0 || newLeft > 0) {
+    html += `<h2>今日の残り</h2><dl class="stats">
+      <div><dt>出す日が来ている単語<small>今日まだ出していないもの</small></dt><dd>あと${dueLeft}語</dd></div>
+      <div><dt>まだ一度も出していない単語</dt><dd>あと${newLeft}語</dd></div>
+    </dl>`;
+  }
+  html += `<p class="tip">明日の朝、新しい10問が出ます。分からなかった単語は翌日、自信がなかった単語は${UNSURE_DAYS}日後、分かった単語は 3日→7日→14日→30日→60日 と間をあけて出します。</p>`;
+
+  // 書き出しを勧める：一度も書き出していないか、最後に書き出してから EXPORT_REMIND_DAYS 日以上たったとき
+  const sinceExport = state.lastExport ? daysBetween(state.lastExport, state.today.date) : null;
+  if (seenCount > 0 && (sinceExport === null || sinceExport >= EXPORT_REMIND_DAYS)) {
+    html += `<div class="card remind">
+        <p>${sinceExport === null ? '記録をまだ書き出していません。' : `最後に記録を書き出してから${sinceExport}日たちました。`}
+        スマホのデータが消えたときや機種を変えたときに戻せるよう、書き出しておくと安心です。</p>
+        <button id="to-records" class="wide">記録を書き出す</button>
+      </div>`;
+  }
+  html += '<button id="to-summary" class="wide">結果に戻る</button>';
+  app.innerHTML = html;
+  document.getElementById('to-summary').onclick = showSummary;
+
+  const toRecords = document.getElementById('to-records');
+  if (toRecords) toRecords.onclick = () => showRecords();
 }
 
 // ---- 設定の画面：記録の書き出し・読み込み、毎朝の通知（2026-12-11 追加） ----
@@ -795,8 +853,9 @@ function lastExportText() {
 }
 
 // ---- 記録の読み書き ----
-// 中身：{ version, stats: { 単語: { seen, known, unsure, lastDate, lastKnown, lastUnsure, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known, unsure }] }, lastExport }
+// 中身：{ version, stats: { 単語: { seen, known, unsure, lastDate, lastKnown, lastUnsure, lookupsAtLast, streak, due } }, today: { date, items: [{ word, type, ex, round, known, unsure, before }] }, lastExport }
 // unsure・lastUnsure は「自信なし」（2026-12-18 追加。△のとき known・lastKnown は false）
+// before は、答える前のその単語の stats（初めての単語なら null）。○△× を付け直すときに、ここへ戻してから付ける
 // lastExport は最後に記録を書き出した日（2026-12-11 追加）
 // streak は「分かった」が続いた回数、due は次に出す日（2026-12-11 追加。それより前の記録にはないので streakOf・dueDate で補う）
 // items には、その日に出したセットが順に並ぶ（round が何セット目か）

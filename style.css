@@ -94,21 +94,26 @@ button.small {
 
 /* 見出しタブ。今の問題のタブだけ、下のページとつながる */
 #tabs { display: flex; align-items: flex-end; gap: 3px; padding: 4px 12px 0; }
-#tabs span {
+/* 解いた問題のタブは押せる（答えに戻って付け直す）ので、指で押せる高さにする */
+#tabs > * {
   flex: 1;
-  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 5px 5px 0 0;
   background: var(--cover-tab);
   color: var(--on-cover-sub);
   font-size: 0.85rem;
-  line-height: 28px;
+  line-height: 40px;
   text-align: center;
 }
 #tabs .ok, #tabs .ng, #tabs .mid { font-size: 1rem; }
 #tabs .mid { background: var(--tab-mid); color: var(--tab-on); font-weight: bold; }
 #tabs .ok { background: var(--tab-ok); color: var(--tab-on); font-weight: bold; }
 #tabs .ng { background: var(--tab-ng); color: var(--tab-on); font-weight: bold; }
-#tabs .now { height: 36px; line-height: 36px; background: var(--bg); color: var(--fg); font-weight: bold; }
+#tabs .now { height: 46px; line-height: 46px; background: var(--bg); color: var(--fg); font-weight: bold; }
 
 main {
   flex: 1;
@@ -233,7 +238,11 @@ button.ng { background: var(--ng-bg); border-color: var(--ng); color: var(--ng);
 button.mid { background: var(--bg); border-color: var(--sub); color: var(--fg); }
 main > .score small { display: block; font-size: 1rem; font-weight: normal; color: var(--sub); }
 
+/* 付け直すとき：前に付けた印を太い枠で見せる */
+.choices [aria-pressed="true"] { box-shadow: inset 0 0 0 3px currentColor; }
+
 /* 結果の画面 */
+.next-steps { display: grid; gap: 12px; margin-top: 32px; }
 main > .score { font-size: 1.6rem; font-weight: bold; margin: 0; }
 .wrong-list { list-style: none; margin: 0; padding: 0; }
 .wrong-list li { padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.5; }

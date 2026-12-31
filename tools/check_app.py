@@ -135,6 +135,31 @@ async function run() {
   check('自信なしの単語は2日後', due('unsure').every((d) => d === D3), due('unsure'));
   check('分からない単語は翌日', due('unknown').every((d) => d === D2), due('unknown'));
 
+  // 押し間違いの付け直し：タブで戻って変えると、最初からそう答えたのと同じ記録になる
+  const tab = (i) => f.contentDocument.querySelectorAll('#tabs > *')[i];
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const rejudge = async (i, button) => { tab(i).click(); await sleep(650); $(button).click(); };
+  const w0 = day1.today.items[0].word;
+  await rejudge(0, 'unknown');
+  const s0 = saved().stats[w0];
+  check('結果の画面から付け直せる', s0.due === D2 && s0.seen === 1 && s0.known === 0 && text('app').includes('10問中 3問 分かった'), JSON.stringify(s0));
+  tab(0).click();
+  check('付け直しの画面に、前に付けた印が出る', $('unknown').getAttribute('aria-pressed') === 'true' && !$('known').hasAttribute('aria-pressed'));
+  $('keep').click();
+  check('変えずに戻れる', !!$('again') && same(saved().stats[w0], s0));
+  await rejudge(0, 'known');
+  check('付け直して元に戻すと、記録も元どおり', same(saved().stats[w0], day1.stats[w0]), JSON.stringify(saved().stats[w0]));
+
+  $('finish').click();
+  check('「今日は終わり」で記録の画面に移る', text('app').includes('これまでに出した単語') && text('app').includes('今日の残り') && !$('again'));
+  $('to-summary').click();
+  const before = saved();
+  $('again').click();
+  check('「もう一度」で最初の問題に戻る', text('progress') === '復習 1 / 10', text('progress'));
+  await solve('unknown');
+  await rejudge(0, 'unsure');
+  check('復習は、付け直しても記録しない', text('progress') === '復習 2 / 10' && tab(0).textContent === '△' && same(saved(), before), text('progress'));
+
   await open(D1);
   check('解き終えて開き直すと結果が出る', !!$('again'));
   $('next').click();
@@ -153,6 +178,21 @@ async function run() {
   const day2 = saved().today.items.map((i) => i.word);
   const missed = day1.today.items.filter((_, i) => plan[i] === 'unknown').map((i) => i.word);
   check('分からなかった単語が翌日に出る', text('progress') === '1 / 10' && missed.every((w) => day2.includes(w)), `${missed} → ${day2}`);
+
+  // 前から記録のある単語を、途中で付け直す
+  const day2start = saved();
+  const at = day2.findIndex((w) => missed.includes(w));
+  for (let i = 0; i < at; i++) await solve('known');
+  await solve('unsure');
+  const direct = saved().stats[day2[at]];
+  localStorage.setItem('english-quiz-v1', JSON.stringify(day2start));
+  await open(D2);
+  for (let i = 0; i < at; i++) await solve('known');
+  await solve('known');
+  const place = at < 9 ? `${at + 2} / 10` : '今日の結果';
+  await rejudge(at, 'unsure');
+  check('途中で付け直しても、最初からそう答えたのと同じ記録', same(saved().stats[day2[at]], direct), JSON.stringify([saved().stats[day2[at]], direct]));
+  check('付け直したあと、解いていた問題に戻る', text('progress') === place, text('progress'));
 
   // 電波がないとき用にしまうファイルが1つでも欠けると、全部しまえなくなる
   const list = (await (await fetch('/sw.js')).text()).match(/const FILES = \[([\s\S]*?)\]/)[1].match(/'[^']+'/g).map((s) => s.slice(1, -1));
