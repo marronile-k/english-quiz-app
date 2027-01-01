@@ -486,5 +486,21 @@
   {"word": "filthy", "meaning": "ひどく汚い、下品な", "frequency": "高", "lookups": 1, "added": "2026-12-31", "examples": [
     {"en": "The wound was filthy, so we irrigated it with plenty of saline.", "ja": "傷がひどく汚れていたので、私たちは大量の生理食塩水で洗浄した。", "blank": "filthy"},
     {"en": "Take off those filthy boots before you come into the house.", "ja": "家に入る前に、そのひどく汚い長靴を脱ぎなさい。", "blank": "filthy"},
-    {"en": "He told a filthy joke, and nobody at the dinner table laughed.", "ja": "彼は下品な冗談を言ったが、夕食の席の誰も笑わなかった。", "blank": "filthy"}]}
+    {"en": "He told a filthy joke, and nobody at the dinner table laughed.", "ja": "彼は下品な冗談を言ったが、夕食の席の誰も笑わなかった。", "blank": "filthy"}]},
+  {"word": "maddening", "meaning": "腹立たしい、いらだたしい", "frequency": "中", "lookups": 1, "added": "2027-01-01", "examples": [
+    {"en": "It is maddening when the imaging system freezes in the middle of a busy clinic.", "ja": "忙しい外来の最中に画像システムが固まると、本当に腹立たしい。", "blank": "maddening"},
+    {"en": "The patient complained of a maddening itch under the cast that he could not reach.", "ja": "患者は、ギプスの下の手が届かないところがいらだたしいほどかゆいと訴えた。", "blank": "maddening"},
+    {"en": "She finds the constant beeping of the infusion pump maddening.", "ja": "彼女は、輸液ポンプの鳴りやまない電子音をひどくいらだたしく感じている。", "blank": "maddening"}]},
+  {"word": "ingenious", "meaning": "独創的な、巧妙な", "frequency": "中", "lookups": 1, "added": "2027-01-01", "examples": [
+    {"en": "The surgeon devised an ingenious way to remove the broken screw.", "ja": "その外科医は、折れたスクリューを抜去する独創的な方法を考え出した。", "blank": "ingenious"},
+    {"en": "This ingenious retractor allows one assistant to do the work of two.", "ja": "この巧妙な作りの開創器を使えば、助手1人で2人分の仕事ができる。", "blank": "ingenious"},
+    {"en": "The boy came up with an ingenious excuse for not doing his homework.", "ja": "その少年は、宿題をしなかったことの巧妙な言い訳を思いついた。", "blank": "ingenious"}]},
+  {"word": "innocuous", "meaning": "無害な、当たり障りない", "frequency": "中", "lookups": 1, "added": "2027-01-01", "examples": [
+    {"en": "A seemingly innocuous fall can cause a hip fracture in an elderly patient.", "ja": "一見無害に思える転倒でも、高齢の患者では股関節の骨折を起こすことがある。", "blank": "innocuous"},
+    {"en": "Most of these skin bacteria are innocuous, but some can infect an implant.", "ja": "こうした皮膚の細菌のほとんどは無害だが、なかにはインプラントに感染を起こすものもある。", "blank": "innocuous"},
+    {"en": "His innocuous remark about the weather somehow started an argument.", "ja": "天気についての彼の当たり障りのない一言が、なぜか口論のきっかけになった。", "blank": "innocuous"}]},
+  {"word": "sonorous", "meaning": "響きのよい、朗々とした", "frequency": "低", "lookups": 1, "added": "2027-01-01", "examples": [
+    {"en": "The president opened the congress in a deep, sonorous voice.", "ja": "会長は、低く朗々とした声で学会の開会を告げた。", "blank": "sonorous"},
+    {"en": "The sonorous tones of the temple bell echoed across the valley.", "ja": "寺の鐘の響きのよい音色が、谷じゅうにこだました。", "blank": "sonorous"},
+    {"en": "The narrator's sonorous voice made even a dull training video enjoyable.", "ja": "ナレーターの朗々とした声のおかげで、退屈な研修動画でさえ楽しめた。", "blank": "sonorous"}]}
 ]
